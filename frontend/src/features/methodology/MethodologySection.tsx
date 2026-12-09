@@ -171,12 +171,12 @@ export const MethodologySection: React.FC = () => {
         <SectionTransition index="07" label="ASSURANCE & ADVISORY FRAMEWORK" dark />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-          {/* Sticky left overview — uses CSS sticky within overflow-x-clip to prevent overlap/clipping */}
+          {/* Sticky left overview */}
           <div className="lg:col-span-5 lg:sticky lg:top-24">
             <RevealText
               variant="word"
               text="Technical Rigour Across Review Stages"
-              className="font-display font-semibold text-[30px] sm:text-[38px] text-white leading-[1.08]"
+              className="font-display font-semibold text-[30px] sm:text-[40px] text-white leading-[1.08]"
             />
 
             <p className="mt-3.5 text-[14.5px] text-white/70 leading-relaxed max-w-md">
@@ -184,7 +184,7 @@ export const MethodologySection: React.FC = () => {
               evaluation, reporting, and partner review into four structured stages.
             </p>
 
-            {/* Concentric Assurance Diagram */}
+            {/* Circular Assurance Process Engine SVG */}
             <AssuranceDiagram activePhase={activePhase} onSelectPhase={handleSelectPhase} />
 
             {/* Vertical phase progress selector */}
@@ -230,7 +230,9 @@ export const MethodologySection: React.FC = () => {
                 <article
                   key={phase.number}
                   onMouseEnter={() => setActivePhase(idx)}
-                  className="methodology-phase-card relative pl-10 lg:pl-0 transition-colors duration-500"
+                  className={`methodology-phase-card relative pl-10 lg:pl-0 transition-opacity duration-400 ${
+                    isActive ? 'opacity-100' : 'opacity-70 hover:opacity-100'
+                  }`}
                 >
                   <span
                     aria-hidden="true"
@@ -244,7 +246,7 @@ export const MethodologySection: React.FC = () => {
                   <div
                     className={`border p-6 sm:p-8 transition-all duration-500 ${
                       isActive
-                        ? 'bg-[#111829] border-[#9E7E43]/75'
+                        ? 'bg-[#11192C] border-[#9E7E43]/80 border-l-2 border-l-[#9E7E43]'
                         : 'bg-[#0D121E] border-white/10'
                     }`}
                   >
@@ -260,7 +262,7 @@ export const MethodologySection: React.FC = () => {
                     <h3 className="mt-3 font-display font-medium text-[22px] sm:text-[26px] text-white">
                       {phase.title}
                     </h3>
-                    <p className="mt-2.5 text-[14.5px] text-white/70 leading-relaxed">
+                    <p className="mt-2.5 text-[14.5px] text-white/75 leading-relaxed">
                       {phase.description}
                     </p>
 
@@ -268,7 +270,7 @@ export const MethodologySection: React.FC = () => {
                       {phase.activities.map((activity) => (
                         <li
                           key={activity}
-                          className="flex items-start gap-2.5 text-[13.5px] text-white/80"
+                          className="flex items-start gap-2.5 text-[13.5px] text-white/85"
                         >
                           <Check className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
                           <span>{activity}</span>
@@ -276,7 +278,7 @@ export const MethodologySection: React.FC = () => {
                       ))}
                     </ul>
 
-                    <div className="mt-5 pt-4 border-t border-white/10 flex items-center gap-2.5 text-[12.5px] text-white/75">
+                    <div className="mt-5 pt-4 border-t border-white/10 flex items-center gap-2.5 text-[12.5px] text-white/80">
                       <FileSpreadsheet className="w-4 h-4 text-[#9E7E43] shrink-0" />
                       <span>
                         <strong className="font-medium text-white">Typical Output:</strong>{' '}

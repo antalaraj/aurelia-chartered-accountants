@@ -12,28 +12,28 @@ interface PartnersSectionProps {
 }
 
 const GovernanceCrestSvg: React.FC<{ variant: number }> = ({ variant }) => (
-  <svg viewBox="0 0 120 56" fill="none" className="w-24 h-12" aria-hidden="true">
-    <rect x="2" y="2" width="116" height="52" stroke="#E2E4E9" />
+  <svg viewBox="0 0 96 48" fill="none" className="w-24 h-12 shrink-0" aria-hidden="true">
+    <rect x="1" y="1" width="94" height="46" stroke="#E2E4E9" />
     {variant % 3 === 0 ? (
       <>
-        <circle cx="30" cy="28" r="14" stroke="#9E7E43" strokeWidth="1.2" />
-        <path d="M24 28 L28 32 L36 24" stroke="#10B981" strokeWidth="1.4" />
-        <line x1="54" y1="22" x2="102" y2="22" stroke="#090D16" strokeOpacity="0.35" />
-        <line x1="54" y1="34" x2="90" y2="34" stroke="#9E7E43" strokeOpacity="0.6" />
+        <circle cx="24" cy="24" r="11" stroke="#9E7E43" strokeWidth="1.2" />
+        <path d="M19 24 L22.5 27.5 L29.5 20.5" stroke="#10B981" strokeWidth="1.4" />
+        <line x1="44" y1="19" x2="82" y2="19" stroke="#090D16" strokeOpacity="0.35" />
+        <line x1="44" y1="29" x2="72" y2="29" stroke="#9E7E43" strokeOpacity="0.65" />
       </>
     ) : variant % 3 === 1 ? (
       <>
-        <path d="M18 40 L28 24 L38 30 L48 16" stroke="#9E7E43" strokeWidth="1.4" />
-        <circle cx="48" cy="16" r="2.5" fill="#10B981" />
-        <line x1="60" y1="22" x2="104" y2="22" stroke="#090D16" strokeOpacity="0.35" />
-        <line x1="60" y1="34" x2="92" y2="34" stroke="#9E7E43" strokeOpacity="0.6" />
+        <path d="M14 34 L22 20 L30 25 L38 14" stroke="#9E7E43" strokeWidth="1.4" />
+        <circle cx="38" cy="14" r="2.5" fill="#10B981" />
+        <line x1="48" y1="19" x2="84" y2="19" stroke="#090D16" strokeOpacity="0.35" />
+        <line x1="48" y1="29" x2="74" y2="29" stroke="#9E7E43" strokeOpacity="0.65" />
       </>
     ) : (
       <>
-        <rect x="18" y="16" width="24" height="24" stroke="#090D16" strokeOpacity="0.45" />
-        <rect x="24" y="22" width="12" height="12" stroke="#9E7E43" strokeWidth="1.2" />
-        <line x1="54" y1="22" x2="102" y2="22" stroke="#090D16" strokeOpacity="0.35" />
-        <line x1="54" y1="34" x2="90" y2="34" stroke="#9E7E43" strokeOpacity="0.6" />
+        <rect x="14" y="14" width="20" height="20" stroke="#090D16" strokeOpacity="0.45" />
+        <rect x="19" y="19" width="10" height="10" stroke="#9E7E43" strokeWidth="1.2" />
+        <line x1="44" y1="19" x2="82" y2="19" stroke="#090D16" strokeOpacity="0.35" />
+        <line x1="44" y1="29" x2="72" y2="29" stroke="#9E7E43" strokeOpacity="0.65" />
       </>
     )}
   </svg>
@@ -52,29 +52,27 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({
       className="py-20 sm:py-28 bg-[#F7F7F5] border-b border-[#E2E4E9]"
     >
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <SectionTransition index="11" label="PRACTICE GOVERNANCE & LEADERSHIP" />
+        <SectionTransition index="11" label="PRACTICE GOVERNANCE & LEADERSHIP" variant="eyebrow" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-14">
           <div className="lg:col-span-7">
             <RevealText
               variant="word"
               text="Professional Leadership"
-              className="font-display font-semibold text-[32px] sm:text-[42px] text-[#090D16]"
+              className="font-display font-semibold text-[34px] sm:text-[46px] text-[#090D16] leading-[1.06]"
             />
           </div>
-          <div className="lg:col-span-5">
-            <p className="text-[14.5px] text-[#525866] leading-relaxed">
-              {showVerifiedProfiles
-                ? 'Partner leadership across assurance, transaction advisory, and taxation verticals.'
-                : firmConfig.leadershipGovernanceNote}
-            </p>
-          </div>
+          <p className="lg:col-span-5 text-[14.5px] text-[#525866] leading-relaxed">
+            {showVerifiedProfiles
+              ? 'Partner leadership across assurance, transaction advisory, and taxation verticals.'
+              : firmConfig.leadershipGovernanceNote}
+          </p>
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="space-y-4">
             {[0, 1, 2].map((i) => (
-              <div key={i} className="h-72 bg-white border border-[#E2E4E9] animate-pulse" />
+              <div key={i} className="h-32 bg-white border border-[#E2E4E9] animate-pulse" />
             ))}
           </div>
         ) : showVerifiedProfiles ? (
@@ -126,45 +124,44 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          /* Editorial Horizontal Practice Governance Ledger (Replaces 3 identical cards) */
+          <div className="bg-white border border-[#E2E4E9] divide-y divide-[#E2E4E9]">
             {firmConfig.practiceVerticalLeads.map((vertical, idx) => (
               <article
                 key={vertical.id}
-                className="group relative bg-white border border-[#E2E4E9] hover:border-[#9E7E43] transition-colors p-7 flex flex-col justify-between gap-6"
+                className="p-7 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center hover:bg-[#F7F7F5]/65 transition-colors"
               >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#E2E4E9]">
+                <div className="lg:col-span-4 flex items-center gap-5">
+                  <GovernanceCrestSvg variant={idx} />
+                  <div>
                     <span className="inline-flex items-center gap-1.5 font-mono-tech text-[#9E7E43]">
                       <ShieldCheck className="w-3.5 h-3.5" />
                       PRACTICE VERTICAL
                     </span>
-                    <span className="inline-flex items-center gap-1.5 font-mono-tech text-[#525866]">
-                      <MapPin className="w-3 h-3 text-[#9E7E43]" />
-                      {vertical.office}
-                    </span>
-                  </div>
-
-                  <div className="pt-1">
-                    <GovernanceCrestSvg variant={idx} />
-                  </div>
-
-                  <h3 className="font-display font-semibold text-[21px] text-[#090D16] leading-snug">
-                    {vertical.vertical}
-                  </h3>
-
-                  <div>
-                    <span className="font-mono-tech text-[#525866] block">
-                      AREAS OF RESPONSIBILITY
-                    </span>
-                    <p className="text-[14px] text-[#090D16] mt-1 leading-relaxed">
-                      {vertical.responsibilities}
-                    </p>
+                    <h3 className="mt-1 font-display font-semibold text-[21px] text-[#090D16] leading-snug">
+                      {vertical.vertical}
+                    </h3>
                   </div>
                 </div>
 
-                <p className="pt-4 border-t border-[#E2E4E9] text-[12.5px] text-[#525866] leading-relaxed">
-                  {vertical.governanceNote}
-                </p>
+                <div className="lg:col-span-5">
+                  <span className="font-mono-tech text-[#525866] block text-[10px]">
+                    AREAS OF RESPONSIBILITY
+                  </span>
+                  <p className="text-[14px] text-[#090D16] mt-1 leading-relaxed">
+                    {vertical.responsibilities}
+                  </p>
+                </div>
+
+                <div className="lg:col-span-3 lg:text-right space-y-2">
+                  <span className="inline-flex items-center gap-1.5 font-mono-tech text-[#525866]">
+                    <MapPin className="w-3 h-3 text-[#9E7E43]" />
+                    {vertical.office}
+                  </span>
+                  <p className="text-[12px] text-[#525866] leading-relaxed">
+                    {vertical.governanceNote}
+                  </p>
+                </div>
               </article>
             ))}
           </div>

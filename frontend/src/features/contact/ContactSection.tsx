@@ -120,7 +120,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ firmConfig }) =>
   return (
     <section id="contact" className="py-20 sm:py-28 bg-white border-b border-[#E2E4E9]">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <SectionTransition index="14" label="CONTACT AURELIA & CO." />
+        <SectionTransition index="14" label="CONTACT AURELIA & CO." variant="eyebrow" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left: Heading + Regional Desk Vector Map + Office Presence */}

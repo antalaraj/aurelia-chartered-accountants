@@ -62,12 +62,12 @@ export const FaqSection: React.FC = () => {
   };
 
   return (
-    <section id="faqs" className="py-20 sm:py-28 bg-[#F7F7F5] border-b border-[#E2E4E9]">
+    <section id="faqs" className="py-20 sm:py-28 bg-[#F7F7F5] border-b border-[#E2E4E9] overflow-x-clip">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <SectionTransition index="13" label="FREQUENTLY ASKED QUESTIONS" />
+        <SectionTransition index="13" label="FREQUENTLY ASKED QUESTIONS" variant="eyebrow" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
             <RevealText
               variant="word"
               text="Common Practice & Engagement Questions"

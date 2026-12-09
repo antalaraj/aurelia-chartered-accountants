@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { RevealText } from '../../components/animations/RevealText';
 import { SectionTransition } from '../../components/animations/SectionTransition';
-import { prefersReducedMotion, prepareSvgStrokes } from '../../components/animations/svgUtils';
+import { prefersReducedMotion } from '../../components/animations/svgUtils';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -68,7 +68,7 @@ const LIFECYCLE_STAGES = [
 
 export const LifecycleSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const pathwayRef = useRef<SVGPathElement | null>(null);
+  const spineRef = useRef<HTMLDivElement | null>(null);
   const [activeStage, setActiveStage] = useState(0);
 
   useEffect(() => {
@@ -76,19 +76,33 @@ export const LifecycleSection: React.FC = () => {
     if (!section || prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
-      if (pathwayRef.current) {
-        prepareSvgStrokes([pathwayRef.current]);
-        gsap.to(pathwayRef.current, {
-          strokeDashoffset: 0,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 65%',
-            end: 'center center',
-            scrub: 0.4,
-          },
-        });
+      if (spineRef.current) {
+        gsap.fromTo(
+          spineRef.current,
+          { scaleY: 0, transformOrigin: 'top center' },
+          {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top 65%',
+              end: 'bottom 80%',
+              scrub: 0.35,
+            },
+          }
+        );
       }
+
+      const nodes = gsap.utils.toArray<HTMLElement>('.lifecycle-node');
+      nodes.forEach((node, idx) => {
+        ScrollTrigger.create({
+          trigger: node,
+          start: 'top 65%',
+          end: 'bottom 45%',
+          onEnter: () => setActiveStage(idx),
+          onEnterBack: () => setActiveStage(idx),
+        });
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -101,140 +115,90 @@ export const LifecycleSection: React.FC = () => {
       className="py-20 sm:py-28 bg-white border-b border-[#E2E4E9]"
     >
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <SectionTransition index="08" label="CLIENT RELATIONSHIP" />
+        <SectionTransition index="08" label="CLIENT RELATIONSHIP" variant="eyebrow" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-16">
           <div className="lg:col-span-7">
             <RevealText
               variant="word"
               text="Professional Support Across the Business Lifecycle"
-              className="font-display font-semibold text-[32px] sm:text-[42px] text-[#090D16]"
+              className="font-display font-semibold text-[34px] sm:text-[46px] text-[#090D16] leading-[1.06]"
             />
           </div>
-          <div className="lg:col-span-5">
-            <p className="text-[14.5px] text-[#525866] leading-relaxed">
-              As an enterprise evolves from incorporation through expansion and institutional
-              governance, financial reporting and statutory obligations grow in complexity.
-              Services are scoped selectively to match each stage.
-            </p>
-          </div>
+          <p className="lg:col-span-5 text-[14.5px] text-[#525866] leading-relaxed">
+            As an enterprise progresses from incorporation to multi-entity governance, regulatory
+            obligations expand in scope. Support is calibrated cleanly to each stage without
+            unnecessary complexity.
+          </p>
         </div>
 
-        {/* Continuous Scroll-Drawn SVG Business Lifecycle Pathway (Desktop) */}
-        <div className="hidden lg:block mb-10 border border-[#E2E4E9] bg-[#F7F7F5]/60 p-6">
-          <div className="flex items-center justify-between pb-3 mb-2 border-b border-[#E2E4E9]">
-            <span className="font-mono-tech text-[#9E7E43]">
-              LIFECYCLE CONTINUUM · 01 FORMATION TO 08 INSTITUTIONAL ADVISORY
-            </span>
-            <span className="font-mono-tech text-[10px] text-[#525866]">
-              ACTIVE STAGE: {LIFECYCLE_STAGES[activeStage].title.toUpperCase()}
-            </span>
-          </div>
+        {/* Continuous Alternating Stepped Pathway (Replaces repetitive 4x2 grid) */}
+        <div className="relative">
+          {/* Central Spine on Desktop / Left Spine on Mobile */}
+          <div
+            aria-hidden="true"
+            className="absolute top-2 bottom-2 left-3.5 md:left-1/2 md:-translate-x-1/2 w-px bg-[#E2E4E9]"
+          />
+          <div
+            ref={spineRef}
+            aria-hidden="true"
+            className="absolute top-2 bottom-2 left-3.5 md:left-1/2 md:-translate-x-1/2 w-[1.5px] bg-[#9E7E43]"
+          />
 
-          <svg
-            viewBox="0 0 1120 110"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="w-full h-auto"
-            role="img"
-            aria-label="Continuous 8-stage client business lifecycle progression pathway"
-          >
-            {/* Base track */}
-            <path
-              d="M55 58 C160 22, 220 92, 345 58 C470 24, 530 92, 655 58 C780 24, 860 92, 1065 58"
-              stroke="#E2E4E9"
-              strokeWidth="2"
-            />
-            {/* Scroll-drawn bronze pathway */}
-            <path
-              ref={pathwayRef}
-              d="M55 58 C160 22, 220 92, 345 58 C470 24, 530 92, 655 58 C780 24, 860 92, 1065 58"
-              stroke="#9E7E43"
-              strokeWidth="2"
-            />
-
+          <div className="space-y-8 md:space-y-6">
             {LIFECYCLE_STAGES.map((stage, idx) => {
-              const cx = 55 + idx * 144.2;
-              const cy = idx % 2 === 0 ? 58 : idx % 4 === 1 ? 45 : 70;
-              const isSelected = idx === activeStage;
+              const isRight = idx % 2 === 1;
+              const active = idx === activeStage;
               return (
-                <g
+                <div
                   key={stage.step}
+                  onMouseEnter={() => setActiveStage(idx)}
                   onClick={() => setActiveStage(idx)}
-                  className="cursor-pointer"
+                  className="lifecycle-node relative grid grid-cols-1 md:grid-cols-2 items-center gap-6 cursor-pointer"
                 >
-                  <circle
-                    cx={cx}
-                    cy={cy}
-                    r={isSelected ? 9 : 6}
-                    fill={isSelected ? '#090D16' : '#FFFFFF'}
-                    stroke={isSelected ? '#9E7E43' : '#090D16'}
-                    strokeWidth="1.5"
-                  />
-                  {isSelected && <circle cx={cx} cy={cy} r="2.8" fill="#10B981" />}
-                  <text
-                    x={cx}
-                    y="16"
-                    textAnchor="middle"
-                    fill={isSelected ? '#090D16' : '#525866'}
-                    fontSize="9"
-                    fontWeight={isSelected ? '600' : '400'}
-                    fontFamily="Geist Mono, monospace"
-                  >
-                    {stage.step}
-                  </text>
-                  <text
-                    x={cx}
-                    y="102"
-                    textAnchor="middle"
-                    fill={isSelected ? '#9E7E43' : '#525866'}
-                    fontSize="8.5"
-                    fontFamily="Geist Mono, monospace"
-                  >
-                    {stage.horizon.toUpperCase()}
-                  </text>
-                </g>
-              );
-            })}
-          </svg>
-        </div>
-
-        {/* 8-Stage Matrix (Responsive Horizontal/Grid Cards) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-[#E2E4E9]">
-          {LIFECYCLE_STAGES.map((stage, idx) => {
-            const active = idx === activeStage;
-            return (
-              <article
-                key={stage.step}
-                onMouseEnter={() => setActiveStage(idx)}
-                onClick={() => setActiveStage(idx)}
-                className={`p-6 border-r border-b border-[#E2E4E9] cursor-pointer transition-colors flex flex-col justify-between gap-4 ${
-                  active ? 'bg-[#F7F7F5]' : 'bg-white hover:bg-[#F7F7F5]/60'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono-tech text-[#9E7E43]">Stage {stage.step}</span>
+                  {/* Milestone Diamond Marker */}
                   <span
-                    className={`font-mono-tech text-[10px] px-2 py-0.5 border ${
+                    aria-hidden="true"
+                    className={`absolute left-[9px] md:left-1/2 md:-translate-x-1/2 top-5 md:top-1/2 md:-translate-y-1/2 w-3 h-3 rotate-45 border transition-colors ${
                       active
-                        ? 'bg-[#090D16] text-white border-[#090D16]'
-                        : 'bg-[#F7F7F5] text-[#525866] border-[#E2E4E9]'
+                        ? 'bg-[#090D16] border-[#9E7E43]'
+                        : 'bg-white border-[#9E7E43]/70'
+                    }`}
+                  />
+
+                  <div
+                    className={`pl-10 md:pl-0 ${
+                      isRight ? 'md:col-start-2 md:pl-12' : 'md:col-start-1 md:pr-12 md:text-right'
                     }`}
                   >
-                    {stage.horizon}
-                  </span>
+                    <div
+                      className={`border-b pb-6 transition-colors ${
+                        active ? 'border-[#9E7E43]' : 'border-[#E2E4E9]'
+                      }`}
+                    >
+                      <div
+                        className={`flex items-center gap-3 ${
+                          isRight ? 'md:justify-start' : 'md:justify-end'
+                        }`}
+                      >
+                        <span className="font-mono-tech text-[#9E7E43]">STAGE {stage.step}</span>
+                        <span className="font-mono-tech text-[10px] px-2 py-0.5 bg-[#F7F7F5] border border-[#E2E4E9] text-[#525866]">
+                          {stage.horizon}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-2 font-display font-medium text-[21px] sm:text-[23px] text-[#090D16]">
+                        {stage.title}
+                      </h3>
+                      <p className="mt-1.5 text-[14px] text-[#525866] leading-relaxed">
+                        {stage.detail}
+                      </p>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-display font-medium text-[18.5px] text-[#090D16] leading-snug">
-                    {stage.title}
-                  </h3>
-                  <p className="mt-2 text-[13.5px] text-[#525866] leading-relaxed">
-                    {stage.detail}
-                  </p>
-                </div>
-              </article>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

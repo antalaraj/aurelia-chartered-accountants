@@ -124,9 +124,14 @@ export const TaxEstimatorSection: React.FC = () => {
             {/* Gross Annual Income */}
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <label htmlFor="gross-income-input" className="text-[13.5px] font-medium text-[#090D16]">
-                  Gross Annual Income (INR)
-                </label>
+                <div>
+                  <label htmlFor="gross-income-input" className="text-[13.5px] font-medium text-[#090D16] block">
+                    Gross Annual Income (INR)
+                  </label>
+                  <span className="font-mono-tech text-[10px] text-[#9E7E43]">
+                    {(input.gross_income / 100_000).toFixed(2)} LAKHS
+                  </span>
+                </div>
                 <input
                   id="gross-income-input"
                   type="number"

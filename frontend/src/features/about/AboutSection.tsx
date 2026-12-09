@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { RevealText } from '../../components/animations/RevealText';
+import { LineReveal } from '../../components/animations/LineReveal';
 import { SectionTransition } from '../../components/animations/SectionTransition';
 import { LineDraw } from '../../components/animations/LineDraw';
 import { prefersReducedMotion } from '../../components/animations/svgUtils';
@@ -14,34 +15,34 @@ interface AboutSectionProps {
   firmConfig: FirmPublicConfig;
 }
 
-const EVOLUTION_NODES = [
+const EVOLUTION_COLUMNS = [
   {
     index: '01',
-    phase: 'Foundation Architecture',
-    title: 'Statutory Audit & Direct Tax Practice',
+    phase: 'Foundation',
+    title: 'Statutory Audit & Direct Tax',
     detail:
-      'Structured around statutory audit discipline, direct tax compliance, and clear financial reporting standards.',
+      'Built around statutory audit independence, tax compliance rigour, and clear financial statement discipline.',
   },
   {
     index: '02',
-    phase: 'Practice Expansion',
-    title: 'Internal Controls & Indirect Taxation',
+    phase: 'Controls & Tax',
+    title: 'Internal Audit & GST Governance',
     detail:
-      'Extended capabilities across risk-based internal audits, Ind AS reporting advisory, and multi-jurisdiction GST compliance.',
+      'Extended into risk-based internal controls, Ind AS reporting opinions, and multi-state GST reconciliation.',
   },
   {
     index: '03',
-    phase: 'Advisory Integration',
-    title: 'Transaction Diligence, Valuation & FEMA',
+    phase: 'Advisory',
+    title: 'Transaction, Valuation & FEMA',
     detail:
-      'Integrated financial due diligence, regulatory valuation, Virtual CFO governance, and RBI FEMA / MCA corporate filings.',
+      'Integrated financial due diligence, regulatory valuation standards, Virtual CFO reporting, and RBI / MCA compliance.',
   },
   {
     index: '04',
-    phase: 'Regional Coordination',
-    title: 'Multi-Desk Client Service Delivery',
+    phase: 'Coordination',
+    title: 'Multi-City Practice Delivery',
     detail:
-      'Coordinated practice desks aligning technical reviews across Mumbai, Ahmedabad, and Bengaluru.',
+      'Aligned technical review standards coordinating assignments across Mumbai, Ahmedabad, and Bengaluru.',
   },
 ];
 
@@ -80,41 +81,48 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ firmConfig }) => {
       id="about"
       className="py-20 sm:py-28 bg-white border-b border-[#E2E4E9] overflow-x-clip"
     >
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-16">
-        <SectionTransition index="02" label="WHO WE ARE" />
-
-        {/* Two-column editorial storytelling */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-20">
+        {/* Two-column asymmetric editorial introduction */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           <div className="lg:col-span-6 space-y-6">
+            <SectionTransition index="02" label="WHO WE ARE" variant="eyebrow" />
+
             <RevealText
               variant="word"
               text="An Established Practice. A Disciplined Approach."
-              className="font-display font-semibold text-[32px] sm:text-[42px] text-[#090D16] leading-[1.08] tracking-[-0.035em]"
+              className="font-display font-semibold text-[34px] sm:text-[46px] text-[#090D16] leading-[1.06] tracking-[-0.035em]"
             />
 
-            <div className="space-y-4 text-[15.5px] text-[#525866] leading-[1.72]">
-              <p>
-                Aurelia &amp; Co. is an Indian Chartered Accountancy and financial advisory practice
-                delivering structured engagements across statutory and internal audit, direct and
-                indirect taxation, transaction advisory, valuation, and corporate regulatory
-                compliance.
-              </p>
-              <p>
-                Each mandate is approached through transparent scoping, methodical workpaper
-                documentation, and independent partner-level review. Rather than treating statutory
-                compliance as an isolated annual formality, we assist boards and finance leaders in
-                building dependable controls and governance clarity.
-              </p>
-              <p>
-                Professional independence, client confidentiality, and adherence to the ethical
-                framework of the Institute of Chartered Accountants of India (ICAI) govern every
-                aspect of our work.
-              </p>
+            <div className="space-y-4 text-[15.5px] text-[#525866] leading-[1.74] max-w-xl">
+              <LineReveal delay={0.05}>
+                <p>
+                  Aurelia &amp; Co. is an Indian Chartered Accountancy and financial advisory
+                  practice delivering structured engagements across{' '}
+                  <strong className="font-medium text-[#090D16]">
+                    statutory and internal audit, taxation, transaction valuation, and corporate
+                    compliance
+                  </strong>
+                  .
+                </p>
+              </LineReveal>
+              <LineReveal delay={0.14}>
+                <p>
+                  Each mandate is executed through transparent scoping, methodical workpaper
+                  documentation, and independent partner-level review—helping boards and finance
+                  teams establish dependable reporting controls rather than last-minute filings.
+                </p>
+              </LineReveal>
+              <LineReveal delay={0.22}>
+                <p>
+                  Professional independence, confidentiality, and adherence to the ethical standards
+                  of the Institute of Chartered Accountants of India (ICAI) govern every engagement.
+                </p>
+              </LineReveal>
             </div>
 
             <LineDraw accent="bronze" />
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-1">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-1">
               {firmConfig.establishedYearConfirmed && firmConfig.establishedYear ? (
                 <div>
                   <span className="font-mono-tech text-[#525866] block">ESTABLISHED</span>
@@ -124,9 +132,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ firmConfig }) => {
                 </div>
               ) : (
                 <div>
-                  <span className="font-mono-tech text-[#525866] block">STANDARDS</span>
+                  <span className="font-mono-tech text-[#525866] block">GOVERNANCE</span>
                   <p className="mt-1 text-[14px] font-medium text-[#090D16]">
-                    ICAI Ethical Code
+                    ICAI Ethical Framework
                   </p>
                 </div>
               )}
@@ -135,7 +143,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ firmConfig }) => {
                 <p className="mt-1 text-[14px] font-medium text-[#090D16]">{confirmedOffices}</p>
               </div>
               <div>
-                <span className="font-mono-tech text-[#525866] block">PRACTICE SCOPE</span>
+                <span className="font-mono-tech text-[#525866] block">FOCUS</span>
                 <p className="mt-1 text-[14px] font-medium text-[#090D16]">
                   Assurance, Tax &amp; Advisory
                 </p>
@@ -148,53 +156,56 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ firmConfig }) => {
           </div>
         </div>
 
-        {/* Practice Architecture & Evolution Timeline */}
-        <div className="pt-12 border-t border-[#E2E4E9]">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div>
+        {/* Open Architectural Ledger Continuum (Zero Repetitive Box Cards) */}
+        <div className="pt-14 border-t border-[#E2E4E9]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10">
+            <div className="lg:col-span-7">
               <span className="font-mono-tech text-[#9E7E43]">PRACTICE ARCHITECTURE</span>
-              <h3 className="mt-2 font-display font-semibold text-[26px] sm:text-[32px] text-[#090D16]">
+              <h3 className="mt-2 font-display font-semibold text-[28px] sm:text-[34px] text-[#090D16]">
                 Multi-Disciplinary Practice Evolution
               </h3>
             </div>
-            <p className="text-[13.5px] text-[#525866] max-w-md">
-              A coordinated progression across statutory assurance, taxation, valuation, and
-              corporate regulatory advisory.
+            <p className="lg:col-span-5 text-[14px] text-[#525866] leading-relaxed">
+              A coordinated progression across statutory assurance, direct and indirect taxation,
+              valuation, and regulatory advisory.
             </p>
           </div>
 
-          <div className="relative">
+          <div className="relative pt-8">
             <div
               aria-hidden="true"
-              className="hidden lg:block absolute top-4 left-0 right-0 h-px bg-[#E2E4E9]"
+              className="hidden lg:block absolute top-0 left-0 right-0 h-px bg-[#E2E4E9]"
             />
             <div
               ref={railRef}
               aria-hidden="true"
-              className="hidden lg:block absolute top-4 left-0 right-0 h-px bg-[#9E7E43]"
+              className="hidden lg:block absolute top-0 left-0 right-0 h-[1.5px] bg-[#9E7E43]"
             />
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-2">
-              {EVOLUTION_NODES.map((step) => (
-                <article
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#E2E4E9]">
+              {EVOLUTION_COLUMNS.map((step) => (
+                <div
                   key={step.index}
-                  className="group relative bg-[#F7F7F5]/65 border border-[#E2E4E9] hover:border-[#9E7E43] transition-colors p-6 flex flex-col justify-between gap-4"
+                  className="py-6 md:px-6 first:md:pl-0 last:md:pr-0 flex flex-col justify-between gap-4 group"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-2 font-mono-tech text-[#9E7E43]">
-                      <span className="w-2 h-2 bg-[#090D16] group-hover:bg-[#9E7E43] transition-colors" />
-                      {step.index} · {step.phase}
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono-tech text-[#9E7E43]">
+                      {step.index} // {step.phase.toUpperCase()}
                     </span>
+                    <span
+                      aria-hidden="true"
+                      className="w-1.5 h-1.5 rounded-full bg-[#E2E4E9] group-hover:bg-[#9E7E43] transition-colors"
+                    />
                   </div>
                   <div>
-                    <h4 className="font-display font-medium text-[18px] text-[#090D16] leading-snug">
+                    <h4 className="font-display font-medium text-[19px] text-[#090D16] leading-snug">
                       {step.title}
                     </h4>
-                    <p className="mt-2 text-[13.5px] text-[#525866] leading-relaxed">
+                    <p className="mt-2.5 text-[13.5px] text-[#525866] leading-relaxed">
                       {step.detail}
                     </p>
                   </div>
-                </article>
+                </div>
               ))}
             </div>
           </div>

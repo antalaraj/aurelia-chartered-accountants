@@ -16,12 +16,6 @@ export const PracticeAreasSection: React.FC<PracticeAreasSectionProps> = ({
   loading,
   onSelectArea,
 }) => {
-  const handleCardPointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-    e.currentTarget.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-  };
-
   return (
     <section
       id="practice-areas"
@@ -30,109 +24,116 @@ export const PracticeAreasSection: React.FC<PracticeAreasSectionProps> = ({
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
         <SectionTransition index="05" label="PRACTICE AREAS & SERVICES" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-16">
           <div className="lg:col-span-7">
             <RevealText
               variant="word"
               text="Core Chartered Accountancy & Advisory Services"
-              className="font-display font-semibold text-[32px] sm:text-[42px] text-[#090D16]"
+              className="font-display font-semibold text-[34px] sm:text-[46px] text-[#090D16] leading-[1.06]"
             />
           </div>
           <div className="lg:col-span-5">
             <p className="text-[15px] text-[#525866] leading-relaxed">
-              Four core service verticals supporting corporate governance, statutory compliance,
-              taxation, and transaction diligence. Select any practice to inspect scope,
-              deliverables, and applicable regulatory frameworks.
+              Four distinct service verticals spanning statutory audit, direct and indirect tax,
+              valuation, and regulatory compliance. Select any vertical to inspect scope,
+              deliverables, and applicable statutory standards.
             </p>
           </div>
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="space-y-8">
             {[0, 1, 2, 3].map((idx) => (
-              <div key={idx} className="h-[440px] bg-white border border-[#E2E4E9] animate-pulse" />
+              <div key={idx} className="h-72 bg-white border border-[#E2E4E9] animate-pulse" />
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {practiceAreas.map((area) => (
-              <article
-                key={area.id}
-                onPointerMove={handleCardPointerMove}
-                className="spotlight-card bg-white border border-[#E2E4E9] hover:border-[#9E7E43] transition-colors p-6 sm:p-8 flex flex-col justify-between gap-6 group"
-              >
-                <div className="space-y-5">
-                  <div className="flex items-center justify-between gap-4 pb-3 border-b border-[#E2E4E9]">
-                    <span className="font-mono-tech text-[#9E7E43]">Practice {area.index}</span>
-                    <span className="font-mono-tech text-[#525866]">
-                      {area.services.length} Service Lines
-                    </span>
+          <div className="border-t border-[#E2E4E9] divide-y divide-[#E2E4E9]">
+            {practiceAreas.map((area, idx) => {
+              const reversed = idx % 2 === 1;
+              return (
+                <article
+                  key={area.id}
+                  className="py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center group"
+                >
+                  {/* Custom Graphic Showcase Column */}
+                  <div className={`lg:col-span-6 ${reversed ? 'lg:order-2' : 'lg:order-1'}`}>
+                    <PracticeGraphic areaId={area.id} />
                   </div>
 
-                  {/* Custom Bespoke Graphic Per Service Vertical */}
-                  <PracticeGraphic areaId={area.id} />
-
-                  <div>
-                    <h3 className="font-display font-semibold text-[24px] sm:text-[27px] text-[#090D16] group-hover:text-[#090D16]">
-                      {area.title}
-                    </h3>
-                    <p className="mt-2 text-[14.5px] text-[#525866] leading-relaxed">
-                      {area.overview}
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                    <div>
-                      <span className="font-mono-tech text-[#525866] block mb-2">
-                        Scope of Assistance
+                  {/* Editorial Narrative & Deliverables Column */}
+                  <div className={`lg:col-span-6 space-y-6 ${reversed ? 'lg:order-1' : 'lg:order-2'}`}>
+                    <div className="flex items-center justify-between gap-4 pb-3 border-b border-[#E2E4E9]">
+                      <span className="font-mono-tech text-[#9E7E43]">
+                        PRACTICE {area.index}
                       </span>
-                      <ul className="space-y-1.5 text-[13.5px] text-[#090D16]">
-                        {area.services.map((service) => (
-                          <li key={service} className="flex items-center gap-2">
-                            <span
-                              className="w-1.5 h-px bg-[#9E7E43] shrink-0 transition-all duration-300 group-hover:w-2.5"
-                              aria-hidden="true"
-                            />
-                            <span>{service}</span>
-                          </li>
-                        ))}
-                      </ul>
+                      <span className="font-mono-tech text-[#525866]">
+                        {area.services.length} SERVICE LINES
+                      </span>
                     </div>
 
                     <div>
-                      <span className="font-mono-tech text-[#525866] block mb-2">
-                        Key Frameworks &amp; Deliverables
+                      <h3 className="font-display font-semibold text-[28px] sm:text-[34px] text-[#090D16] leading-tight">
+                        {area.title}
+                      </h3>
+                      <p className="mt-3 text-[15px] text-[#525866] leading-relaxed">
+                        {area.overview}
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                      <div>
+                        <span className="font-mono-tech text-[#525866] block mb-2.5">
+                          Scope of Assistance
+                        </span>
+                        <ul className="space-y-2 text-[13.5px] text-[#090D16]">
+                          {area.services.map((service) => (
+                            <li key={service} className="flex items-center gap-2.5">
+                              <span
+                                className="w-2 h-px bg-[#9E7E43] shrink-0 transition-all duration-300 group-hover:w-3.5"
+                                aria-hidden="true"
+                              />
+                              <span>{service}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div>
+                        <span className="font-mono-tech text-[#525866] block mb-2.5">
+                          Frameworks &amp; Outputs
+                        </span>
+                        <ul className="space-y-1.5 text-[13px] text-[#525866]">
+                          {area.applicableLawsAndStandards.slice(0, 2).map((law) => (
+                            <li key={law}>{law}</li>
+                          ))}
+                          {area.typicalDeliverables.slice(0, 1).map((del) => (
+                            <li key={del} className="text-[#090D16] font-medium pt-1">
+                              {del}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    <div className="pt-4 flex flex-wrap items-center justify-between gap-4 border-t border-[#E2E4E9]">
+                      <span className="text-[12px] text-[#525866]">
+                        Governed by formal engagement charter
                       </span>
-                      <ul className="space-y-1.5 text-[13px] text-[#525866]">
-                        {area.applicableLawsAndStandards.slice(0, 2).map((law) => (
-                          <li key={law}>{law}</li>
-                        ))}
-                        {area.typicalDeliverables.slice(0, 1).map((del) => (
-                          <li key={del} className="text-[#090D16]">
-                            Deliverable: {del}
-                          </li>
-                        ))}
-                      </ul>
+                      <button
+                        type="button"
+                        aria-label={`View ${area.title} scope and deliverables`}
+                        onClick={() => onSelectArea(area)}
+                        className="inline-flex items-center gap-2.5 bg-[#090D16] text-white px-4 py-2.5 text-[13px] font-medium hover:bg-[#192134] transition-colors group/btn"
+                      >
+                        <span>View Scope &amp; Deliverables</span>
+                        <ArrowRight className="w-4 h-4 text-[#9E7E43] transition-transform duration-300 group-hover/btn:translate-x-1" />
+                      </button>
                     </div>
                   </div>
-                </div>
-
-                <div className="pt-5 border-t border-[#E2E4E9] flex items-center justify-between gap-4">
-                  <span className="text-[12px] text-[#525866]">
-                    Governed by formal engagement scope
-                  </span>
-                  <button
-                    type="button"
-                    aria-label={`View ${area.title} scope and deliverables`}
-                    onClick={() => onSelectArea(area)}
-                    className="inline-flex items-center gap-2 text-[13.5px] font-medium text-[#090D16] hover:text-[#9E7E43] transition-colors group/btn"
-                  >
-                    <span>View Scope &amp; Deliverables</span>
-                    <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
-                  </button>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         )}
       </div>

@@ -122,18 +122,18 @@ export const ComplianceCalendarSection: React.FC<ComplianceCalendarSectionProps>
           </div>
         </div>
 
-        {/* Visual Architectural Month Timeline Strip */}
-        <div className="bg-white border border-[#E2E4E9] p-4 sm:p-5 mb-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-            <span className="font-mono-tech text-[#525866]">
+        {/* Architectural Obsidian Reference Summary Bar */}
+        <div className="bg-[#090D16] text-white p-4 sm:p-5 mb-4 flex flex-wrap items-center justify-between gap-4 border border-[#090D16]">
+          <div className="space-y-1">
+            <span className="font-mono-tech text-[#9E7E43] block">
               PERIOD TIMELINE · SELECT REFERENCE WINDOW
             </span>
-            <span className="font-mono-tech text-[10px] text-[#9E7E43]">
-              {filteredItems.length} OF {items.length} REFERENCE FILINGS VISIBLE
-            </span>
+            <p className="text-[12.5px] text-white/70">
+              Showing {filteredItems.length} of {items.length} statutory &amp; compliance entries
+            </p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5">
             {monthOptions.map((month) => {
               const active = selectedMonth === month;
               return (
@@ -141,10 +141,10 @@ export const ComplianceCalendarSection: React.FC<ComplianceCalendarSectionProps>
                   key={month}
                   type="button"
                   onClick={() => setSelectedMonth(month)}
-                  className={`relative px-3.5 py-1.5 font-mono-tech text-[11px] border transition-colors ${
+                  className={`relative px-3 py-1.5 font-mono-tech text-[10.5px] border transition-colors ${
                     active
-                      ? 'bg-[#090D16] text-white border-[#090D16]'
-                      : 'bg-[#F7F7F5] text-[#525866] border-[#E2E4E9] hover:border-[#9E7E43]'
+                      ? 'bg-[#9E7E43] text-white border-[#9E7E43]'
+                      : 'bg-white/5 text-white/75 border-white/15 hover:border-[#9E7E43]'
                   }`}
                 >
                   {month === 'All' ? 'All Periods' : month}

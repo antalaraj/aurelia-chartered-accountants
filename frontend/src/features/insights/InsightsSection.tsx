@@ -168,9 +168,9 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({
               </motion.article>
             )}
 
-            {/* Secondary Editorial Grid */}
+            {/* Secondary Editorial Grid — Varied Publication Weights */}
             {secondaryArticles.length > 0 && (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
                 {secondaryArticles.map((article, idx) => (
                   <motion.article
                     key={article.id}
@@ -181,7 +181,13 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({
                       delay: Math.min(idx * 0.05, 0.25),
                       ease: [0.16, 1, 0.3, 1],
                     }}
-                    className="group relative border border-[#E2E4E9] bg-[#F7F7F5]/45 hover:bg-white hover:border-[#9E7E43] transition-colors p-6 sm:p-7 flex flex-col justify-between gap-6"
+                    className={`group relative border border-[#E2E4E9] bg-[#F7F7F5]/45 hover:bg-white hover:border-[#9E7E43] transition-colors p-6 sm:p-7 flex flex-col justify-between gap-6 ${
+                      idx === 0 && secondaryArticles.length >= 3
+                        ? 'md:col-span-2 lg:col-span-6'
+                        : secondaryArticles.length >= 3
+                          ? 'lg:col-span-3'
+                          : 'lg:col-span-6'
+                    }`}
                   >
                     <span
                       aria-hidden="true"
