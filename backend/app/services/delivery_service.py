@@ -10,6 +10,10 @@ from uuid import uuid4
 import httpx
 
 from app.config import get_settings
+from app.services.db_service import (
+    has_recent_duplicate_enquiry,
+    insert_enquiry,
+)
 
 
 class EnquiryRateLimitError(Exception):
@@ -69,6 +73,19 @@ def _check_duplicate(fingerprint_source: str) -> str:
         raise DuplicateSubmissionError(
             "An identical enquiry was already received recently. Please avoid duplicate submissions."
         )
+
+    if settings.database_configured:
+        try:
+            if has_recent_duplicate_enquiry(digest, ttl):
+                raise DuplicateSubmissionError(
+                    "An identical enquiry was already received recently. Please avoid duplicate submissions."
+                )
+        except DuplicateSubmissionError:
+            raise
+        except Exception:
+            # If DB check fails, proceed to delivery attempt where DB errors are handled explicitly
+            pass
+
     return digest
 
 
@@ -94,8 +111,8 @@ def dispatch_enquiry(
 
     if not settings.enquiry_delivery_configured:
         raise DeliveryNotConfiguredError(
-            "Automated online enquiry delivery is not yet active because no transactional email "
-            "or CRM destination has been configured by the firm."
+            "Online enquiry delivery is not yet configured (no database, transactional email, "
+            "or CRM destination is active)."
         )
 
     _enforce_rate_limit(client_ip)
@@ -136,6 +153,19 @@ def dispatch_enquiry(
                 "Unable to reach the configured email delivery service."
             ) from exc
 
+        if settings.database_configured:
+            try:
+                insert_enquiry(
+                    reference_id=ref_code,
+                    kind=kind,
+                    subject=subject,
+                    payload=payload,
+                    dedup_hash=digest,
+                    delivery_channel="email",
+                )
+            except Exception:
+                pass
+
         _record_fingerprint(digest)
         return ref_code, submitted_at, "delivered", "email"
 
@@ -159,8 +189,39 @@ def dispatch_enquiry(
                 "Unable to reach the configured CRM intake endpoint."
             ) from exc
 
+        if settings.database_configured:
+            try:
+                insert_enquiry(
+                    reference_id=ref_code,
+                    kind=kind,
+                    subject=subject,
+                    payload=payload,
+                    dedup_hash=digest,
+                    delivery_channel="crm_webhook",
+                )
+            except Exception:
+                pass
+
         _record_fingerprint(digest)
         return ref_code, submitted_at, "delivered", "crm_webhook"
+
+    if settings.database_configured:
+        try:
+            insert_enquiry(
+                reference_id=ref_code,
+                kind=kind,
+                subject=subject,
+                payload=payload,
+                dedup_hash=digest,
+                delivery_channel="neon_postgres",
+            )
+        except Exception as exc:
+            raise DeliveryFailedError(
+                "Unable to save enquiry to the configured Neon PostgreSQL database."
+            ) from exc
+
+        _record_fingerprint(digest)
+        return ref_code, submitted_at, "stored", "neon_postgres"
 
     if settings.local_file_storage_configured and settings.submission_store_path:
         try:

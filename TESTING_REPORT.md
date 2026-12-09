@@ -4,11 +4,11 @@
 
 - **Command:** `.\.venv\Scripts\python.exe -m pytest -v` (in `backend/`)
 - **Environment:** Python 3.13.14, FastAPI 0.115.6, Pydantic 2.10.4, Pytest 8.3.4
-- **Result:** **20 passed in 0.61s** (0 failed, 1 AnyIO deprecation warning)
+- **Result:** **21 passed in 1.44s** (0 failed, 1 AnyIO deprecation warning)
 
 ### Covered Test Cases
-- `tests/test_api.py` (15 tests):
-  - `GET /api/health` returns `200 OK`, `enquiryDeliveryConfigured`, `rateLimitingScope`, and `apiDocsExposed`
+- `tests/test_api.py` (16 tests):
+  - `GET /api/health` returns `200 OK`, `databaseConfigured`, `databaseConnected`, `enquiryDeliveryConfigured`, `rateLimitingScope`, and `apiDocsExposed`
   - `GET /api/firm-config` returns centralized firm identity without unverified public claims
   - `GET /api/practice-areas` returns 4 practice verticals
   - `GET /api/compliance`: default `confirmed` scope returns `[]` (`confirmedTotal: 0`, `provisionalTotal: 8`), excluding unverified deadlines; `scope=provisional&category=GST` returns 2 provisional GST entries marked unverified
@@ -22,6 +22,7 @@
   - `POST /api/contact` delivers via mocked `httpx.post` Resend mock (`200`, `AUR-CNT-*`; no real emails sent) and rejects duplicates (`409 duplicate_submission`)
   - `POST /api/contact` returns `502 delivery_failed` when mocked CRM webhook fails
   - `POST /api/contact` with `ENABLE_LOCAL_FILE_STORAGE=true` persists to `SUBMISSION_STORE_PATH`, returns `status: "stored"`, and explicitly avoids email delivery claims
+  - `POST /api/contact` with `DATABASE_URL` configured stores to Neon PostgreSQL (`delivery_channel: "neon_postgres"`, `status: "stored"`) without claiming email delivery
   - Production settings (`VERCEL=1`, `VERCEL_ENV=production`) disable `/api/docs` exposure (`expose_api_docs: False`) and exclude `localhost` from CORS `allowed_origins`
 - `tests/test_tax_service.py` (5 tests):
   - Resident salaried ₹12,75,000 yields `₹0` tax under New Regime (`₹75,000` std. deduction + `₹60,000` Sec 87A rebate)
@@ -34,11 +35,11 @@
 
 - **TypeScript Strict Check (`tsc -b`):** **Passed (0 errors)**
 - **ESLint (`eslint .`):** **Passed (0 errors, 0 warnings)**
-- **Vitest Suite (`vitest.mjs run`):** **2 test files, 10 passed (0 failed)** in 13.42s
+- **Vitest Suite (`vitest.mjs run`):** **2 test files, 10 passed (0 failed)** in 55.58s
   - `src/test/taxCalculator.test.ts` (4 tests): verified local FY 2026–27 slab logic, marginal relief, non-resident rules, and Old vs New comparison
   - `src/test/App.test.tsx` (6 tests): verified custom SVG compositions, hidden unverified partner names and unconfirmed office cities, interactive Values switcher (`Professional Competence`), `About Aurelia & Co.` heading, Practice Area slide-over sheet, Confirmed Compliance Calendar empty state + Provisional Schedule filtering, FAQ accordion, honest Contact & Consultation unavailability alerts without claiming delivery, Engagement Readiness Preview checklist, and Global Search (`Corporate Compliance & FEMA`)
-- **Production Build (`vite.js build`):** **Passed in 5.64s**
-  - Output: `dist/index.html` (2.04 kB), `dist/assets/index-C8JB347A.css` (50.12 kB), `dist/assets/icons-B3lU07Nk.js` (12.98 kB), `dist/assets/motion-BSNCze2e.js` (254.32 kB), `dist/assets/charts-Dvgwrpmy.js` (387.88 kB), `dist/assets/index-To_8BhG2.js` (446.81 kB)
+- **Production Build (`vite.js build`):** **Passed in 20.88s**
+  - Output: `dist/index.html` (2.04 kB), `dist/assets/index-C8JB347A.css` (50.12 kB), `dist/assets/icons-B3lU07Nk.js` (12.98 kB), `dist/assets/motion-BSNCze2e.js` (254.32 kB), `dist/assets/charts-Dvgwrpmy.js` (387.88 kB), `dist/assets/index-CJXCnKjy.js` (447.50 kB)
 
 ### Content & Authenticity Verification Summary
 - Sample partner names (`partners.json`, article authors, search/structured data): Removed completely (`partners.json = []`, `leadershipPublished: false`)

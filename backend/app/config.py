@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     duplicate_window_seconds: int = 120
 
     # Configured delivery / storage integrations (environment-only secrets)
+    database_url: Optional[str] = None
     resend_api_key: Optional[str] = None
     contact_recipient_email: Optional[str] = None
     contact_from_email: str = "Aurelia & Co. Enquiries <onboarding@resend.dev>"
@@ -62,6 +63,10 @@ class Settings(BaseSettings):
         return not self.is_production
 
     @property
+    def database_configured(self) -> bool:
+        return bool(self.database_url and self.database_url.strip())
+
+    @property
     def email_delivery_configured(self) -> bool:
         return bool(self.resend_api_key and self.contact_recipient_email)
 
@@ -82,6 +87,7 @@ class Settings(BaseSettings):
         return (
             self.email_delivery_configured
             or self.crm_delivery_configured
+            or self.database_configured
             or self.local_file_storage_configured
         )
 

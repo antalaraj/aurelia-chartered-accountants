@@ -96,16 +96,21 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ firmConfig }) =>
         contact_number: form.contact_number.trim(),
         message: form.message.trim(),
       });
-      const isStoredOnly = response.delivery_channel === 'durable_file_store';
+      const isStoredOnly =
+        response.delivery_channel === 'durable_file_store' ||
+        response.delivery_channel === 'neon_postgres';
       setConfirmation(response);
       pushToast({
         tone: 'success',
         title: isStoredOnly
           ? `Enquiry Stored (${response.reference_id})`
           : `Enquiry Delivered (${response.reference_id})`,
-        description: isStoredOnly
-          ? 'Saved to the configured intake store.'
-          : `Delivered via ${response.delivery_channel === 'email' ? 'transactional email' : 'CRM intake'}.`,
+        description:
+          response.delivery_channel === 'neon_postgres'
+            ? 'Saved to the Neon PostgreSQL intake store (no email sent).'
+            : isStoredOnly
+              ? 'Saved to the configured intake store.'
+              : `Delivered via ${response.delivery_channel === 'email' ? 'transactional email' : 'CRM intake'}.`,
       });
     } catch (err) {
       const msg =
@@ -210,7 +215,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ firmConfig }) =>
                 <div className="flex items-center justify-between gap-3">
                   <span className="font-mono-tech text-[#047857] inline-flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4" />{' '}
-                    {confirmation.delivery_channel === 'durable_file_store'
+                    {confirmation.delivery_channel === 'durable_file_store' ||
+                    confirmation.delivery_channel === 'neon_postgres'
                       ? 'ENQUIRY STORED'
                       : 'ENQUIRY DELIVERED'}
                   </span>
@@ -219,21 +225,25 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ firmConfig }) =>
                   </span>
                 </div>
                 <h3 className="font-display text-[22px] font-semibold text-[#090D16]">
-                  {confirmation.delivery_channel === 'durable_file_store'
-                    ? 'Enquiry Saved to Intake Store'
-                    : 'Thank You for Reaching Out'}
+                  {confirmation.delivery_channel === 'neon_postgres'
+                    ? 'Enquiry Saved to Database'
+                    : confirmation.delivery_channel === 'durable_file_store'
+                      ? 'Enquiry Saved to Intake Store'
+                      : 'Thank You for Reaching Out'}
                 </h3>
                 <p className="text-[14.5px] text-[#525866] leading-relaxed">{confirmation.message}</p>
                 <p className="text-[12px] text-[#525866]">
                   Service of interest:{' '}
                   <strong className="text-[#090D16]">{confirmation.service_of_interest}</strong> ·{' '}
-                  {confirmation.delivery_channel === 'durable_file_store'
-                    ? 'Storage channel: durable intake store (no email sent).'
-                    : `Delivery channel: ${
-                        confirmation.delivery_channel === 'email'
-                          ? 'transactional email'
-                          : 'CRM webhook'
-                      }.`}{' '}
+                  {confirmation.delivery_channel === 'neon_postgres'
+                    ? 'Storage channel: Neon PostgreSQL database (no email sent).'
+                    : confirmation.delivery_channel === 'durable_file_store'
+                      ? 'Storage channel: durable intake store (no email sent).'
+                      : `Delivery channel: ${
+                          confirmation.delivery_channel === 'email'
+                            ? 'transactional email'
+                            : 'CRM webhook'
+                        }.`}{' '}
                   Submitting an enquiry does not establish a client-practitioner relationship.
                 </p>
                 <button

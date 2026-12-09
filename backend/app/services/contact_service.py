@@ -29,7 +29,12 @@ def record_contact_enquiry(
         },
     )
 
-    if channel == "durable_file_store":
+    if channel == "neon_postgres":
+        msg = (
+            f"Your enquiry regarding {payload.service_of_interest} has been recorded in the "
+            f"Neon PostgreSQL intake store under reference {ref_code}. External email was not dispatched."
+        )
+    elif channel == "durable_file_store":
         msg = (
             f"Your enquiry regarding {payload.service_of_interest} has been recorded in the "
             f"configured intake store under reference {ref_code}. External email was not dispatched."

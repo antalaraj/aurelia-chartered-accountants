@@ -176,16 +176,21 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
         full_name: form.full_name.trim(),
         email: form.email.trim(),
       });
-      const isStoredOnly = res.delivery_channel === 'durable_file_store';
+      const isStoredOnly =
+        res.delivery_channel === 'durable_file_store' ||
+        res.delivery_channel === 'neon_postgres';
       setConfirmation(res);
       pushToast({
         tone: 'success',
         title: isStoredOnly
           ? `Consultation Request Stored (${res.reference_id})`
           : `Consultation Request Delivered (${res.reference_id})`,
-        description: isStoredOnly
-          ? 'Saved to the configured intake store.'
-          : `Delivered via ${res.delivery_channel === 'email' ? 'transactional email' : 'CRM intake'}.`,
+        description:
+          res.delivery_channel === 'neon_postgres'
+            ? 'Saved to the Neon PostgreSQL database (no email sent).'
+            : isStoredOnly
+              ? 'Saved to the configured intake store.'
+              : `Delivered via ${res.delivery_channel === 'email' ? 'transactional email' : 'CRM intake'}.`,
       });
     } catch (err) {
       const msg =
@@ -521,7 +526,8 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                         <div className="border border-[#10B981] bg-[#10B981]/[0.04] p-6 space-y-4">
                           <div className="flex items-center justify-between gap-3">
                             <span className="font-mono-tech text-[#047857]">
-                              {confirmation.delivery_channel === 'durable_file_store'
+                              {confirmation.delivery_channel === 'durable_file_store' ||
+                              confirmation.delivery_channel === 'neon_postgres'
                                 ? 'REQUEST STORED'
                                 : 'REQUEST DELIVERED'}
                             </span>
@@ -530,9 +536,11 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                             </span>
                           </div>
                           <h3 className="font-display text-[22px] font-semibold text-[#090D16]">
-                            {confirmation.delivery_channel === 'durable_file_store'
-                              ? 'Consultation Request Saved'
-                              : 'Consultation Request Delivered'}
+                            {confirmation.delivery_channel === 'neon_postgres'
+                              ? 'Consultation Saved to Database'
+                              : confirmation.delivery_channel === 'durable_file_store'
+                                ? 'Consultation Request Saved'
+                                : 'Consultation Request Delivered'}
                           </h3>
                           <p className="text-[14px] text-[#090D16] leading-relaxed">
                             {confirmation.message}
@@ -558,16 +566,19 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                             </div>
                             <div>
                               <dt className="font-mono-tech text-[#525866]">
-                                {confirmation.delivery_channel === 'durable_file_store'
+                                {confirmation.delivery_channel === 'durable_file_store' ||
+                                confirmation.delivery_channel === 'neon_postgres'
                                   ? 'STORAGE CHANNEL'
                                   : 'DELIVERY CHANNEL'}
                               </dt>
                               <dd className="font-medium mt-0.5">
-                                {confirmation.delivery_channel === 'durable_file_store'
-                                  ? 'Local intake store (no email sent)'
-                                  : confirmation.delivery_channel === 'email'
-                                    ? 'Transactional email'
-                                    : 'CRM intake webhook'}
+                                {confirmation.delivery_channel === 'neon_postgres'
+                                  ? 'Neon PostgreSQL database (no email sent)'
+                                  : confirmation.delivery_channel === 'durable_file_store'
+                                    ? 'Local intake store (no email sent)'
+                                    : confirmation.delivery_channel === 'email'
+                                      ? 'Transactional email'
+                                      : 'CRM intake webhook'}
                               </dd>
                             </div>
                           </dl>

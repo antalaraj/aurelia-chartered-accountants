@@ -32,7 +32,12 @@ def submit_consultation_request(
         },
     )
 
-    if channel == "durable_file_store":
+    if channel == "neon_postgres":
+        msg = (
+            f"Your consultation request ({ref_code}) has been saved in the Neon PostgreSQL "
+            "database for partner review. External email was not dispatched."
+        )
+    elif channel == "durable_file_store":
         msg = (
             f"Your consultation request ({ref_code}) has been saved in the configured intake store "
             "for partner office review. External email was not dispatched."

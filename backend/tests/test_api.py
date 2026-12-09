@@ -1,11 +1,27 @@
 from unittest.mock import MagicMock, patch
 from fastapi.testclient import TestClient
+import pytest
 
 from app.config import get_settings
 from app.main import app
 from app.services.delivery_service import reset_submission_guards
 
 client = TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def isolate_env_settings(monkeypatch):
+    """Ensure local backend/.env secrets or overrides do not leak into unit tests."""
+    monkeypatch.setenv("ENVIRONMENT", "")
+    monkeypatch.setenv("FRONTEND_ORIGIN", "")
+    monkeypatch.setenv("DATABASE_URL", "")
+    monkeypatch.setenv("RESEND_API_KEY", "")
+    monkeypatch.setenv("CONTACT_RECIPIENT_EMAIL", "")
+    monkeypatch.setenv("CRM_WEBHOOK_URL", "")
+    monkeypatch.setenv("ENABLE_LOCAL_FILE_STORAGE", "false")
+    get_settings.cache_clear()
+    yield
+    get_settings.cache_clear()
 
 
 def test_health_endpoint():
@@ -247,6 +263,39 @@ def test_durable_file_store_reports_storage_not_email_delivery(monkeypatch, tmp_
     finally:
         monkeypatch.delenv("ENABLE_LOCAL_FILE_STORAGE", raising=False)
         monkeypatch.delenv("SUBMISSION_STORE_PATH", raising=False)
+        get_settings.cache_clear()
+        reset_submission_guards()
+
+
+def test_neon_postgres_stores_enquiry_and_reports_storage_not_email_delivery(monkeypatch):
+    reset_submission_guards()
+    monkeypatch.setenv("DATABASE_URL", "postgresql://user:pass@ep-test.neon.tech/neondb?sslmode=require")
+    get_settings.cache_clear()
+
+    try:
+        with (
+            patch("app.services.delivery_service.has_recent_duplicate_enquiry", return_value=False),
+            patch("app.services.delivery_service.insert_enquiry") as mock_insert,
+        ):
+            res = client.post(
+                "/api/contact",
+                json={
+                    "name": "Siddharth Rao",
+                    "email": "siddharth@company.in",
+                    "contact_number": "+91 98200 44444",
+                    "service_of_interest": "Audit & Assurance",
+                    "message": "Enquiring about FY 2026-27 statutory audit timelines.",
+                },
+            )
+            assert res.status_code == 200
+            data = res.json()["data"]
+            assert data["status"] == "stored"
+            assert data["delivery_channel"] == "neon_postgres"
+            assert "neon postgresql" in data["message"].lower()
+            assert "not dispatched" in data["message"].lower()
+            assert mock_insert.call_count == 1
+    finally:
+        monkeypatch.setenv("DATABASE_URL", "")
         get_settings.cache_clear()
         reset_submission_guards()
 
