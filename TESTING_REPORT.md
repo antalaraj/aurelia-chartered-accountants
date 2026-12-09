@@ -29,8 +29,8 @@
 - **Vitest Suite:** `node ./node_modules/vitest/vitest.mjs run` — **2 test files, 8 passed (0 failed)**
   - `src/test/taxCalculator.test.ts` (4 tests): verified local FY 2026–27 slab logic, marginal relief, non-resident rules, and Old vs New comparison
   - `src/test/App.test.tsx` (4 tests): verified Hero rendering, Practice Area detail sheet opening, Compliance category filtering, Client Workspace checklist toggle & consultation validation, and Global Search filtering
-- **Production Build:** `node ./node_modules/vite/bin/vite.js build` — **Passed in 14.34s**
-  - Output chunks: `dist/index.html` (1.78 kB), `dist/assets/index-*.css` (40.88 kB), `dist/assets/icons-*.js` (21.28 kB), `dist/assets/motion-*.js` (167.96 kB), `dist/assets/charts-*.js` (387.88 kB), `dist/assets/index-*.js` (412.07 kB)
+- **Production Build:** `node ./node_modules/vite/bin/vite.js build` — **Passed in 9.01s**
+  - Output chunks: `dist/index.html` (1.78 kB), `dist/assets/index-*.css` (40.88 kB), `dist/assets/icons-*.js` (12.80 kB), `dist/assets/motion-*.js` (254.32 kB), `dist/assets/index-*.js` (333.08 kB), `dist/assets/charts-*.js` (387.88 kB)
 
 ## 3. Live Local Full-Stack HTTP Smoke Verification
 
