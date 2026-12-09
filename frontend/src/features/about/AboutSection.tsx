@@ -40,9 +40,9 @@ const EVOLUTION_COLUMNS = [
   {
     index: '04',
     phase: 'Coordination',
-    title: 'Multi-City Practice Delivery',
+    title: 'Structured Mandate Delivery',
     detail:
-      'Aligned technical review standards coordinating assignments across Mumbai, Ahmedabad, and Bengaluru.',
+      'Consistent review standards supporting closely held entities, corporate boards, and multi-unit operations across India.',
   },
 ];
 
@@ -74,7 +74,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ firmConfig }) => {
 
   const confirmedOffices = firmConfig.officesConfirmed
     ? firmConfig.offices.map((o) => o.city).join(', ')
-    : 'Mumbai, Ahmedabad & Bengaluru Desks';
+    : 'India Statutory Frameworks';
 
   return (
     <section
@@ -89,33 +89,34 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ firmConfig }) => {
 
             <RevealText
               variant="word"
-              text="An Established Practice. A Disciplined Approach."
+              text="A Disciplined Practice. Clear Statutory Perspective."
               className="font-display font-semibold text-[34px] sm:text-[46px] text-[#090D16] leading-[1.06] tracking-[-0.035em]"
             />
 
             <div className="space-y-4 text-[15.5px] text-[#525866] leading-[1.74] max-w-xl">
               <LineReveal delay={0.05}>
                 <p>
-                  Aurelia &amp; Co. is an Indian Chartered Accountancy and financial advisory
-                  practice delivering structured engagements across{' '}
+                  Aurelia &amp; Co. is a Chartered Accountancy practice serving companies,
+                  partnerships, and business owners across{' '}
                   <strong className="font-medium text-[#090D16]">
-                    statutory and internal audit, taxation, transaction valuation, and corporate
-                    compliance
+                    audit and assurance, direct and indirect taxation, financial due diligence, and
+                    corporate compliance
                   </strong>
                   .
                 </p>
               </LineReveal>
               <LineReveal delay={0.14}>
                 <p>
-                  Each mandate is executed through transparent scoping, methodical workpaper
-                  documentation, and independent partner-level review—helping boards and finance
-                  teams establish dependable reporting controls rather than last-minute filings.
+                  Each assignment begins with a clear definition of statutory scope, careful
+                  examination of underlying accounting records, and timely working-paper review—so
+                  management receives dependable reporting rather than last-minute filings.
                 </p>
               </LineReveal>
               <LineReveal delay={0.22}>
                 <p>
-                  Professional independence, confidentiality, and adherence to the ethical standards
-                  of the Institute of Chartered Accountants of India (ICAI) govern every engagement.
+                  Professional independence, client confidentiality, and adherence to the Code of
+                  Ethics of the Institute of Chartered Accountants of India (ICAI) guide every
+                  matter we undertake.
                 </p>
               </LineReveal>
             </div>
@@ -134,12 +135,14 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ firmConfig }) => {
                 <div>
                   <span className="font-mono-tech text-[#525866] block">GOVERNANCE</span>
                   <p className="mt-1 text-[14px] font-medium text-[#090D16]">
-                    ICAI Ethical Framework
+                    ICAI Code of Ethics
                   </p>
                 </div>
               )}
               <div>
-                <span className="font-mono-tech text-[#525866] block">REGIONAL DESKS</span>
+                <span className="font-mono-tech text-[#525866] block">
+                  {firmConfig.officesConfirmed ? 'CONFIRMED OFFICES' : 'JURISDICTION'}
+                </span>
                 <p className="mt-1 text-[14px] font-medium text-[#090D16]">{confirmedOffices}</p>
               </div>
               <div>

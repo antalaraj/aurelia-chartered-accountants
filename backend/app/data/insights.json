@@ -1,98 +1,98 @@
 [
   {
     "id": "insight-ita-2025-transition",
-    "title": "Navigating FY 2026–27 Direct Tax Compliance under the Income-tax Act, 2025",
-    "summary": "A technical briefing examining structural slab continuity, Section 87A rebate mechanics, and documentation readiness for corporate and individual taxpayers in FY 2026–27.",
+    "title": "Direct Tax Readiness for FY 2026–27 under the Income-tax Act, 2025",
+    "summary": "A practical summary of New Tax Regime slab continuity, Sec. 156 rebate rules (mapped from Sec. 87A), and pre-year-end Form 26AS / AIS reconciliation.",
     "category": "Taxation",
     "publishedAt": "December 2026",
-    "author": "Direct Tax Practice Desk",
-    "readingTime": "6 min read",
-    "source": "Reference: Income-tax Act, 2025 & Finance Act, 2026 (Verify prevailing CBDT circulars)",
+    "author": "Tax Practice Desk",
+    "readingTime": "5 min read",
+    "source": "Illustrative Note — Reference: Income-tax Act, 2025 (effective 1 April 2026) & Finance Act, 2026. Verify prevailing CBDT circulars.",
     "isIllustrative": true,
     "content": [
-      "For Financial Year 2026–27 (Assessment Year 2027–28), India's direct tax framework transitions into the modernized structure of the Income-tax Act, 2025 alongside Finance Act, 2026 provisions. Practical compliance depends heavily on clean reconciliation between Form 26AS, AIS/TIS statements, and audited books of account.",
-      "Under the New Tax Regime, resident individuals benefit from a seven-tier progressive structure up to ₹24,00,000, a ₹75,000 standard deduction for salaried taxpayers, and Section 87A rebate protection up to ₹12,00,000 of net taxable income (with marginal relief just above the threshold).",
-      "For corporate controllers and finance teams, quarterly advance tax projections should incorporate normalized profit estimates and deferred tax schedules early in Q3 to prevent interest exposure. Readers should verify specific notifications and CBDT circulars before relying on general commentary."
+      "Effective 1 April 2026, Financial Year 2026–27 marks the transition into the modernized Income-tax Act, 2025 (Tax Year 2026–27), alongside updates enacted through the Finance Act, 2026. While section numbering has been reorganised—for example, default regime rules moving to Section 202 and tax rebate provisions to Section 156—compliance workflows remain anchored in timely Form 26AS, AIS/TIS, and ledger reconciliations.",
+      "Under the default New Tax Regime for resident individuals, progressive slabs run up to ₹24,00,000, salaried individuals and pensioners are eligible for a ₹75,000 standard deduction, and resident individuals with net normal-rate taxable income up to ₹12,00,000 qualify for rebate relief up to ₹60,000 (excluding special-rate incomes such as capital gains), with marginal relief just above the threshold.",
+      "For corporate assessees, reviewing advance tax projections, TDS mismatches, and deferred tax workpapers prior to quarterly instalments helps prevent avoidable interest. Always verify official CBDT notifications before acting on general commentary."
     ]
   },
   {
     "id": "insight-gst-2b-reconciliation",
-    "title": "GSTR-2B vs. Purchase Register Controls for Multi-State Enterprises",
-    "summary": "A structured framework for reconciling vendor compliance, credit reversal rules, and annual GSTR-9 / 9C audit trails ahead of year-end closing.",
+    "title": "Monthly GSTR-2B vs. Purchase Register Reconciliation Discipline",
+    "summary": "Practical steps for segregating matched, mismatched, and blocked GST input tax credits prior to monthly GSTR-3B filing and annual GSTR-9 / 9C preparation.",
     "category": "GST",
     "publishedAt": "November 2026",
-    "author": "Direct & Indirect Tax Desk",
+    "author": "Indirect Tax Desk",
     "readingTime": "5 min read",
-    "source": "Reference: CGST Act, 2017 & CGST Rules (Verify prevailing CBIC notifications)",
+    "source": "Illustrative Note — Reference: CGST Act, 2017 & CGST Rules. Verify latest CBIC notifications.",
     "isIllustrative": true,
     "content": [
-      "Input Tax Credit (ITC) governance remains a primary focus area during departmental GST scrutiny. Discrepancies between supplier GSTR-1 filings, auto-drafted GSTR-2B statements, and ERP purchase registers frequently trigger automated mismatch intimations.",
-      "An institutional control cycle separates invoice-level reconciliation into three buckets: exact matches cleared for GSTR-3B claim, timing differences queued for follow-up, and ineligible or blocked credits segregated before ledger posting.",
-      "Establishing a continuous monthly reconciliation discipline compresses annual GSTR-9 and GSTR-9C preparation timelines and preserves clear audit evidence. Always consult prevailing CBIC rules and notifications for statutory deadlines."
+      "Input Tax Credit (ITC) verification continues to attract departmental scrutiny notices when differences arise between vendor GSTR-1 uploads reflected in Form GSTR-2B and a company's ERP purchase register.",
+      "A clear monthly close routine categorises purchase invoices into three groups prior to GSTR-3B filing: invoices verified in GSTR-2B and eligible for credit, invoices pending supplier upload for vendor follow-up, and ineligible credits blocked under statute.",
+      "Documenting this reconciliation monthly reduces year-end compilation effort for Form GSTR-9 and Form GSTR-9C and keeps supporting invoice trails ready for departmental verification. Refer to official CBIC notifications for turnover thresholds and extensions."
     ]
   },
   {
     "id": "insight-ifcofr-readiness",
-    "title": "Strengthening IFCoFR Documentation for Mid-Market Statutory Audits",
-    "summary": "How finance leaders can align Risk & Control Matrices (RCM), ERP access logs, and revenue cut-off evidence with ICAI auditing expectations.",
+    "title": "Internal Financial Controls (IFCoFR) Documentation for Statutory Audits",
+    "summary": "Key areas management teams can document year-round—including Risk & Control Matrices, ERP access reviews, and revenue cut-off evidence.",
     "category": "Audit & Assurance",
     "publishedAt": "November 2026",
-    "author": "Assurance Practice Desk",
-    "readingTime": "7 min read",
-    "source": "Reference: Companies Act, 2013 & ICAI Standards on Auditing / IFCoFR Guidance",
+    "author": "Audit & Assurance Desk",
+    "readingTime": "6 min read",
+    "source": "Illustrative Note — Reference: Companies Act, 2013 & ICAI Standards on Auditing / IFCoFR Guidance.",
     "isIllustrative": true,
     "content": [
-      "Internal Financial Controls over Financial Reporting (IFCoFR) require demonstrable evidence of both control design and operating effectiveness throughout the financial year, not merely at balance sheet date.",
-      "Common audit observations stem from undocumented manual journal entry approvals, unreviewed user access privileges in accounting ERPs, and informal period-end inventory cut-off procedures.",
-      "Maintaining contemporaneous sign-off trails and quarterly control self-assessments enables smoother substantive verification and supports transparent Audit Committee reporting."
+      "Under Companies Act, 2013 reporting requirements, Internal Financial Controls over Financial Reporting (IFCoFR) depend on evidence of consistent control operation across the financial year rather than retrospective year-end sign-offs.",
+      "Recurring audit observations often involve manual journal entries without documented reviewer approval, unreviewed user roles within accounting software, and incomplete period-end inventory cut-off confirmations.",
+      "Maintaining contemporaneous sign-off trails and quarterly control self-checks supports timely substantive testing and clearer Audit Committee discussions."
     ]
   },
   {
     "id": "insight-fema-firms-governance",
-    "title": "Cross-Border Capital Structuring: Pre-Transaction FEMA & MCA Sequencing",
-    "summary": "Key sequencing checkpoints for inbound equity issuances, registered valuation timing, and RBI FIRMS reporting accuracy.",
+    "title": "Sequencing Companies Act and RBI FIRMS Filings for Equity Issuances",
+    "summary": "Checklist of valuation report dates, remittance FIRC advices, board allotments, and Form FC-GPR submission steps under FEMA guidelines.",
     "category": "Corporate Law",
     "publishedAt": "October 2026",
-    "author": "Corporate & FEMA Practice Desk",
-    "readingTime": "6 min read",
-    "source": "Reference: Companies Act, 2013 & FEMA (Non-Debt Instruments) Rules",
+    "author": "Corporate & FEMA Desk",
+    "readingTime": "5 min read",
+    "source": "Illustrative Note — Reference: Companies Act, 2013 & FEMA (Non-Debt Instruments) Rules. Verify RBI Master Directions.",
     "isIllustrative": true,
     "content": [
-      "Inbound investments into Indian private companies intersect simultaneously with Companies Act, 2013 private placement rules and RBI Foreign Exchange Management (Non-Debt Instruments) reporting timelines.",
-      "Valuation report validity dates, inward remittance FIRC/KYC bank advices, and board allotment resolutions must align sequentially before submitting Form FC-GPR on the RBI FIRMS portal.",
-      "Early alignment between legal counsel, registered valuers, and statutory auditors prevents delayed reporting fees and downstream capitalization table discrepancies."
+      "When an Indian private company allots equity or convertible instruments to a non-resident investor, both Companies Act, 2013 private placement steps and RBI FEMA pricing and reporting norms apply concurrently.",
+      "Valuation certificates from an eligible Registered Valuer or authorised intermediary, Authorised Dealer (AD) Bank remittance advices (FIRC and KYC), and board/shareholder allotment resolutions must align before submitting Form FC-GPR on the RBI FIRMS portal.",
+      "Coordinating filing timelines early with AD Banks, secretarial teams, and auditors helps avoid late submission fees and capital register discrepancies."
     ]
   },
   {
     "id": "insight-qoe-working-capital",
-    "title": "Quality of Earnings & Working Capital Peg Discipline in Diligence",
-    "summary": "Key financial diligence considerations when normalizing historical EBITDA, assessing working capital seasonality, and identifying debt-like items.",
+    "title": "Normalised Earnings & Working Capital Reviews in Financial Diligence",
+    "summary": "How buy-side and sell-side financial diligence examines non-recurring items, seasonal working capital cycles, and off-balance-sheet tax exposures.",
     "category": "Financial Advisory",
     "publishedAt": "November 2026",
     "author": "Transaction Advisory Desk",
-    "readingTime": "6 min read",
-    "source": "Reference: ICAI Valuation Standards (2018) & Transaction Advisory Practice Notes",
+    "readingTime": "5 min read",
+    "source": "Illustrative Note — Reference: ICAI Valuation Standards (2018) & general transaction diligence practices.",
     "isIllustrative": true,
     "content": [
-      "In private capital transactions, headline reported EBITDA rarely captures underlying operating cash generation without careful adjustment for non-recurring expenses, promoter-related transactions, and revenue cut-off consistency.",
-      "Establishing an objective net working capital peg requires trailing twelve-month normalization rather than single-date snapshots, particularly for businesses with seasonal receivable cycles or advance customer billing.",
-      "Early identification of contingent tax demands, unrecorded employee benefit obligations, and capital expenditure deferrals supports balanced transaction documentation."
+      "During capital raises or acquisitions, reported operating profit often requires adjustment for one-off income, non-arm's-length promoter expenses, and unrecorded period-end accruals to present normalised earning capacity.",
+      "Working capital assessment similarly evaluates twelve-month trailing averages rather than single closing dates so seasonal inventory or receivable peaks are properly reflected.",
+      "Early review of contingent GST demands, MSME payable ageing, and employee gratuity funding gives buyers and sellers clearer transaction documentation."
     ]
   },
   {
     "id": "insight-regulatory-checklist-q3",
-    "title": "Year-End Governance & Regulatory Checklist for Indian Boards",
-    "summary": "An editorial governance calendar covering related-party transaction reviews, MSME vendor ageing, and audit trail readiness.",
+    "title": "Fourth-Quarter Accounting & Compliance Review for Corporate Finance Teams",
+    "summary": "Practical pre-close checklist covering related-party disclosures, 45-day MSME vendor ageing, and accounting audit-trail checks.",
     "category": "Regulatory Developments",
     "publishedAt": "December 2026",
-    "author": "Aurelia Research Desk",
+    "author": "Practice Research Desk",
     "readingTime": "4 min read",
-    "source": "Reference: Companies Act, 2013 & MCA / CBDT Statutory Provisions (Verify latest circulars)",
+    "source": "Illustrative Note — Reference: Companies Act, 2013 & CBDT/MCA rules. Verify latest statutory circulars.",
     "isIllustrative": true,
     "content": [
-      "As enterprises enter the final quarter of FY 2026–27, Audit Committees and Chief Financial Officers typically review related-party transaction omnibus limits, MSME supplier payment ageing under the 45-day threshold, and accounting software audit-trail logs.",
-      "Running a structured pre-close review in December–January allows finance teams to remediate documentation gaps before statutory year-end pressure peaks.",
-      "Note: General informational commentary for reference only; verify prevailing ICAI, MCA, and CBDT circulars prior to compliance action."
+      "Prior to financial year-end closing, finance controllers commonly review related-party transaction limits, verify 45-day payment ageing for Micro and Small Enterprise vendors, and check accounting software audit-trail logs.",
+      "Conducting these checks well before March allows operational corrections to be documented cleanly ahead of statutory audit schedules.",
+      "Note: General informational commentary; always verify applicable MCA, CBDT, CBIC, and ICAI circulars before acting."
     ]
   }
 ]

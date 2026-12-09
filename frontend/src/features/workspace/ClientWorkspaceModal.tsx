@@ -57,7 +57,7 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
     consultation_type: 'Audit & Assurance Briefing',
     preferred_date: '2026-12-22',
     preferred_time: '10:30 IST',
-    office_preference: 'Mumbai',
+    office_preference: firmConfig.officesConfirmed ? 'Mumbai' : 'Virtual Briefing',
     notes: '',
     website: '',
   });
@@ -722,9 +722,13 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                                 }
                                 className="w-full px-3 py-2 text-[13.5px] border border-[#E2E4E9] bg-[#F7F7F5] focus:outline-none focus:border-[#9E7E43]"
                               >
-                                <option value="Mumbai">Mumbai</option>
-                                <option value="Ahmedabad">Ahmedabad</option>
-                                <option value="Bengaluru">Bengaluru</option>
+                                {firmConfig.officesConfirmed && (
+                                  <>
+                                    <option value="Mumbai">Mumbai</option>
+                                    <option value="Ahmedabad">Ahmedabad</option>
+                                    <option value="Bengaluru">Bengaluru</option>
+                                  </>
+                                )}
                                 <option value="Virtual Briefing">Virtual Briefing</option>
                               </select>
                             </div>

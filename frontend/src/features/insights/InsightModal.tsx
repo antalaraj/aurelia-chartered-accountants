@@ -74,7 +74,10 @@ export const InsightModal: React.FC<InsightModalProps> = ({ article, onClose }) 
 
               <div className="bg-[#F7F7F5] border border-[#E2E4E9] p-3.5 flex items-start gap-2.5 text-[12px] text-[#525866]">
                 <AlertCircle className="w-4 h-4 text-[#9E7E43] shrink-0 mt-0.5" />
-                <span>{article.source}</span>
+                <span>
+                  {article.isIllustrative ? <strong>Illustrative Technical Note: </strong> : null}
+                  {article.source}
+                </span>
               </div>
 
               <div className="space-y-4 text-[15px] text-[#090D16]/90 leading-[1.7]">

@@ -102,33 +102,74 @@ export const Footer: React.FC<FooterProps> = ({ firmConfig }) => {
           </div>
         </div>
 
-        {/* Three Office Columns from central Firm Configuration */}
-        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10 border-b border-white/15">
-          {firmConfig.offices.map((office) => (
-            <div key={office.id} className="py-8 md:px-6 first:md:pl-0 last:md:pr-0 space-y-2">
+        {/* Office Directory or Practice Structure Notice (gated by officesConfirmed) */}
+        {firmConfig.officesConfirmed ? (
+          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10 border-b border-white/15">
+            {firmConfig.offices.map((office) => (
+              <div key={office.id} className="py-8 md:px-6 first:md:pl-0 last:md:pr-0 space-y-2">
+                <span className="font-mono-tech text-[#9E7E43] text-[10px] block">
+                  {office.deskFocus}
+                </span>
+                <h3 className="font-display text-[20px] font-medium text-white">
+                  {office.city}, {office.state}
+                </h3>
+                {office.verifiedAddress ? (
+                  <p className="text-[13px] text-white/70 leading-relaxed">{office.verifiedAddress}</p>
+                ) : (
+                  <p className="text-[12.5px] text-white/60 leading-relaxed">
+                    Office address and direct communication lines are shared upon formal engagement
+                    onboarding.
+                  </p>
+                )}
+                {office.verifiedTelephone && (
+                  <p className="text-[12.5px] text-white/65 font-mono">{office.verifiedTelephone}</p>
+                )}
+                {office.verifiedEmail && (
+                  <p className="text-[12.5px] text-white/65 font-mono">{office.verifiedEmail}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10 border-b border-white/15">
+            <div className="py-8 md:pr-6 space-y-2">
               <span className="font-mono-tech text-[#9E7E43] text-[10px] block">
-                {office.deskFocus}
+                PRACTICE STRUCTURE
               </span>
-              <h3 className="font-display text-[20px] font-medium text-white">
-                {office.city}, {office.state}
+              <h3 className="font-display text-[19px] font-medium text-white">
+                Chartered Accountancy Desks
               </h3>
-              {office.verifiedAddress ? (
-                <p className="text-[13px] text-white/70 leading-relaxed">{office.verifiedAddress}</p>
-              ) : (
-                <p className="text-[12.5px] text-white/60 leading-relaxed">
-                  Office address and direct communication lines are shared upon formal engagement
-                  onboarding.
-                </p>
-              )}
-              {office.verifiedTelephone && (
-                <p className="text-[12.5px] text-white/65 font-mono">{office.verifiedTelephone}</p>
-              )}
-              {office.verifiedEmail && (
-                <p className="text-[12.5px] text-white/65 font-mono">{office.verifiedEmail}</p>
-              )}
+              <p className="text-[12.5px] text-white/65 leading-relaxed">
+                Audit &amp; Assurance, Direct &amp; Indirect Tax, Financial Diligence, and Corporate
+                Regulatory Compliance.
+              </p>
             </div>
-          ))}
-        </div>
+            <div className="py-8 md:px-6 space-y-2">
+              <span className="font-mono-tech text-[#9E7E43] text-[10px] block">
+                STATUTORY JURISDICTION
+              </span>
+              <h3 className="font-display text-[19px] font-medium text-white">
+                Indian Regulatory Frameworks
+              </h3>
+              <p className="text-[12.5px] text-white/65 leading-relaxed">
+                Companies Act, 2013, Income-tax Act, 2025, CGST / IGST Acts, FEMA, and ICAI
+                Standards on Auditing.
+              </p>
+            </div>
+            <div className="py-8 md:pl-6 space-y-2">
+              <span className="font-mono-tech text-[#9E7E43] text-[10px] block">
+                OFFICE VERIFICATION STATUS
+              </span>
+              <h3 className="font-display text-[19px] font-medium text-white">
+                Pending Firm Confirmation
+              </h3>
+              <p className="text-[12.5px] text-white/65 leading-relaxed">
+                Specific city locations, street addresses, and partner particulars are published only
+                upon formal firm approval.
+              </p>
+            </div>
+          </div>
+        )}
 
         {/* ICAI Informational Disclaimer */}
         <div className="pt-8 space-y-4">

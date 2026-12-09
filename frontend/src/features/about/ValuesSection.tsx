@@ -134,7 +134,7 @@ export const ValuesSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-7">
             <span className="font-mono-tech text-[#9E7E43]">
-              03 // INSTITUTIONAL PRINCIPLES
+              03 // PRACTICE PRINCIPLES
             </span>
             <RevealText
               variant="word"

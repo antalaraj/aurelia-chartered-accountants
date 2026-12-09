@@ -160,19 +160,20 @@ export const IndustriesSection: React.FC = () => {
       className="py-20 sm:py-28 bg-white border-b border-[#E2E4E9]"
     >
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <SectionTransition index="06" label="INDUSTRIES WE SERVE" variant="eyebrow" />
+        <SectionTransition index="06" label="SECTOR & REGULATORY CONTEXT" variant="eyebrow" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-14">
           <div className="lg:col-span-7">
             <RevealText
               variant="word"
-              text="Industry Experience & Business Understanding"
+              text="Sector & Regulatory Context"
               className="font-display font-semibold text-[34px] sm:text-[46px] text-[#090D16] leading-[1.06]"
             />
           </div>
           <p className="lg:col-span-5 text-[14.5px] text-[#525866] leading-relaxed">
-            Accounting standards, indirect tax positioning, and internal control priorities differ
-            across sectors. Select an industry node to examine key regulatory considerations.
+            Reference overview of common accounting standards, GST taxability considerations, and
+            internal control priorities across industry sectors. This summary is informational and
+            does not represent unverified client claims.
           </p>
         </div>
 

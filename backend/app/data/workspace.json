@@ -1,11 +1,11 @@
 {
   "overview": {
     "clientName": "Standard Corporate Engagement Workflow",
-    "clientCode": "WORKFLOW-PREVIEW",
+    "clientCode": "READINESS-PREVIEW",
     "financialYear": "FY 2026–27",
-    "engagementPartner": "Assigned Practice Vertical",
-    "engagementStatus": "Interactive Readiness Checklist Preview (No Authentication)",
-    "notice": "Informational Workflow Preview Only: This view illustrates standard engagement checklists in active browser memory without storing client data. Do not enter confidential financial details or upload client documents.",
+    "engagementPartner": "Assigned Engagement Partner",
+    "engagementStatus": "Reference Checklist Preview (No Authentication / No Persistence)",
+    "notice": "Informational Workflow Preview Only: This view illustrates standard engagement checklists inside active browser memory and does not save client records. Do not enter confidential financial information or upload documents.",
     "trackers": [
       {
         "id": "itr",
@@ -15,7 +15,7 @@
       },
       {
         "id": "gst",
-        "label": "GST Annual & Monthly Reconciliation",
+        "label": "GST Monthly & Annual Reconciliation",
         "period": "FY 2026–27",
         "baseProgress": 50
       },
@@ -35,15 +35,15 @@
       "trackerKey": "audit",
       "completed": true,
       "status": "Included in Scope",
-      "owner": "Entity Finance Team",
-      "dueDate": "Year-End Schedule",
+      "owner": "Client Finance Team",
+      "dueDate": "Year-End Close",
       "documentMeta": {
         "fileName": "Trial Balance & Schedule Groupings",
-        "format": "XLSX / ERP Export",
+        "format": "XLSX / Accounting Export",
         "size": "Specified at Onboarding",
-        "lastUpdated": "Per Engagement Calendar"
+        "lastUpdated": "Per Engagement Schedule"
       },
-      "notes": "Draft Balance Sheet, Statement of Profit & Loss groupings, and fixed asset register for statutory audit tie-out."
+      "notes": "Draft Balance Sheet, Statement of Profit & Loss groupings, and fixed asset register for statutory audit verification."
     },
     {
       "id": "doc-bank-stmt",
@@ -58,9 +58,9 @@
         "fileName": "Bank Statements & Balance Confirmations",
         "format": "PDF / Direct Confirmation",
         "size": "Specified at Onboarding",
-        "lastUpdated": "Per Engagement Calendar"
+        "lastUpdated": "Per Engagement Schedule"
       },
-      "notes": "Current account statements, fixed deposit certificates, and working-capital facility balance confirmations."
+      "notes": "Current account statements, fixed deposit advices, and loan balance confirmations for year-end verification."
     },
     {
       "id": "doc-gst-returns",
@@ -69,15 +69,15 @@
       "trackerKey": "gst",
       "completed": true,
       "status": "Included in Scope",
-      "owner": "Indirect Tax Coordinator",
+      "owner": "Indirect Tax Team",
       "dueDate": "Monthly Statutory",
       "documentMeta": {
         "fileName": "GSTR-2B vs. Purchase Register Workpaper",
         "format": "CSV / XLSX",
         "size": "Specified at Onboarding",
-        "lastUpdated": "Per Engagement Calendar"
+        "lastUpdated": "Per Engagement Schedule"
       },
-      "notes": "Invoice-level reconciliation supporting eligible Input Tax Credit claims and annual GSTR-9 / 9C verification."
+      "notes": "Invoice-level reconciliation supporting Input Tax Credit claims and annual GSTR-9 / 9C verification."
     },
     {
       "id": "doc-tds-cert",
@@ -92,9 +92,9 @@
         "fileName": "TRACES 26AS & AIS Reconciliation",
         "format": "PDF / JSON",
         "size": "Specified at Onboarding",
-        "lastUpdated": "Per Engagement Calendar"
+        "lastUpdated": "Per Engagement Schedule"
       },
-      "notes": "Cross-verification of tax deducted at source against revenue recognition and advance tax instalments."
+      "notes": "Cross-verification of tax deducted at source against revenue ledgers and advance tax challans."
     },
     {
       "id": "doc-purchase-sales",
@@ -103,15 +103,15 @@
       "trackerKey": "gst",
       "completed": false,
       "status": "Standard Requirement",
-      "owner": "ERP Operations",
+      "owner": "Accounts Operations",
       "dueDate": "Monthly Cut-Off",
       "documentMeta": {
-        "fileName": "ERP Sales & Purchase Register",
+        "fileName": "Sales & Purchase Registers",
         "format": "XLSX / CSV",
         "size": "Specified at Onboarding",
-        "lastUpdated": "Per Engagement Calendar"
+        "lastUpdated": "Per Engagement Schedule"
       },
-      "notes": "Verification of credit/debit notes, HSN classification, and outward tax liability before GSTR-3B filing."
+      "notes": "Verification of credit/debit notes, HSN classification, and outward tax liability prior to GSTR-3B filing."
     },
     {
       "id": "doc-supporting-sched",
@@ -120,15 +120,15 @@
       "trackerKey": "itr",
       "completed": true,
       "status": "Included in Scope",
-      "owner": "Advisory & Audit Team",
+      "owner": "Accounts & Tax Team",
       "dueDate": "Quarterly Instalment",
       "documentMeta": {
         "fileName": "Related-Party & Advance Tax Schedules",
         "format": "PDF / XLSX",
         "size": "Specified at Onboarding",
-        "lastUpdated": "Per Engagement Calendar"
+        "lastUpdated": "Per Engagement Schedule"
       },
-      "notes": "Schedule covering related-party disclosures under accounting standards and quarterly advance tax estimates."
+      "notes": "Summary schedules covering related-party disclosures under accounting standards and quarterly advance tax calculations."
     }
   ]
 }

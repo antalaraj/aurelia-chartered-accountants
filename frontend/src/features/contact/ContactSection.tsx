@@ -12,33 +12,38 @@ interface ContactSectionProps {
   firmConfig: FirmPublicConfig;
 }
 
-const OfficeNetworkSvg: React.FC = () => (
+const OfficeNetworkSvg: React.FC<{ confirmedOffices: boolean }> = ({ confirmedOffices }) => (
   <div className="border border-[#E2E4E9] bg-[#F7F7F5] p-4">
     <svg
       viewBox="0 0 380 120"
       fill="none"
       className="w-full h-auto"
       role="img"
-      aria-label="Regional desk coordination network across Ahmedabad, Mumbai, and Bengaluru"
+      aria-label="Practice enquiry routing and partner engagement assessment pathway"
     >
       <line x1="20" y1="60" x2="360" y2="60" stroke="#E2E4E9" />
-      <path d="M72 40 L176 58 L296 86" stroke="#9E7E43" strokeWidth="1.4" />
-      <path d="M72 40 L296 86" stroke="#090D16" strokeOpacity="0.2" strokeDasharray="3 4" />
+      <path d="M62 60 H318" stroke="#9E7E43" strokeWidth="1.4" />
 
-      <circle cx="72" cy="40" r="5" fill="#FFFFFF" stroke="#090D16" strokeWidth="1.5" />
-      <text x="72" y="24" textAnchor="middle" fill="#090D16" fontSize="8.5" fontFamily="Geist Mono, monospace">
-        AHMEDABAD
+      <circle cx="62" cy="60" r="5" fill="#FFFFFF" stroke="#090D16" strokeWidth="1.5" />
+      <text x="62" y="34" textAnchor="middle" fill="#090D16" fontSize="8" fontFamily="Geist Mono, monospace">
+        {confirmedOffices ? 'OFFICE DESK' : 'ENQUIRY'}
       </text>
 
-      <circle cx="176" cy="58" r="6" fill="#090D16" />
-      <circle cx="176" cy="58" r="2.2" fill="#10B981" />
-      <text x="176" y="38" textAnchor="middle" fill="#9E7E43" fontSize="8.5" fontFamily="Geist Mono, monospace">
-        MUMBAI
+      <circle cx="190" cy="60" r="6" fill="#090D16" />
+      <circle cx="190" cy="60" r="2.2" fill="#10B981" />
+      <text x="190" y="34" textAnchor="middle" fill="#9E7E43" fontSize="8" fontFamily="Geist Mono, monospace">
+        PARTNER REVIEW
       </text>
 
-      <circle cx="296" cy="86" r="5" fill="#FFFFFF" stroke="#090D16" strokeWidth="1.5" />
-      <text x="296" y="108" textAnchor="middle" fill="#090D16" fontSize="8.5" fontFamily="Geist Mono, monospace">
-        BENGALURU
+      <circle cx="318" cy="60" r="5" fill="#FFFFFF" stroke="#090D16" strokeWidth="1.5" />
+      <text x="318" y="34" textAnchor="middle" fill="#090D16" fontSize="8" fontFamily="Geist Mono, monospace">
+        ENGAGEMENT SCOPE
+      </text>
+
+      <text x="190" y="96" textAnchor="middle" fill="#525866" fontSize="7.5" fontFamily="Geist Mono, monospace">
+        {confirmedOffices
+          ? 'CONFIRMED PRACTICE OFFICE CHANNELS ACTIVE'
+          : 'CENTRALISED PRACTICE INTAKE · OFFICES PENDING CONFIRMATION'}
       </text>
     </svg>
   </div>
@@ -137,42 +142,56 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ firmConfig }) =>
               </p>
             </div>
 
-            <OfficeNetworkSvg />
+            <OfficeNetworkSvg confirmedOffices={firmConfig.officesConfirmed} />
 
-            <div className="border-t border-[#E2E4E9] divide-y divide-[#E2E4E9]">
-              {firmConfig.offices.map((office) => (
-                <div key={office.id} className="py-4 space-y-1.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-display font-medium text-[18px] text-[#090D16] flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-[#9E7E43]" />
-                      <span>
-                        {office.city}, {office.state}
+            {firmConfig.officesConfirmed ? (
+              <div className="border-t border-[#E2E4E9] divide-y divide-[#E2E4E9]">
+                {firmConfig.offices.map((office) => (
+                  <div key={office.id} className="py-4 space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-display font-medium text-[18px] text-[#090D16] flex items-center gap-2">
+                        <MapPin className="w-4 h-4 text-[#9E7E43]" />
+                        <span>
+                          {office.city}, {office.state}
+                        </span>
+                      </h3>
+                      <span className="font-mono-tech text-[10px] text-[#525866]">
+                        {office.deskFocus}
                       </span>
-                    </h3>
-                    <span className="font-mono-tech text-[10px] text-[#525866]">
-                      {office.deskFocus}
-                    </span>
+                    </div>
+
+                    {office.verifiedAddress ? (
+                      <p className="text-[13px] text-[#525866]">{office.verifiedAddress}</p>
+                    ) : null}
+                    {office.verifiedTelephone ? (
+                      <p className="text-[12.5px] text-[#525866]">{office.verifiedTelephone}</p>
+                    ) : null}
+                    {office.verifiedEmail ? (
+                      <p className="text-[12.5px] font-mono text-[#090D16]">{office.verifiedEmail}</p>
+                    ) : null}
+
+                    {!office.verifiedAddress && !office.verifiedTelephone && !office.verifiedEmail && (
+                      <p className="text-[12.5px] text-[#525866]">
+                        Direct office address and telephone numbers are shared upon formal engagement
+                        onboarding.
+                      </p>
+                    )}
                   </div>
-
-                  {office.verifiedAddress ? (
-                    <p className="text-[13px] text-[#525866]">{office.verifiedAddress}</p>
-                  ) : null}
-                  {office.verifiedTelephone ? (
-                    <p className="text-[12.5px] text-[#525866]">{office.verifiedTelephone}</p>
-                  ) : null}
-                  {office.verifiedEmail ? (
-                    <p className="text-[12.5px] font-mono text-[#090D16]">{office.verifiedEmail}</p>
-                  ) : null}
-
-                  {!office.verifiedAddress && !office.verifiedTelephone && !office.verifiedEmail && (
-                    <p className="text-[12.5px] text-[#525866]">
-                      Direct office street coordinates and telephone extensions are furnished upon
-                      engagement onboarding.
-                    </p>
-                  )}
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            ) : (
+              <div className="border-t border-[#E2E4E9] pt-5 space-y-3">
+                <h3 className="font-display font-medium text-[18px] text-[#090D16] flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-[#9E7E43]" />
+                  <span>Office Particulars Status</span>
+                </h3>
+                <p className="text-[13.5px] text-[#525866] leading-relaxed">
+                  Verified street addresses, telephone lines, and official firm email contacts are
+                  withheld from public display until confirmed by the practice in{' '}
+                  <code className="font-mono text-[12px] text-[#090D16]">firm_config.json</code>.
+                </p>
+              </div>
+            )}
           </div>
 
           {/* Right: Contact Enquiry Form */}

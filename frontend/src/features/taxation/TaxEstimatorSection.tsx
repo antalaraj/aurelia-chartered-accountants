@@ -117,7 +117,9 @@ export const TaxEstimatorSection: React.FC = () => {
                 <span className="font-mono-tech text-[#090D16]">ASSESSMENT PARAMETERS</span>
               </div>
               <span className="font-mono-tech text-[#525866]">
-                {sourceLabel === 'api' ? 'FY 2026–27 · API SYNCED' : 'FY 2026–27 · INCOME-TAX ACT, 2025'}
+                {sourceLabel === 'api'
+                  ? 'FY 2026–27 · LIVE COMPUTATION'
+                  : 'FY 2026–27 · INCOME-TAX ACT, 2025'}
               </span>
             </div>
 
@@ -375,7 +377,7 @@ export const TaxEstimatorSection: React.FC = () => {
                           </dd>
                         </div>
                         <div className="flex justify-between">
-                          <dt className="text-[#525866]">87A Rebate / Relief</dt>
+                          <dt className="text-[#525866]">Rebate (156 / 87A) &amp; Relief</dt>
                           <dd className="font-medium tabular-nums text-[#047857]">
                             -{formatINR(reg.rebate_87a + reg.marginal_relief)}
                           </dd>
@@ -483,7 +485,9 @@ export const TaxEstimatorSection: React.FC = () => {
                     </td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-4 text-[#525866]">Section 87A Rebate &amp; Marginal Relief</td>
+                    <td className="py-2.5 px-4 text-[#525866]">
+                      Tax Rebate (Sec. 156, IT Act 2025 / 87A) &amp; Marginal Relief
+                    </td>
                     <td className="py-2.5 px-4 text-right text-[#047857]">
                       -{formatINR(result.new_regime.rebate_87a + result.new_regime.marginal_relief)}
                     </td>

@@ -66,34 +66,34 @@ export const DEFAULT_FIRM_CONFIG: FirmPublicConfig = {
   ],
   leadershipPublished: false,
   leadershipGovernanceNote:
-    'Individual partner names, ICAI fellowship/membership particulars, and authorised portraits are withheld from public display until formally confirmed by the firm.',
+    'Individual partner names, ICAI fellowship or associate membership particulars, and photographs are withheld from public display until formally confirmed by the firm.',
   practiceVerticalLeads: [
     {
       id: 'lead-assurance',
       vertical: 'Audit & Assurance Practice',
-      office: 'Mumbai',
+      office: 'India Practice Desk',
       responsibilities:
-        'Statutory Audit, Internal Financial Controls (IFCoFR), Internal Audit & Ind AS Advisory',
+        'Statutory Audit, Internal Financial Controls (IFCoFR), Internal Audit, Tax Audit & Ind AS Advisory',
       governanceNote:
-        'Engagements are supervised by qualified Chartered Accountants under applicable ICAI Standards on Auditing.',
-    },
-    {
-      id: 'lead-valuation',
-      vertical: 'Transaction & Valuation Practice',
-      office: 'Bengaluru',
-      responsibilities:
-        'Financial Due Diligence, Valuation Standards Advisory & Virtual CFO Support',
-      governanceNote:
-        'Valuation assignments requiring statutory registration are executed strictly by eligible Registered Valuers.',
+        'Assurance engagements are conducted under the supervision of qualified Chartered Accountants in accordance with ICAI Standards on Auditing.',
     },
     {
       id: 'lead-tax-fema',
-      vertical: 'Direct Tax, GST & FEMA Practice',
-      office: 'Ahmedabad',
+      vertical: 'Direct Tax, GST & Corporate Compliance',
+      office: 'India Practice Desk',
       responsibilities:
-        'Corporate Taxation, International Tax & DTAA, GST Representation, MCA & RBI FEMA Reporting',
+        'Corporate & Direct Taxation, Cross-Border Withholding Tax & DTAA, GST Compliance & Assessment Support, MCA & RBI FEMA Reporting',
       governanceNote:
-        'Tax and regulatory representations are undertaken strictly against formal engagement mandates.',
+        'Tax representations and regulatory filings are undertaken strictly under formal engagement mandates.',
+    },
+    {
+      id: 'lead-valuation',
+      vertical: 'Financial Diligence & Advisory Practice',
+      office: 'India Practice Desk',
+      responsibilities:
+        'Buy-Side & Sell-Side Financial Due Diligence, Management MIS & Cashflow Oversight, and Valuation Advisory',
+      governanceNote:
+        'Statutory valuations under the Companies Act, 2013 or FEMA are undertaken strictly by eligible Registered Valuers or prescribed intermediaries.',
     },
   ],
   enquiryDeliveryConfigured: false,
