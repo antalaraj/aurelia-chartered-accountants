@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { RevealText } from '../../components/animations/RevealText';
+import { FadeUp } from '../../components/animations/FadeUp';
 import { prefersReducedMotion, prepareSvgStrokes } from '../../components/animations/svgUtils';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -136,19 +137,23 @@ export const ApproachSection: React.FC = () => {
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-7">
-            <span className="font-mono-tech text-[#9E7E43]">
-              04 // OUR PROFESSIONAL APPROACH
-            </span>
+            <FadeUp y={10} duration={0.55}>
+              <span className="font-mono-tech text-[#9E7E43]">
+                04 // OUR PROFESSIONAL APPROACH
+              </span>
+            </FadeUp>
             <RevealText
               variant="word"
               text="How We Approach Every Engagement"
               className="mt-3 font-display font-semibold text-[34px] sm:text-[46px] text-[#090D16] leading-[1.06]"
             />
           </div>
-          <p className="lg:col-span-5 text-[14.5px] text-[#525866] leading-relaxed">
-            While every assignment is tailored to client context, statutory obligations, and scale,
-            our practice follows a disciplined four-beat progression from scoping to reporting.
-          </p>
+          <FadeUp y={16} delay={0.1} className="lg:col-span-5">
+            <p className="text-[14.5px] text-[#525866] leading-relaxed">
+              While every assignment is tailored to client context, statutory obligations, and scale,
+              our practice follows a disciplined four-beat progression from scoping to reporting.
+            </p>
+          </FadeUp>
         </div>
 
         {/* Continuous Horizontal SVG Pathway Selector */}
@@ -240,36 +245,44 @@ export const ApproachSection: React.FC = () => {
           </div>
 
           <div className="lg:col-span-5 p-7 sm:p-9 flex flex-col justify-between gap-4">
-            <span className="font-mono-tech text-[#525866]">ENGAGEMENT CONTINUUM</span>
+            <FadeUp y={10}>
+              <span className="font-mono-tech text-[#525866]">ENGAGEMENT CONTINUUM</span>
+            </FadeUp>
             <div className="divide-y divide-[#E2E4E9]">
               {APPROACH_STAGES.map((stage, idx) => (
-                <div
+                <FadeUp
                   key={stage.number}
-                  onClick={() => setActiveStage(idx)}
-                  className="py-3.5 cursor-pointer flex items-start gap-3 group"
+                  y={14}
+                  delay={idx * 0.06}
+                  className="py-3.5"
                 >
-                  <span
-                    className={`font-mono-tech mt-0.5 ${
-                      idx === activeStage ? 'text-[#9E7E43]' : 'text-[#525866]'
-                    }`}
+                  <div
+                    onClick={() => setActiveStage(idx)}
+                    className="cursor-pointer flex items-start gap-3 group"
                   >
-                    {stage.number}
-                  </span>
-                  <div>
-                    <p
-                      className={`text-[14px] font-medium transition-colors ${
-                        idx === activeStage
-                          ? 'text-[#090D16]'
-                          : 'text-[#525866] group-hover:text-[#090D16]'
+                    <span
+                      className={`font-mono-tech mt-0.5 ${
+                        idx === activeStage ? 'text-[#9E7E43]' : 'text-[#525866]'
                       }`}
                     >
-                      {stage.title}
-                    </p>
-                    <p className="text-[12.5px] text-[#525866] leading-snug mt-0.5">
-                      {stage.description}
-                    </p>
+                      {stage.number}
+                    </span>
+                    <div>
+                      <p
+                        className={`text-[14px] font-medium transition-colors ${
+                          idx === activeStage
+                            ? 'text-[#090D16]'
+                            : 'text-[#525866] group-hover:text-[#090D16]'
+                        }`}
+                      >
+                        {stage.title}
+                      </p>
+                      <p className="text-[12.5px] text-[#525866] leading-snug mt-0.5">
+                        {stage.description}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                </FadeUp>
               ))}
             </div>
           </div>

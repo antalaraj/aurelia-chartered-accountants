@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowUp, ExternalLink, X } from 'lucide-react';
 import { Wordmark } from '../ui/Wordmark';
+import { FadeUp } from '../animations/FadeUp';
 import { LineDraw } from '../animations/LineDraw';
 import type { FirmPublicConfig } from '../../config/firmConfig';
 
@@ -19,7 +20,7 @@ export const Footer: React.FC<FooterProps> = ({ firmConfig }) => {
     <footer className="bg-[#090D16] text-white pt-16 sm:pt-24 pb-10 overflow-hidden">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
         {/* Oversized Editorial Architectural Brand Signature */}
-        <div className="pb-10">
+        <FadeUp y={16} className="pb-10">
           <div className="flex items-end justify-between gap-4 mb-6">
             <span className="font-mono-tech text-[#9E7E43] text-[11px]">
               CHARTERED ACCOUNTANTS &amp; FINANCIAL ADVISORY
@@ -39,12 +40,12 @@ export const Footer: React.FC<FooterProps> = ({ firmConfig }) => {
           >
             Aurelia &amp; Co.
           </p>
-        </div>
+        </FadeUp>
 
         <LineDraw accent="dark" className="mb-10" />
 
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-white/15">
-          <div>
+          <FadeUp y={14} delay={0.06}>
             <Wordmark inverted />
             <p className="mt-4 text-[13.5px] text-white/65 max-w-md">
               {firmConfig.establishedYearConfirmed && firmConfig.establishedYear
@@ -53,8 +54,8 @@ export const Footer: React.FC<FooterProps> = ({ firmConfig }) => {
               Chartered Accountancy, Statutory &amp; Internal Audit, Direct &amp; Indirect Taxation,
               Valuation, and Corporate Compliance.
             </p>
-          </div>
-          <div className="flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-white/75">
+          </FadeUp>
+          <FadeUp y={12} delay={0.12} className="flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-white/75">
             {[
               { href: '#about', label: 'About' },
               { href: '#practice-areas', label: 'Practice Areas' },
@@ -99,7 +100,7 @@ export const Footer: React.FC<FooterProps> = ({ firmConfig }) => {
               <span>ICAI</span>
               <ExternalLink className="w-3 h-3" />
             </a>
-          </div>
+          </FadeUp>
         </div>
 
         {/* Office Directory or Practice Structure Notice (gated by officesConfirmed) */}
@@ -132,7 +133,7 @@ export const Footer: React.FC<FooterProps> = ({ firmConfig }) => {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10 border-b border-white/15">
-            <div className="py-8 md:pr-6 space-y-2">
+            <FadeUp y={14} delay={0.06} className="py-8 md:pr-6 space-y-2">
               <span className="font-mono-tech text-[#9E7E43] text-[10px] block">
                 PRACTICE STRUCTURE
               </span>
@@ -143,8 +144,8 @@ export const Footer: React.FC<FooterProps> = ({ firmConfig }) => {
                 Audit &amp; Assurance, Direct &amp; Indirect Tax, Financial Diligence, and Corporate
                 Regulatory Compliance.
               </p>
-            </div>
-            <div className="py-8 md:px-6 space-y-2">
+            </FadeUp>
+            <FadeUp y={14} delay={0.12} className="py-8 md:px-6 space-y-2">
               <span className="font-mono-tech text-[#9E7E43] text-[10px] block">
                 STATUTORY JURISDICTION
               </span>
@@ -155,8 +156,8 @@ export const Footer: React.FC<FooterProps> = ({ firmConfig }) => {
                 Companies Act, 2013, Income-tax Act, 2025, CGST / IGST Acts, FEMA, and ICAI
                 Standards on Auditing.
               </p>
-            </div>
-            <div className="py-8 md:pl-6 space-y-2">
+            </FadeUp>
+            <FadeUp y={14} delay={0.18} className="py-8 md:pl-6 space-y-2">
               <span className="font-mono-tech text-[#9E7E43] text-[10px] block">
                 OFFICE VERIFICATION STATUS
               </span>
@@ -167,12 +168,12 @@ export const Footer: React.FC<FooterProps> = ({ firmConfig }) => {
                 Specific city locations, street addresses, and partner particulars are published only
                 upon formal firm approval.
               </p>
-            </div>
+            </FadeUp>
           </div>
         )}
 
         {/* ICAI Informational Disclaimer */}
-        <div className="pt-8 space-y-4">
+        <FadeUp y={12} delay={0.12} className="pt-8 space-y-4">
           <div className="bg-white/[0.04] border border-white/10 p-4 sm:p-5 text-[12px] text-white/65 leading-relaxed">
             <strong className="text-white/90 font-medium">ICAI Informational Notice:</strong> In
             accordance with the guidelines of the Institute of Chartered Accountants of India (ICAI),
@@ -188,7 +189,7 @@ export const Footer: React.FC<FooterProps> = ({ firmConfig }) => {
             <span>© 2026 AURELIA &amp; CO. CHARTERED ACCOUNTANTS</span>
             <span>LAST UPDATED: DECEMBER 2026</span>
           </div>
-        </div>
+        </FadeUp>
       </div>
 
       {/* Privacy / Terms Informational Modal */}

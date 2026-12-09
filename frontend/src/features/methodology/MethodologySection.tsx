@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Check, FileSpreadsheet } from 'lucide-react';
 import { RevealText } from '../../components/animations/RevealText';
+import { FadeUp } from '../../components/animations/FadeUp';
 import { SectionTransition } from '../../components/animations/SectionTransition';
 import { prefersReducedMotion } from '../../components/animations/svgUtils';
 import { AssuranceDiagram } from './AssuranceDiagram';
@@ -179,10 +180,12 @@ export const MethodologySection: React.FC = () => {
               className="font-display font-semibold text-[30px] sm:text-[40px] text-white leading-[1.08]"
             />
 
-            <p className="mt-3.5 text-[14.5px] text-white/70 leading-relaxed max-w-md">
-              Our assurance methodology integrates planning, risk assessment, audit evidence,
-              evaluation, reporting, and partner review into four structured stages.
-            </p>
+            <FadeUp y={14} delay={0.1}>
+              <p className="mt-3.5 text-[14.5px] text-white/70 leading-relaxed max-w-md">
+                Our assurance methodology integrates planning, risk assessment, audit evidence,
+                evaluation, reporting, and partner review into four structured stages.
+              </p>
+            </FadeUp>
 
             {/* Circular Assurance Process Engine SVG */}
             <AssuranceDiagram activePhase={activePhase} onSelectPhase={handleSelectPhase} />
@@ -259,12 +262,14 @@ export const MethodologySection: React.FC = () => {
                       />
                     </div>
 
-                    <h3 className="mt-3 font-display font-medium text-[22px] sm:text-[26px] text-white">
-                      {phase.title}
-                    </h3>
-                    <p className="mt-2.5 text-[14.5px] text-white/75 leading-relaxed">
-                      {phase.description}
-                    </p>
+                    <FadeUp y={16} delay={0.05}>
+                      <h3 className="mt-3 font-display font-medium text-[22px] sm:text-[26px] text-white">
+                        {phase.title}
+                      </h3>
+                      <p className="mt-2.5 text-[14.5px] text-white/75 leading-relaxed">
+                        {phase.description}
+                      </p>
+                    </FadeUp>
 
                     <ul className="mt-5 space-y-2 border-t border-white/10 pt-5">
                       {phase.activities.map((activity) => (

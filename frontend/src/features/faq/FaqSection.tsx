@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { RevealText } from '../../components/animations/RevealText';
+import { FadeUp } from '../../components/animations/FadeUp';
 import { SectionTransition } from '../../components/animations/SectionTransition';
 
 interface FaqItem {
@@ -73,27 +74,31 @@ export const FaqSection: React.FC = () => {
               text="Common Practice & Engagement Questions"
               className="font-display font-semibold text-[32px] sm:text-[40px] text-[#090D16]"
             />
-            <p className="text-[14.5px] text-[#525866] leading-relaxed">
-              General informational overview regarding assurance, taxation, diligence, and how
-              engagements are structured. Responses below do not constitute personalised legal or
-              tax advice.
-            </p>
+            <FadeUp y={14} delay={0.1}>
+              <p className="text-[14.5px] text-[#525866] leading-relaxed">
+                General informational overview regarding assurance, taxation, diligence, and how
+                engagements are structured. Responses below do not constitute personalised legal or
+                tax advice.
+              </p>
+            </FadeUp>
 
             {/* Left Column Architectural Reference Diagram */}
-            <div className="hidden lg:block bg-white border border-[#E2E4E9] p-5">
-              <svg viewBox="0 0 320 110" fill="none" className="w-full h-auto" aria-hidden="true">
-                <line x1="16" y1="24" x2="304" y2="24" stroke="#E2E4E9" />
-                <line x1="16" y1="56" x2="304" y2="56" stroke="#E2E4E9" />
-                <line x1="16" y1="88" x2="304" y2="88" stroke="#E2E4E9" />
-                <circle cx="48" cy="24" r="4" fill="#090D16" />
-                <circle cx="156" cy="56" r="4" fill="#9E7E43" />
-                <circle cx="256" cy="88" r="4" fill="#10B981" />
-                <path d="M48 24 L156 56 L256 88" stroke="#9E7E43" strokeOpacity="0.6" strokeWidth="1.2" />
-              </svg>
-              <p className="mt-2 font-mono-tech text-[10px] text-[#525866]">
-                SCOPE CLARITY · INDEPENDENCE · ENGAGEMENT CHARTER
-              </p>
-            </div>
+            <FadeUp y={16} delay={0.16}>
+              <div className="hidden lg:block bg-white border border-[#E2E4E9] p-5">
+                <svg viewBox="0 0 320 110" fill="none" className="w-full h-auto" aria-hidden="true">
+                  <line x1="16" y1="24" x2="304" y2="24" stroke="#E2E4E9" />
+                  <line x1="16" y1="56" x2="304" y2="56" stroke="#E2E4E9" />
+                  <line x1="16" y1="88" x2="304" y2="88" stroke="#E2E4E9" />
+                  <circle cx="48" cy="24" r="4" fill="#090D16" />
+                  <circle cx="156" cy="56" r="4" fill="#9E7E43" />
+                  <circle cx="256" cy="88" r="4" fill="#10B981" />
+                  <path d="M48 24 L156 56 L256 88" stroke="#9E7E43" strokeOpacity="0.6" strokeWidth="1.2" />
+                </svg>
+                <p className="mt-2 font-mono-tech text-[10px] text-[#525866]">
+                  SCOPE CLARITY · INDEPENDENCE · ENGAGEMENT CHARTER
+                </p>
+              </div>
+            </FadeUp>
           </div>
 
           <div className="lg:col-span-7 border-t border-[#E2E4E9] bg-white border-x">
@@ -101,8 +106,10 @@ export const FaqSection: React.FC = () => {
               const isOpen = openId === item.id;
               const panelId = `${item.id}-panel`;
               return (
-                <div
+                <FadeUp
                   key={item.id}
+                  y={12}
+                  delay={idx * 0.04}
                   className={`border-b border-[#E2E4E9] transition-colors ${
                     isOpen ? 'border-l-2 border-l-[#9E7E43]' : ''
                   }`}
@@ -163,7 +170,7 @@ export const FaqSection: React.FC = () => {
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </div>
+                </FadeUp>
               );
             })}
           </div>

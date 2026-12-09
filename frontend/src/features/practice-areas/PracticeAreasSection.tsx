@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { RevealText } from '../../components/animations/RevealText';
+import { FadeUp } from '../../components/animations/FadeUp';
 import { SectionTransition } from '../../components/animations/SectionTransition';
 import { PracticeGraphic } from './PracticeGraphic';
 import type { PracticeArea } from '../../types';
@@ -32,13 +33,13 @@ export const PracticeAreasSection: React.FC<PracticeAreasSectionProps> = ({
               className="font-display font-semibold text-[34px] sm:text-[46px] text-[#090D16] leading-[1.06]"
             />
           </div>
-          <div className="lg:col-span-5">
+          <FadeUp y={16} delay={0.1} className="lg:col-span-5">
             <p className="text-[15px] text-[#525866] leading-relaxed">
               Four distinct service verticals spanning statutory audit, direct and indirect tax,
               valuation, and regulatory compliance. Select any vertical to inspect scope,
               deliverables, and applicable statutory standards.
             </p>
-          </div>
+          </FadeUp>
         </div>
 
         {loading ? (
@@ -62,7 +63,11 @@ export const PracticeAreasSection: React.FC<PracticeAreasSectionProps> = ({
                   </div>
 
                   {/* Editorial Narrative & Deliverables Column */}
-                  <div className={`lg:col-span-6 space-y-6 ${reversed ? 'lg:order-1' : 'lg:order-2'}`}>
+                  <FadeUp
+                    y={18}
+                    delay={0.08}
+                    className={`lg:col-span-6 space-y-6 ${reversed ? 'lg:order-1' : 'lg:order-2'}`}
+                  >
                     <div className="flex items-center justify-between gap-4 pb-3 border-b border-[#E2E4E9]">
                       <span className="font-mono-tech text-[#9E7E43]">
                         PRACTICE {area.index}
@@ -130,7 +135,7 @@ export const PracticeAreasSection: React.FC<PracticeAreasSectionProps> = ({
                         <ArrowRight className="w-4 h-4 text-[#9E7E43] transition-transform duration-300 group-hover/btn:translate-x-1" />
                       </button>
                     </div>
-                  </div>
+                  </FadeUp>
                 </article>
               );
             })}

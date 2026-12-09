@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { RevealText } from '../../components/animations/RevealText';
+import { FadeUp } from '../../components/animations/FadeUp';
 import { LineDraw } from '../../components/animations/LineDraw';
 
 interface ValueItem {
@@ -133,54 +134,58 @@ export const ValuesSection: React.FC = () => {
         {/* Asymmetric Manifesto Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-7">
-            <span className="font-mono-tech text-[#9E7E43]">
-              03 // PRACTICE PRINCIPLES
-            </span>
+            <FadeUp y={10} duration={0.55}>
+              <span className="font-mono-tech text-[#9E7E43]">
+                03 // PRACTICE PRINCIPLES
+              </span>
+            </FadeUp>
             <RevealText
               variant="word"
               text="Vision, Mission & Core Values"
               className="mt-3 font-display font-semibold text-[34px] sm:text-[46px] text-[#090D16] leading-[1.06]"
             />
           </div>
-          <p className="lg:col-span-5 text-[14.5px] text-[#525866] leading-relaxed">
-            Six foundational ethical principles operating as an interconnected standard across every
-            audit, taxation, and financial advisory engagement.
-          </p>
+          <FadeUp y={16} delay={0.1} className="lg:col-span-5">
+            <p className="text-[14.5px] text-[#525866] leading-relaxed">
+              Six foundational ethical principles operating as an interconnected standard across every
+              audit, taxation, and financial advisory engagement.
+            </p>
+          </FadeUp>
         </div>
 
-        {/* Asymmetric Editorial Vision & Mission Statement Band (Replaces generic 2-box grid) */}
+        {/* Asymmetric Editorial Vision & Mission Statement Band */}
         <div className="bg-white border border-[#E2E4E9] p-8 sm:p-12 space-y-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div className="lg:col-span-3">
+            <FadeUp y={14} className="lg:col-span-3">
               <span className="font-mono-tech text-[#9E7E43] block">OUR VISION</span>
               <span className="mt-1 text-[12px] text-[#525866] block">
                 Long-Term Institutional Purpose
               </span>
-            </div>
-            <div className="lg:col-span-9">
+            </FadeUp>
+            <FadeUp y={18} delay={0.08} className="lg:col-span-9">
               <p className="font-display text-[23px] sm:text-[30px] font-medium text-[#090D16] leading-[1.26] tracking-[-0.025em]">
                 &ldquo;To contribute to a business environment where informed financial decisions,
                 sound governance and professional accountability support sustainable growth.&rdquo;
               </p>
-            </div>
+            </FadeUp>
           </div>
 
           <LineDraw />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div className="lg:col-span-3">
+            <FadeUp y={14} delay={0.06} className="lg:col-span-3">
               <span className="font-mono-tech text-[#9E7E43] block">OUR MISSION</span>
               <span className="mt-1 text-[12px] text-[#525866] block">
                 Technical Execution Standard
               </span>
-            </div>
-            <div className="lg:col-span-9">
+            </FadeUp>
+            <FadeUp y={18} delay={0.14} className="lg:col-span-9">
               <p className="font-display text-[20px] sm:text-[24px] font-normal text-[#090D16]/90 leading-[1.35] tracking-[-0.02em]">
                 &ldquo;To provide structured accounting, assurance, taxation and advisory services
                 through technical diligence, professional responsibility and a clear understanding
                 of client requirements.&rdquo;
               </p>
-            </div>
+            </FadeUp>
           </div>
         </div>
 

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { RevealText } from '../../components/animations/RevealText';
+import { FadeUp } from '../../components/animations/FadeUp';
 import { SectionTransition } from '../../components/animations/SectionTransition';
 
 interface IndustryItem {
@@ -170,11 +171,13 @@ export const IndustriesSection: React.FC = () => {
               className="font-display font-semibold text-[34px] sm:text-[46px] text-[#090D16] leading-[1.06]"
             />
           </div>
-          <p className="lg:col-span-5 text-[14.5px] text-[#525866] leading-relaxed">
-            Reference overview of common accounting standards, GST taxability considerations, and
-            internal control priorities across industry sectors. This summary is informational and
-            does not represent unverified client claims.
-          </p>
+          <FadeUp y={16} delay={0.1} className="lg:col-span-5">
+            <p className="text-[14.5px] text-[#525866] leading-relaxed">
+              Reference overview of common accounting standards, GST taxability considerations, and
+              internal control priorities across industry sectors. This summary is informational and
+              does not represent unverified client claims.
+            </p>
+          </FadeUp>
         </div>
 
         {/* Unified Interactive Orbital Ecosystem (Eliminates redundant 8-box grid) */}

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { AlertCircle, CheckCircle2, Info, MapPin } from 'lucide-react';
 import { RevealText } from '../../components/animations/RevealText';
+import { FadeUp } from '../../components/animations/FadeUp';
 import { SectionTransition } from '../../components/animations/SectionTransition';
 import { submitContactEnquiryApi } from '../../services/api';
 import type { ContactEnquiryConfirmation, ContactEnquiryPayload } from '../../types';
@@ -136,10 +137,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ firmConfig }) =>
                 text="Let's Discuss Your Professional Requirements."
                 className="font-display font-semibold text-[32px] sm:text-[40px] text-[#090D16]"
               />
-              <p className="mt-4 text-[15px] text-[#525866] leading-relaxed">
-                Connect with Aurelia &amp; Co. to discuss your accounting, audit, taxation or
-                financial advisory requirements.
-              </p>
+              <FadeUp y={14} delay={0.1}>
+                <p className="mt-4 text-[15px] text-[#525866] leading-relaxed">
+                  Connect with Aurelia &amp; Co. to discuss your accounting, audit, taxation or
+                  financial advisory requirements.
+                </p>
+              </FadeUp>
             </div>
 
             <OfficeNetworkSvg confirmedOffices={firmConfig.officesConfirmed} />

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { RevealText } from '../../components/animations/RevealText';
+import { FadeUp } from '../../components/animations/FadeUp';
 import { SectionTransition } from '../../components/animations/SectionTransition';
 import { prefersReducedMotion } from '../../components/animations/svgUtils';
 
@@ -125,11 +126,13 @@ export const LifecycleSection: React.FC = () => {
               className="font-display font-semibold text-[34px] sm:text-[46px] text-[#090D16] leading-[1.06]"
             />
           </div>
-          <p className="lg:col-span-5 text-[14.5px] text-[#525866] leading-relaxed">
-            As an enterprise progresses from incorporation to multi-entity governance, regulatory
-            obligations expand in scope. Support is calibrated cleanly to each stage without
-            unnecessary complexity.
-          </p>
+          <FadeUp y={16} delay={0.1} className="lg:col-span-5">
+            <p className="text-[14.5px] text-[#525866] leading-relaxed">
+              As an enterprise progresses from incorporation to multi-entity governance, regulatory
+              obligations expand in scope. Support is calibrated cleanly to each stage without
+              unnecessary complexity.
+            </p>
+          </FadeUp>
         </div>
 
         {/* Continuous Alternating Stepped Pathway (Replaces repetitive 4x2 grid) */}
@@ -166,7 +169,9 @@ export const LifecycleSection: React.FC = () => {
                     }`}
                   />
 
-                  <div
+                  <FadeUp
+                    y={16}
+                    delay={0.04}
                     className={`pl-10 md:pl-0 ${
                       isRight ? 'md:col-start-2 md:pl-12' : 'md:col-start-1 md:pr-12 md:text-right'
                     }`}
@@ -194,7 +199,7 @@ export const LifecycleSection: React.FC = () => {
                         {stage.detail}
                       </p>
                     </div>
-                  </div>
+                  </FadeUp>
                 </div>
               );
             })}

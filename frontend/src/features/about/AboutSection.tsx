@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { RevealText } from '../../components/animations/RevealText';
 import { LineReveal } from '../../components/animations/LineReveal';
+import { FadeUp } from '../../components/animations/FadeUp';
 import { SectionTransition } from '../../components/animations/SectionTransition';
 import { LineDraw } from '../../components/animations/LineDraw';
 import { prefersReducedMotion } from '../../components/animations/svgUtils';
@@ -123,35 +124,37 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ firmConfig }) => {
 
             <LineDraw accent="bronze" />
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-1">
-              {firmConfig.establishedYearConfirmed && firmConfig.establishedYear ? (
+            <FadeUp y={14} delay={0.12}>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-1">
+                {firmConfig.establishedYearConfirmed && firmConfig.establishedYear ? (
+                  <div>
+                    <span className="font-mono-tech text-[#525866] block">ESTABLISHED</span>
+                    <p className="mt-1 font-display text-[20px] font-semibold text-[#090D16]">
+                      {firmConfig.establishedYear}
+                    </p>
+                  </div>
+                ) : (
+                  <div>
+                    <span className="font-mono-tech text-[#525866] block">GOVERNANCE</span>
+                    <p className="mt-1 text-[14px] font-medium text-[#090D16]">
+                      ICAI Code of Ethics
+                    </p>
+                  </div>
+                )}
                 <div>
-                  <span className="font-mono-tech text-[#525866] block">ESTABLISHED</span>
-                  <p className="mt-1 font-display text-[20px] font-semibold text-[#090D16]">
-                    {firmConfig.establishedYear}
-                  </p>
+                  <span className="font-mono-tech text-[#525866] block">
+                    {firmConfig.officesConfirmed ? 'CONFIRMED OFFICES' : 'JURISDICTION'}
+                  </span>
+                  <p className="mt-1 text-[14px] font-medium text-[#090D16]">{confirmedOffices}</p>
                 </div>
-              ) : (
                 <div>
-                  <span className="font-mono-tech text-[#525866] block">GOVERNANCE</span>
+                  <span className="font-mono-tech text-[#525866] block">FOCUS</span>
                   <p className="mt-1 text-[14px] font-medium text-[#090D16]">
-                    ICAI Code of Ethics
+                    Assurance, Tax &amp; Advisory
                   </p>
                 </div>
-              )}
-              <div>
-                <span className="font-mono-tech text-[#525866] block">
-                  {firmConfig.officesConfirmed ? 'CONFIRMED OFFICES' : 'JURISDICTION'}
-                </span>
-                <p className="mt-1 text-[14px] font-medium text-[#090D16]">{confirmedOffices}</p>
               </div>
-              <div>
-                <span className="font-mono-tech text-[#525866] block">FOCUS</span>
-                <p className="mt-1 text-[14px] font-medium text-[#090D16]">
-                  Assurance, Tax &amp; Advisory
-                </p>
-              </div>
-            </div>
+            </FadeUp>
           </div>
 
           <div className="lg:col-span-6">
@@ -162,16 +165,18 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ firmConfig }) => {
         {/* Open Architectural Ledger Continuum (Zero Repetitive Box Cards) */}
         <div className="pt-14 border-t border-[#E2E4E9]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10">
-            <div className="lg:col-span-7">
+            <FadeUp y={16} className="lg:col-span-7">
               <span className="font-mono-tech text-[#9E7E43]">PRACTICE ARCHITECTURE</span>
               <h3 className="mt-2 font-display font-semibold text-[28px] sm:text-[34px] text-[#090D16]">
                 Multi-Disciplinary Practice Evolution
               </h3>
-            </div>
-            <p className="lg:col-span-5 text-[14px] text-[#525866] leading-relaxed">
-              A coordinated progression across statutory assurance, direct and indirect taxation,
-              valuation, and regulatory advisory.
-            </p>
+            </FadeUp>
+            <FadeUp y={16} delay={0.1} className="lg:col-span-5">
+              <p className="text-[14px] text-[#525866] leading-relaxed">
+                A coordinated progression across statutory assurance, direct and indirect taxation,
+                valuation, and regulatory advisory.
+              </p>
+            </FadeUp>
           </div>
 
           <div className="relative pt-8">
@@ -186,9 +191,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ firmConfig }) => {
             />
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#E2E4E9]">
-              {EVOLUTION_COLUMNS.map((step) => (
-                <div
+              {EVOLUTION_COLUMNS.map((step, idx) => (
+                <FadeUp
                   key={step.index}
+                  y={16}
+                  delay={idx * 0.08}
                   className="py-6 md:px-6 first:md:pl-0 last:md:pr-0 flex flex-col justify-between gap-4 group"
                 >
                   <div className="flex items-center justify-between">
@@ -208,7 +215,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ firmConfig }) => {
                       {step.detail}
                     </p>
                   </div>
-                </div>
+                </FadeUp>
               ))}
             </div>
           </div>

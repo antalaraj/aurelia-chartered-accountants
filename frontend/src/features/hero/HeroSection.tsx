@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
 import { RevealText } from '../../components/animations/RevealText';
+import { FadeUp } from '../../components/animations/FadeUp';
 import type { FirmPublicConfig } from '../../config/firmConfig';
 import { HeroFinancialIllustration } from './HeroFinancialIllustration';
 
@@ -31,10 +32,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ firmConfig, onJumpTo }
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         {/* Left editorial column */}
         <div className="lg:col-span-6">
-          <p className="font-mono-tech text-[#9E7E43] tracking-[0.12em] mb-5">
-            {eyebrowParts.join(' | ')}
-            {confirmedOffices ? ` · ${confirmedOffices.toUpperCase()}` : ''}
-          </p>
+          <FadeUp y={10} duration={0.55}>
+            <p className="font-mono-tech text-[#9E7E43] tracking-[0.12em] mb-5">
+              {eyebrowParts.join(' | ')}
+              {confirmedOffices ? ` · ${confirmedOffices.toUpperCase()}` : ''}
+            </p>
+          </FadeUp>
 
           <RevealText>
             <h1 className="font-display font-semibold text-[32px] sm:text-[42px] xl:text-[48px] text-[#090D16] leading-[1.1] tracking-[-0.03em]">
@@ -83,15 +86,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ firmConfig, onJumpTo }
             </button>
           </motion.div>
 
-          <div className="mt-9 pt-5 border-t border-[#E2E4E9] flex flex-wrap items-center gap-x-6 gap-y-2 text-[12.5px] text-[#525866]">
-            <span>Audit &amp; Assurance</span>
-            <span className="text-[#E2E4E9]" aria-hidden="true">/</span>
-            <span>Direct &amp; Indirect Tax</span>
-            <span className="text-[#E2E4E9]" aria-hidden="true">/</span>
-            <span>Transaction &amp; Valuation</span>
-            <span className="text-[#E2E4E9]" aria-hidden="true">/</span>
-            <span>Corporate &amp; FEMA</span>
-          </div>
+          <FadeUp y={10} delay={0.26} duration={0.65}>
+            <div className="mt-9 pt-5 border-t border-[#E2E4E9] flex flex-wrap items-center gap-x-6 gap-y-2 text-[12.5px] text-[#525866]">
+              <span>Audit &amp; Assurance</span>
+              <span className="text-[#E2E4E9]" aria-hidden="true">/</span>
+              <span>Direct &amp; Indirect Tax</span>
+              <span className="text-[#E2E4E9]" aria-hidden="true">/</span>
+              <span>Transaction &amp; Valuation</span>
+              <span className="text-[#E2E4E9]" aria-hidden="true">/</span>
+              <span>Corporate &amp; FEMA</span>
+            </div>
+          </FadeUp>
         </div>
 
         {/* Right column: Original editorial SVG financial illustration */}

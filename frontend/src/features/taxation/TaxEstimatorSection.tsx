@@ -11,6 +11,7 @@ import {
 } from 'recharts';
 import { Calculator, CheckCircle2, Info } from 'lucide-react';
 import { RevealText } from '../../components/animations/RevealText';
+import { FadeUp } from '../../components/animations/FadeUp';
 import { SectionTransition } from '../../components/animations/SectionTransition';
 import { AnimatedCounter } from '../../components/animations/AnimatedCounter';
 import type { AgeCategory, ResidentialStatus, TaxEstimateInput, TaxEstimateResult } from '../../types';
@@ -97,7 +98,7 @@ export const TaxEstimatorSection: React.FC = () => {
               className="font-display font-semibold text-[32px] sm:text-[42px] text-[#090D16]"
             />
           </div>
-          <div className="lg:col-span-5">
+          <FadeUp y={14} delay={0.1} className="lg:col-span-5">
             <div className="bg-[#F7F7F5] border border-[#E2E4E9] p-3.5 text-[12px] text-[#525866] flex items-start gap-2.5">
               <Info className="w-4 h-4 text-[#9E7E43] shrink-0 mt-0.5" />
               <span>
@@ -105,7 +106,7 @@ export const TaxEstimatorSection: React.FC = () => {
                 professional verification.
               </span>
             </div>
-          </div>
+          </FadeUp>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -526,7 +527,9 @@ export const TaxEstimatorSection: React.FC = () => {
               </table>
             </div>
 
-            <p className="text-[12px] text-[#525866] leading-relaxed">{result.disclaimer}</p>
+            <FadeUp y={10} delay={0.08}>
+              <p className="text-[12px] text-[#525866] leading-relaxed">{result.disclaimer}</p>
+            </FadeUp>
           </div>
         </div>
       </div>

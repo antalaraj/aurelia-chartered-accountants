@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpRight, BookOpen } from 'lucide-react';
 import { RevealText } from '../../components/animations/RevealText';
+import { FadeUp } from '../../components/animations/FadeUp';
 import { SectionTransition } from '../../components/animations/SectionTransition';
 import type { InsightArticle, InsightCategory } from '../../types';
 
@@ -75,13 +76,13 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({
               className="font-display font-semibold text-[32px] sm:text-[42px] text-[#090D16]"
             />
           </div>
-          <div className="lg:col-span-5">
+          <FadeUp y={16} delay={0.1} className="lg:col-span-5">
             <p className="text-[14px] text-[#525866] leading-relaxed">
               Practice commentary across direct tax, GST, statutory assurance, corporate law, and
               financial advisory. General informational commentary; always verify applicable
               statutory notifications.
             </p>
-          </div>
+          </FadeUp>
         </div>
 
         {/* Category Filter Tabs */}

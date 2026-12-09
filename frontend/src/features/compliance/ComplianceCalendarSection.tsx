@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpDown, AlertTriangle, Calendar, Search } from 'lucide-react';
 import { RevealText } from '../../components/animations/RevealText';
+import { FadeUp } from '../../components/animations/FadeUp';
 import { SectionTransition } from '../../components/animations/SectionTransition';
 import type { ComplianceCategory, ComplianceItem, ComplianceStatus } from '../../types';
 
@@ -110,7 +111,7 @@ export const ComplianceCalendarSection: React.FC<ComplianceCalendarSectionProps>
               className="font-display font-semibold text-[32px] sm:text-[42px] text-[#090D16]"
             />
           </div>
-          <div className="lg:col-span-5">
+          <FadeUp y={14} delay={0.1} className="lg:col-span-5">
             <div className="bg-white border border-[#E2E4E9] p-3.5 flex items-start gap-2.5 text-[12px] text-[#525866]">
               <AlertTriangle className="w-4 h-4 text-[#9E7E43] shrink-0 mt-0.5" />
               <span>
@@ -119,7 +120,7 @@ export const ComplianceCalendarSection: React.FC<ComplianceCalendarSectionProps>
                 CBDT, and MCA notifications prior to statutory filing.
               </span>
             </div>
-          </div>
+          </FadeUp>
         </div>
 
         {/* Architectural Obsidian Reference Summary Bar */}
