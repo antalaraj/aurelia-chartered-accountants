@@ -4,7 +4,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    app_name: str = "Aurelia & Co. — Chartered Accountants Demo API"
+    app_name: str = "Aurelia & Co. — Chartered Accountants API"
     app_version: str = "1.0.0"
     environment: str = "development"
     frontend_origin: str = "http://localhost:5173,http://127.0.0.1:5173"
