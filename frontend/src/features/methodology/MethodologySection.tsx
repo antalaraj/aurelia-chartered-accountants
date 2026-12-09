@@ -70,7 +70,6 @@ const PHASES: MethodologyPhase[] = [
 
 export const MethodologySection: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const leftColRef = useRef<HTMLDivElement | null>(null);
   const rightColRef = useRef<HTMLDivElement | null>(null);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
   const [activePhase, setActivePhase] = useState(0);
@@ -139,29 +138,24 @@ export const MethodologySection: React.FC = () => {
           }
         );
       }
-
-      const mm = gsap.matchMedia();
-      mm.add('(min-width: 1024px)', () => {
-        if (leftColRef.current && rightColRef.current) {
-          ScrollTrigger.create({
-            trigger: rightColRef.current,
-            start: 'top 100px',
-            end: 'bottom bottom',
-            pin: leftColRef.current,
-            pinSpacing: false,
-          });
-        }
-      });
     }, sectionRef);
 
     return () => ctx.revert();
   }, []);
 
+  const handleSelectPhase = (idx: number) => {
+    setActivePhase(idx);
+    const card = sectionRef.current?.querySelectorAll<HTMLElement>('.methodology-phase-card')?.[idx];
+    if (card) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
   return (
     <section
       id="framework"
       ref={sectionRef}
-      className="relative bg-[#090D16] text-white py-20 sm:py-28 border-b border-white/10 overflow-hidden"
+      className="relative bg-[#090D16] text-white py-20 sm:py-28 border-b border-white/10 overflow-x-clip"
     >
       {/* Subtle architectural ledger lines */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 max-w-[1320px] mx-auto">
@@ -177,23 +171,24 @@ export const MethodologySection: React.FC = () => {
         <SectionTransition index="07" label="ASSURANCE & ADVISORY FRAMEWORK" dark />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-          <div ref={leftColRef} className="lg:col-span-5">
+          {/* Sticky left overview — uses CSS sticky within overflow-x-clip to prevent overlap/clipping */}
+          <div className="lg:col-span-5 lg:sticky lg:top-24">
             <RevealText
               variant="word"
               text="Technical Rigour Across Review Stages"
-              className="font-display font-semibold text-[32px] sm:text-[40px] text-white leading-[1.08]"
+              className="font-display font-semibold text-[30px] sm:text-[38px] text-white leading-[1.08]"
             />
 
-            <p className="mt-4 text-[14.5px] text-white/70 leading-relaxed max-w-md">
+            <p className="mt-3.5 text-[14.5px] text-white/70 leading-relaxed max-w-md">
               Our assurance methodology integrates planning, risk assessment, audit evidence,
               evaluation, reporting, and partner review into four structured stages.
             </p>
 
-            {/* Interactive SVG Concentric Methodology Diagram */}
-            <AssuranceDiagram activePhase={activePhase} />
+            {/* Concentric Assurance Diagram */}
+            <AssuranceDiagram activePhase={activePhase} onSelectPhase={handleSelectPhase} />
 
             {/* Vertical phase progress selector */}
-            <div className="mt-6 hidden sm:flex items-stretch gap-5">
+            <div className="mt-5 hidden sm:flex items-stretch gap-4">
               <div className="relative w-[2px] bg-white/15">
                 <div
                   ref={progressBarRef}
@@ -202,14 +197,14 @@ export const MethodologySection: React.FC = () => {
                 />
               </div>
 
-              <div className="space-y-2.5 py-0.5">
+              <div className="space-y-2 py-0.5">
                 {PHASES.map((phase, idx) => {
                   const isActive = idx === activePhase;
                   return (
                     <button
                       key={phase.number}
                       type="button"
-                      onClick={() => setActivePhase(idx)}
+                      onClick={() => handleSelectPhase(idx)}
                       className={`flex items-center gap-3 text-left transition-colors duration-300 ${
                         isActive ? 'text-white' : 'text-white/45 hover:text-white/80'
                       }`}

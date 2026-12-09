@@ -2,26 +2,34 @@ import React from 'react';
 
 interface AssuranceDiagramProps {
   activePhase: number;
+  onSelectPhase?: (phaseIndex: number) => void;
 }
 
 const METHODOLOGY_NODES = [
-  { label: 'PLANNING', angleDeg: -90, phaseIndex: 0 },
-  { label: 'RISK ASSESSMENT', angleDeg: -30, phaseIndex: 0 },
-  { label: 'EVIDENCE', angleDeg: 30, phaseIndex: 1 },
-  { label: 'EVALUATION', angleDeg: 90, phaseIndex: 2 },
-  { label: 'REPORTING', angleDeg: 150, phaseIndex: 3 },
-  { label: 'REVIEW', angleDeg: 210, phaseIndex: 3 },
+  { label: 'PLANNING', angleDeg: -90, phaseIndex: 0, anchor: 'middle' as const, dx: 0, dy: -22 },
+  { label: 'RISK ASSESSMENT', angleDeg: -26, phaseIndex: 0, anchor: 'start' as const, dx: 14, dy: 3 },
+  { label: 'EVIDENCE', angleDeg: 26, phaseIndex: 1, anchor: 'start' as const, dx: 14, dy: 3 },
+  { label: 'EVALUATION', angleDeg: 90, phaseIndex: 2, anchor: 'middle' as const, dx: 0, dy: 24 },
+  { label: 'REPORTING', angleDeg: 154, phaseIndex: 3, anchor: 'end' as const, dx: -14, dy: 3 },
+  { label: 'REVIEW', angleDeg: -154, phaseIndex: 3, anchor: 'end' as const, dx: -14, dy: 3 },
 ];
 
 /**
- * Interactive SVG concentric assurance diagram responding smoothly to the scroll-pinned phase.
+ * Concentric assurance process diagram with non-overlapping directional label anchors
+ * and interactive node selection synchronized with scroll position.
  */
-export const AssuranceDiagram: React.FC<AssuranceDiagramProps> = ({ activePhase }) => {
+export const AssuranceDiagram: React.FC<AssuranceDiagramProps> = ({
+  activePhase,
+  onSelectPhase,
+}) => {
   const rotationDeg = activePhase * 60;
+  const cx = 190;
+  const cy = 122;
+  const radius = 64;
 
   return (
-    <div className="mt-8 border border-white/10 bg-[#0D1320] p-4 max-w-[360px]">
-      <div className="flex items-center justify-between pb-2 mb-2 border-b border-white/10">
+    <div className="mt-6 border border-white/10 bg-[#0D1320] p-4 max-w-[390px]">
+      <div className="flex items-center justify-between pb-2.5 mb-2 border-b border-white/10">
         <span className="font-mono-tech text-[10px] text-[#9E7E43]">
           ASSURANCE PROCESS RING
         </span>
@@ -31,48 +39,49 @@ export const AssuranceDiagram: React.FC<AssuranceDiagramProps> = ({ activePhase 
       </div>
 
       <svg
-        viewBox="0 0 320 230"
+        viewBox="0 0 380 244"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className="w-full h-auto"
         role="img"
         aria-label="Assurance methodology diagram connecting planning, risk assessment, evidence, evaluation, reporting, and review"
       >
-        <circle cx="160" cy="115" r="76" stroke="#FFFFFF" strokeOpacity="0.12" strokeWidth="1" />
+        <circle cx={cx} cy={cy} r={radius} stroke="#FFFFFF" strokeOpacity="0.12" strokeWidth="1" />
         <circle
-          cx="160"
-          cy="115"
-          r="52"
+          cx={cx}
+          cy={cy}
+          r={40}
           stroke="#9E7E43"
-          strokeOpacity="0.45"
+          strokeOpacity="0.5"
           strokeWidth="1"
           strokeDasharray="4 4"
           style={{
             transform: `rotate(${rotationDeg}deg)`,
-            transformOrigin: '160px 115px',
+            transformOrigin: `${cx}px ${cy}px`,
             transition: 'transform 650ms cubic-bezier(0.16, 1, 0.3, 1)',
           }}
         />
 
         {METHODOLOGY_NODES.map((node) => {
           const rad = (node.angleDeg * Math.PI) / 180;
-          const x = 160 + 76 * Math.cos(rad);
-          const y = 115 + 76 * Math.sin(rad);
-          const lx = 160 + 106 * Math.cos(rad);
-          const ly = 115 + 102 * Math.sin(rad);
+          const x = cx + radius * Math.cos(rad);
+          const y = cy + radius * Math.sin(rad);
           const isActive = node.phaseIndex === activePhase;
 
           return (
-            <g key={node.label}>
+            <g
+              key={node.label}
+              onClick={() => onSelectPhase?.(node.phaseIndex)}
+              className="cursor-pointer"
+            >
               <line
-                x1="160"
-                y1="115"
+                x1={cx}
+                y1={cy}
                 x2={x}
                 y2={y}
                 stroke={isActive ? '#9E7E43' : '#FFFFFF'}
-                strokeOpacity={isActive ? 0.9 : 0.12}
+                strokeOpacity={isActive ? 0.9 : 0.14}
                 strokeWidth={isActive ? 1.5 : 1}
-                style={{ transition: 'stroke 400ms ease, stroke-opacity 400ms ease' }}
               />
               <circle
                 cx={x}
@@ -81,16 +90,16 @@ export const AssuranceDiagram: React.FC<AssuranceDiagramProps> = ({ activePhase 
                 fill={isActive ? '#9E7E43' : '#090D16'}
                 stroke={isActive ? '#FFFFFF' : '#525866'}
                 strokeWidth="1.2"
-                style={{ transition: 'all 400ms cubic-bezier(0.16, 1, 0.3, 1)' }}
               />
               {isActive && <circle cx={x} cy={y} r="1.8" fill="#10B981" />}
               <text
-                x={lx}
-                y={ly + 3}
-                textAnchor="middle"
+                x={x + node.dx}
+                y={y + node.dy}
+                textAnchor={node.anchor}
                 fill={isActive ? '#FFFFFF' : '#8A93A5'}
-                fontSize="7.5"
+                fontSize="8"
                 fontWeight={isActive ? '600' : '400'}
+                letterSpacing="0.8"
                 fontFamily="Geist Mono, monospace"
               >
                 {node.label}
@@ -99,8 +108,8 @@ export const AssuranceDiagram: React.FC<AssuranceDiagramProps> = ({ activePhase 
           );
         })}
 
-        <circle cx="160" cy="115" r="20" fill="#090D16" stroke="#9E7E43" strokeWidth="1.2" />
-        <circle cx="160" cy="115" r="3" fill="#10B981" />
+        <circle cx={cx} cy={cy} r="18" fill="#090D16" stroke="#9E7E43" strokeWidth="1.2" />
+        <circle cx={cx} cy={cy} r="3" fill="#10B981" />
       </svg>
     </div>
   );

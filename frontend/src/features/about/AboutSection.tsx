@@ -46,52 +46,27 @@ const EVOLUTION_NODES = [
 ];
 
 export const AboutSection: React.FC<AboutSectionProps> = ({ firmConfig }) => {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const graphicRef = useRef<HTMLDivElement | null>(null);
   const railRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || prefersReducedMotion()) return;
+    if (!railRef.current || prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-      mm.add('(min-width: 1024px)', () => {
-        if (graphicRef.current) {
-          gsap.fromTo(
-            graphicRef.current,
-            { y: 20 },
-            {
-              y: -20,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: section,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 0.45,
-              },
-            }
-          );
+      gsap.fromTo(
+        railRef.current,
+        { scaleX: 0, transformOrigin: 'left center' },
+        {
+          scaleX: 1,
+          duration: 1.05,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: railRef.current,
+            start: 'top 86%',
+            once: true,
+          },
         }
-      });
-
-      if (railRef.current) {
-        gsap.fromTo(
-          railRef.current,
-          { scaleX: 0, transformOrigin: 'left center' },
-          {
-            scaleX: 1,
-            duration: 1.05,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: railRef.current,
-              start: 'top 85%',
-              once: true,
-            },
-          }
-        );
-      }
-    }, sectionRef);
+      );
+    }, railRef);
 
     return () => ctx.revert();
   }, []);
@@ -103,7 +78,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ firmConfig }) => {
   return (
     <section
       id="about"
-      ref={sectionRef}
       className="py-20 sm:py-28 bg-white border-b border-[#E2E4E9] overflow-x-clip"
     >
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-16">
@@ -169,7 +143,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ firmConfig }) => {
             </div>
           </div>
 
-          <div ref={graphicRef} className="lg:col-span-6">
+          <div className="lg:col-span-6">
             <AboutPracticeGraphic />
           </div>
         </div>
