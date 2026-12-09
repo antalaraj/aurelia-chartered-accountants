@@ -2,6 +2,8 @@
   "firmName": "Aurelia & Co.",
   "designation": "Chartered Accountants",
   "establishedYear": 2004,
+  "establishedYearConfirmed": false,
+  "officesConfirmed": false,
   "icaiCompliance": {
     "requiresHumanReview": true,
     "statusNote": "Informational practice overview only. Firm registration number (FRN), peer-review certificate status, partner membership numbers, and verified office contact particulars must be populated and reviewed by a qualified partner prior to commercial publication."

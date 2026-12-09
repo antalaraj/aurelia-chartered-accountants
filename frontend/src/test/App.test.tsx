@@ -13,6 +13,12 @@ describe('Aurelia & Co. Corporate Website Interactions', () => {
   it('renders editorial hero, About Us, Values, Industries, and hides unverified partner names', async () => {
     render(<App />);
     expect(screen.getByText(/Financial Clarity\./i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', {
+        name: /Architectural financial ledger and precision assurance geometric illustration/i,
+      })
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/EST\. 2004/i)).not.toBeInTheDocument();
     expect(screen.getByText(/An Established Practice\. A Disciplined Approach\./i)).toBeInTheDocument();
     expect(screen.getByText(/Vision, Mission & Core Values/i)).toBeInTheDocument();
     expect(screen.getByText(/Industry Experience & Business Understanding/i)).toBeInTheDocument();

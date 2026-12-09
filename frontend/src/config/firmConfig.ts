@@ -20,6 +20,8 @@ export interface FirmPublicConfig {
   firmName: string;
   designation: string;
   establishedYear: number;
+  establishedYearConfirmed: boolean;
+  officesConfirmed: boolean;
   offices: FirmOfficeConfig[];
   leadershipPublished: boolean;
   leadershipGovernanceNote: string;
@@ -31,6 +33,8 @@ export const DEFAULT_FIRM_CONFIG: FirmPublicConfig = {
   firmName: 'Aurelia & Co.',
   designation: 'Chartered Accountants',
   establishedYear: 2004,
+  establishedYearConfirmed: false,
+  officesConfirmed: false,
   offices: [
     {
       id: 'mumbai',

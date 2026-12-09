@@ -164,7 +164,7 @@ export const App: React.FC = () => {
 
           <main className="flex-1">
             {/* 02. Corporate Editorial Hero */}
-            <HeroSection onJumpTo={jumpToSection} />
+            <HeroSection firmConfig={firmConfig} onJumpTo={jumpToSection} />
 
             {/* 03. About Aurelia & Co. */}
             <AboutSection />

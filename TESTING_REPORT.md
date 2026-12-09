@@ -4,7 +4,7 @@
 
 - **Command:** `.\.venv\Scripts\python.exe -m pytest -v` (in `backend/`)
 - **Environment:** Python 3.13.14, FastAPI 0.115.6, Pydantic 2.10.4, Pytest 8.3.4
-- **Result:** **20 passed in 0.61s** (0 failed)
+- **Result:** **20 passed in 0.88s** (0 failed)
 
 ### Covered Test Cases
 - `tests/test_api.py` (15 tests):
@@ -34,11 +34,11 @@
 
 - **TypeScript Strict Check (`tsc -b`):** **Passed (0 errors)**
 - **ESLint (`eslint .`):** **Passed (0 errors, 0 warnings)**
-- **Vitest Suite (`vitest.mjs run`):** **2 test files, 10 passed (0 failed)** in 11.72s
+- **Vitest Suite (`vitest.mjs run`):** **2 test files, 10 passed (0 failed)** in 26.75s
   - `src/test/taxCalculator.test.ts` (4 tests): verified local FY 2026–27 slab logic, marginal relief, non-resident rules, and Old vs New comparison
-  - `src/test/App.test.tsx` (6 tests): verified Editorial Hero, About Us, Vision/Mission/Values, Industries, hidden unverified partner names, Practice Area slide-over sheet, Compliance filtering, FAQ accordion, honest Contact & Consultation errors when unavailable, Engagement Readiness Preview checklist, and Global Search
-- **Production Build (`vite.js build`):** **Passed in 4.90s**
-  - Output: `dist/index.html` (2.10 kB), `dist/assets/index-*.css` (41.43 kB), `dist/assets/icons-*.js` (12.69 kB), `dist/assets/motion-*.js` (254.32 kB), `dist/assets/index-*.js` (365.27 kB), `dist/assets/charts-*.js` (387.88 kB)
+  - `src/test/App.test.tsx` (6 tests): verified redesigned Editorial Hero (SVG financial illustration and gating of unconfirmed `EST.` / office metadata), About Us, Vision/Mission/Values, Industries, hidden unverified partner names, Practice Area slide-over sheet, Compliance filtering, FAQ accordion, honest Contact & Consultation errors when unavailable, Engagement Readiness Preview checklist, and Global Search
+- **Production Build (`vite.js build`):** **Passed in 13.27s**
+  - Output: `dist/index.html` (2.10 kB), `dist/assets/index-CYDf_gIg.css` (41.68 kB), `dist/assets/icons-CV0UNznu.js` (12.69 kB), `dist/assets/motion-BSNCze2e.js` (254.32 kB), `dist/assets/index-CK3cWZN1.js` (373.71 kB), `dist/assets/charts-Dvgwrpmy.js` (387.88 kB)
 
 ## 3. Unverified / Pending External Checks
 
