@@ -1,4 +1,5 @@
 from functools import lru_cache
+import os
 from typing import List
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -24,7 +25,12 @@ class Settings(BaseSettings):
             for origin in self.frontend_origin.split(",")
             if origin.strip()
         ]
-        return origins or ["http://localhost:5173"]
+        for env_key in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+            host = os.getenv(env_key, "").strip()
+            if host:
+                url = host if host.startswith("http") else f"https://{host}"
+                origins.append(url.rstrip("/"))
+        return list(dict.fromkeys(origins)) or ["http://localhost:5173"]
 
 
 @lru_cache
