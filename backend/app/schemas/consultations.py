@@ -23,6 +23,7 @@ class ConsultationRequest(BaseModel):
     ]
     office_preference: Literal["Mumbai", "Ahmedabad", "Bengaluru", "Virtual Briefing"] = "Mumbai"
     notes: Optional[str] = Field(default=None, max_length=600)
+    website: Optional[str] = Field(default=None, max_length=200, description="Bot honeypot field")
 
     @field_validator("email")
     @classmethod
@@ -40,6 +41,13 @@ class ConsultationRequest(BaseModel):
             raise ValueError("Full name must contain at least 2 characters.")
         return cleaned
 
+    @field_validator("website")
+    @classmethod
+    def validate_honeypot(cls, value: Optional[str]) -> Optional[str]:
+        if value and value.strip():
+            raise ValueError("Automated submission rejected.")
+        return None
+
 
 class ConsultationConfirmation(BaseModel):
     reference_id: str
@@ -48,6 +56,7 @@ class ConsultationConfirmation(BaseModel):
     preferred_date: str
     preferred_time: str
     office_preference: str
-    demo_mode: bool = True
+    status: Literal["delivered", "stored"]
+    delivery_channel: str
     message: str
     disclaimer: str

@@ -15,6 +15,7 @@ class ContactEnquiryRequest(BaseModel):
         "General Practice Enquiry",
     ]
     message: str = Field(..., min_length=10, max_length=1500)
+    website: Optional[str] = Field(default=None, max_length=200, description="Bot honeypot field")
 
     @field_validator("email")
     @classmethod
@@ -32,11 +33,18 @@ class ContactEnquiryRequest(BaseModel):
             raise ValueError("Field cannot be blank.")
         return cleaned
 
+    @field_validator("website")
+    @classmethod
+    def validate_honeypot(cls, value: Optional[str]) -> Optional[str]:
+        if value and value.strip():
+            raise ValueError("Automated submission rejected.")
+        return None
+
 
 class ContactEnquiryConfirmation(BaseModel):
     reference_id: str
     submitted_at: str
-    name: str
     service_of_interest: str
-    status: str
+    status: Literal["delivered", "stored"]
+    delivery_channel: str
     message: str

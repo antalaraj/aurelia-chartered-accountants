@@ -6,6 +6,7 @@ import {
   CheckSquare,
   FileText,
   FolderKanban,
+  Info,
   ShieldAlert,
   Square,
   X,
@@ -16,6 +17,7 @@ import type {
   WorkspaceOverview,
   WorkspaceTask,
 } from '../../types';
+import type { FirmPublicConfig } from '../../config/firmConfig';
 import {
   fetchWorkspaceData,
   patchWorkspaceTask,
@@ -29,6 +31,7 @@ import { useToast } from '../../components/ui/ToastProvider';
 
 interface ClientWorkspaceModalProps {
   open: boolean;
+  firmConfig: FirmPublicConfig;
   onClose: () => void;
 }
 
@@ -36,6 +39,7 @@ type WorkspaceTab = 'overview' | 'checklist' | 'consultation';
 
 export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
   open,
+  firmConfig,
   onClose,
 }) => {
   const { pushToast } = useToast();
@@ -46,7 +50,6 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
   const [onlyPending, setOnlyPending] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  // Consultation Scheduler state
   const [form, setForm] = useState<ConsultationPayload>({
     full_name: '',
     organization: '',
@@ -56,6 +59,7 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
     preferred_time: '10:30 IST',
     office_preference: 'Mumbai',
     notes: '',
+    website: '',
   });
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -92,7 +96,7 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
       const rel = tasks.filter((t) => t.trackerKey === tracker.id);
       if (rel.length === 0) return tracker;
       const done = rel.filter((t) => t.completed).length;
-      const progress = Math.min(100, Math.round(40 + (done / rel.length) * 60));
+      const progress = Math.min(100, Math.round((done / rel.length) * 100));
       return {
         ...tracker,
         completedTasks: done,
@@ -117,14 +121,13 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
 
   const handleToggleTask = async (task: WorkspaceTask) => {
     const nextCompleted = !task.completed;
-    // Optimistic update
     setTasks((prev) =>
       prev.map((item) =>
         item.id === task.id
           ? {
               ...item,
               completed: nextCompleted,
-              status: nextCompleted ? 'Verified' : 'Pending Verification',
+              status: nextCompleted ? 'Marked Ready (Preview)' : 'Standard Requirement',
             }
           : item
       )
@@ -137,14 +140,14 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
         tone: 'success',
         title: `${task.title}`,
         description: nextCompleted
-          ? 'Marked complete in client workspace.'
-          : 'Reopened as pending in client workspace.',
+          ? 'Marked ready in session preview (non-persistent).'
+          : 'Reopened in session preview.',
       });
     } catch {
       pushToast({
         tone: 'warning',
-        title: 'Updated in active session',
-        description: 'Checklist status updated locally.',
+        title: 'Updated in browser session',
+        description: 'Checklist preview state is not saved to a database.',
       });
     }
   };
@@ -173,16 +176,23 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
         full_name: form.full_name.trim(),
         email: form.email.trim(),
       });
-      setConfirmation(res.data);
+      setConfirmation(res);
       pushToast({
         tone: 'success',
-        title: `Reference ${res.data.reference_id}`,
-        description: 'Your consultation inquiry has been recorded for office review.',
+        title: `Consultation Request Delivered (${res.reference_id})`,
+        description: `Dispatched via ${res.delivery_channel}.`,
       });
     } catch (err) {
-      setFormError(
-        err instanceof Error ? err.message : 'Unable to submit consultation inquiry.'
-      );
+      const msg =
+        err instanceof Error
+          ? err.message
+          : 'Unable to deliver consultation request. Please contact the regional desk directly.';
+      setFormError(msg);
+      pushToast({
+        tone: 'error',
+        title: 'Request Not Delivered',
+        description: msg,
+      });
     } finally {
       setSubmitting(false);
     }
@@ -215,7 +225,7 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
               <div>
                 <div className="flex items-center gap-2">
                   <span className="font-mono-tech text-[#9E7E43]">
-                    CLIENT WORKSPACE // PORTAL PREVIEW
+                    ENGAGEMENT READINESS PREVIEW
                   </span>
                   <span className="font-mono-tech text-[10px] bg-white/10 text-white/80 px-2 py-0.5">
                     {overview.financialYear}
@@ -236,11 +246,11 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
               </button>
             </div>
 
-            {/* Demo safety notice */}
+            {/* Security & Non-Persistence Notice */}
             <div className="bg-[#9E7E43]/12 border-b border-[#9E7E43]/30 px-5 sm:px-7 py-2.5 flex items-center gap-2.5 text-[12px] text-[#090D16]">
               <ShieldAlert className="w-4 h-4 text-[#9E7E43] shrink-0" />
               <span>
-                <strong>Portal Preview:</strong> {overview.notice}
+                <strong>Unauthenticated Workflow Preview:</strong> {overview.notice}
               </span>
             </div>
 
@@ -252,7 +262,7 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
             >
               {[
                 { id: 'overview', label: 'Overview & Trackers', icon: FolderKanban },
-                { id: 'checklist', label: `Document Checklist (${pendingCount} Pending)`, icon: FileText },
+                { id: 'checklist', label: `Document Checklist (${pendingCount} Remaining)`, icon: FileText },
                 { id: 'consultation', label: 'Consultation Scheduler', icon: CalendarCheck },
               ].map((tab) => {
                 const Icon = tab.icon;
@@ -290,16 +300,16 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                     <div className="space-y-6">
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div className="bg-[#F7F7F5] border border-[#E2E4E9] p-4">
-                          <span className="font-mono-tech text-[#525866]">CLIENT ENTITY</span>
+                          <span className="font-mono-tech text-[#525866]">WORKFLOW SCOPE</span>
                           <p className="mt-1 text-[15px] font-medium text-[#090D16]">
                             {overview.clientName}
                           </p>
                           <p className="text-[12px] text-[#525866] mt-0.5">
-                            Code: {overview.clientCode}
+                            No real client data stored
                           </p>
                         </div>
                         <div className="bg-[#F7F7F5] border border-[#E2E4E9] p-4">
-                          <span className="font-mono-tech text-[#525866]">ENGAGEMENT LEAD</span>
+                          <span className="font-mono-tech text-[#525866]">SUPERVISION</span>
                           <p className="mt-1 text-[15px] font-medium text-[#090D16]">
                             {overview.engagementPartner}
                           </p>
@@ -313,14 +323,14 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                             {completedCount} / {tasks.length} Items
                           </p>
                           <p className="text-[12px] text-[#525866] mt-0.5">
-                            {pendingCount} pending engagement items
+                            {pendingCount} standard requirements remaining
                           </p>
                         </div>
                       </div>
 
                       <div>
                         <h3 className="font-mono-tech text-[#525866] mb-3">
-                          FILING &amp; AUDIT TRACKERS
+                          READINESS PROGRESS (SESSION PREVIEW)
                         </h3>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                           {computedTrackers.map((tracker) => (
@@ -346,7 +356,7 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                                 />
                               </div>
                               <p className="text-[12px] text-[#525866]">
-                                {tracker.completedTasks} of {tracker.totalTasks} linked documents
+                                {tracker.completedTasks} of {tracker.totalTasks} standard items
                                 marked ready
                               </p>
                             </div>
@@ -356,8 +366,8 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
 
                       <div className="border border-[#E2E4E9] bg-[#F7F7F5] p-4 flex flex-wrap items-center justify-between gap-3">
                         <p className="text-[13px] text-[#525866]">
-                          Toggle items in the Document Checklist to see tracker percentages update
-                          live.
+                          Explore standard audit and tax readiness schedules without sharing
+                          confidential client files.
                         </p>
                         <button
                           type="button"
@@ -375,7 +385,7 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                       <div className="lg:col-span-7 space-y-3">
                         <div className="flex items-center justify-between gap-3 pb-2 border-b border-[#E2E4E9]">
                           <span className="font-mono-tech text-[#525866]">
-                            DOCUMENT CHECKLIST ({visibleTasks.length})
+                            STANDARD REQUIREMENT CHECKLIST ({visibleTasks.length})
                           </span>
                           <button
                             type="button"
@@ -386,13 +396,13 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                                 : 'bg-white text-[#525866] border-[#E2E4E9]'
                             }`}
                           >
-                            {onlyPending ? 'Showing Pending Only' : 'Filter: Pending Items'}
+                            {onlyPending ? 'Showing Remaining Only' : 'Filter: Remaining Items'}
                           </button>
                         </div>
 
                         {visibleTasks.length === 0 ? (
                           <div className="border border-[#E2E4E9] p-6 text-center text-[13.5px] text-[#525866]">
-                            All checklist items are marked complete.
+                            All checklist items are marked ready in this preview.
                           </div>
                         ) : (
                           visibleTasks.map((task) => {
@@ -451,14 +461,13 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                         )}
                       </div>
 
-                      {/* Selected Task & Sample Document Metadata */}
                       {selectedTask && (
                         <div className="lg:col-span-5 border border-[#E2E4E9] bg-[#F7F7F5] p-5 space-y-4">
                           <div className="flex items-center justify-between">
                             <span className="font-mono-tech text-[#9E7E43]">
-                              TASK &amp; DOCUMENT METADATA
+                              REQUIREMENT SPECIFICATION
                             </span>
-                            <span className="font-mono-tech text-[#525866]">ENGAGEMENT RECORD</span>
+                            <span className="font-mono-tech text-[#525866]">NO FILE UPLOAD</span>
                           </div>
 
                           <h4 className="font-display font-medium text-[18px] text-[#090D16]">
@@ -470,23 +479,21 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
 
                           <dl className="border-t border-[#E2E4E9] pt-3 space-y-2 text-[12.5px]">
                             <div className="flex justify-between gap-2">
-                              <dt className="text-[#525866]">Assigned Owner</dt>
+                              <dt className="text-[#525866]">Responsible Role</dt>
                               <dd className="font-medium text-[#090D16]">{selectedTask.owner}</dd>
                             </div>
                             <div className="flex justify-between gap-2">
-                              <dt className="text-[#525866]">Document File</dt>
-                              <dd className="font-mono text-[11.5px] text-[#090D16] truncate">
+                              <dt className="text-[#525866]">Required Artifact</dt>
+                              <dd className="font-medium text-[#090D16] text-right">
                                 {selectedTask.documentMeta.fileName}
                               </dd>
                             </div>
                             <div className="flex justify-between gap-2">
-                              <dt className="text-[#525866]">Format / Size</dt>
-                              <dd className="text-[#090D16]">
-                                {selectedTask.documentMeta.format} · {selectedTask.documentMeta.size}
-                              </dd>
+                              <dt className="text-[#525866]">Accepted Format</dt>
+                              <dd className="text-[#090D16]">{selectedTask.documentMeta.format}</dd>
                             </div>
                             <div className="flex justify-between gap-2">
-                              <dt className="text-[#525866]">Last Updated</dt>
+                              <dt className="text-[#525866]">Schedule Cadence</dt>
                               <dd className="text-[#090D16]">
                                 {selectedTask.documentMeta.lastUpdated}
                               </dd>
@@ -494,8 +501,9 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                           </dl>
 
                           <div className="pt-2 border-t border-[#E2E4E9] text-[11.5px] text-[#525866]">
-                            Note: Illustrative document metadata for portal preview. Please refrain
-                            from uploading confidential financial files.
+                            Security Policy: Confidential financial records are exchanged strictly
+                            via authorised channels after client onboarding—never through this
+                            public browser preview.
                           </div>
                         </div>
                       )}
@@ -508,14 +516,14 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                         <div className="border border-[#10B981] bg-[#10B981]/[0.04] p-6 space-y-4">
                           <div className="flex items-center justify-between gap-3">
                             <span className="font-mono-tech text-[#047857]">
-                              INQUIRY RECORDED
+                              REQUEST DELIVERED
                             </span>
                             <span className="font-mono-tech text-[#090D16] border border-[#E2E4E9] bg-white px-2.5 py-1">
                               {confirmation.reference_id}
                             </span>
                           </div>
                           <h3 className="font-display text-[22px] font-semibold text-[#090D16]">
-                            Consultation Request Recorded
+                            Consultation Request Delivered
                           </h3>
                           <p className="text-[14px] text-[#090D16] leading-relaxed">
                             {confirmation.message}
@@ -540,9 +548,9 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                               </dd>
                             </div>
                             <div>
-                              <dt className="font-mono-tech text-[#525866]">STATUS</dt>
-                              <dd className="font-medium mt-0.5">
-                                Pending Partner Office Confirmation
+                              <dt className="font-mono-tech text-[#525866]">DELIVERY CHANNEL</dt>
+                              <dd className="font-medium mt-0.5 font-mono">
+                                {confirmation.delivery_channel}
                               </dd>
                             </div>
                           </dl>
@@ -562,17 +570,45 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                               Schedule an Advisory Consultation
                             </h3>
                             <p className="text-[13px] text-[#525866] mt-0.5">
-                              Submit an inquiry to receive a reference number. Formal calendar
-                              confirmations are issued separately by the respective partner office.
+                              Consultation requests are transmitted only when an active email or
+                              CRM delivery integration is configured.
                             </p>
                           </div>
 
+                          {!firmConfig.enquiryDeliveryConfigured && (
+                            <div className="border border-[#9E7E43]/40 bg-[#F7F7F5] px-4 py-3 text-[12.5px] text-[#525866] flex items-start gap-2.5">
+                              <Info className="w-4 h-4 text-[#9E7E43] shrink-0 mt-0.5" />
+                              <span>
+                                Automated consultation scheduling delivery is awaiting firm email or
+                                CRM configuration. Submitting will not claim a confirmed booking.
+                              </span>
+                            </div>
+                          )}
+
                           {formError && (
-                            <div className="border border-rose-300 bg-rose-50 px-3.5 py-2.5 text-[13px] text-rose-800 flex items-center gap-2">
-                              <AlertCircle className="w-4 h-4 shrink-0" />
+                            <div
+                              role="alert"
+                              className="border border-rose-300 bg-rose-50 px-3.5 py-2.5 text-[13px] text-rose-800 flex items-start gap-2"
+                            >
+                              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                               <span>{formError}</span>
                             </div>
                           )}
+
+                          <div className="hidden" aria-hidden="true">
+                            <label htmlFor="cons-website">Website</label>
+                            <input
+                              id="cons-website"
+                              name="website"
+                              type="text"
+                              tabIndex={-1}
+                              autoComplete="off"
+                              value={form.website ?? ''}
+                              onChange={(e) =>
+                                setForm((prev) => ({ ...prev, website: e.target.value }))
+                              }
+                            />
+                          </div>
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
@@ -590,7 +626,7 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                                 onChange={(e) =>
                                   setForm((prev) => ({ ...prev, full_name: e.target.value }))
                                 }
-                                placeholder="e.g. Siddharth Mehta"
+                                placeholder="Your full name"
                                 className="w-full px-3 py-2 text-[13.5px] border border-[#E2E4E9] bg-[#F7F7F5] focus:outline-none focus:border-[#9E7E43]"
                               />
                             </div>
@@ -609,7 +645,7 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                                 onChange={(e) =>
                                   setForm((prev) => ({ ...prev, email: e.target.value }))
                                 }
-                                placeholder="name@company.in"
+                                placeholder="Your work email address"
                                 className="w-full px-3 py-2 text-[13.5px] border border-[#E2E4E9] bg-[#F7F7F5] focus:outline-none focus:border-[#9E7E43]"
                               />
                             </div>
@@ -743,7 +779,7 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
 
                           <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
                             <span className="text-[11.5px] text-[#525866]">
-                              Inquiry subject to partner office availability.
+                              Requests are confirmed only upon backend delivery acceptance.
                             </span>
                             <button
                               type="submit"

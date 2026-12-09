@@ -6,13 +6,17 @@ router = APIRouter(tags=["Partners"])
 
 @router.get("/partners")
 def get_partners() -> dict:
-    records = load_json_data("partners.json")
+    firm_config = load_json_data("firm_config.json")
+    published = bool(firm_config.get("leadershipPublished", False))
+    records = load_json_data("partners.json") if published else []
+    verified_records = [r for r in records if r.get("verified") is True]
+
     return {
         "status": "ok",
-        "data": records,
+        "data": verified_records,
         "meta": {
-            "demo": True,
-            "total": len(records),
-            "disclaimer": "Firm leadership profiles — particulars subject to official confirmation.",
+            "leadershipPublished": published and len(verified_records) > 0,
+            "total": len(verified_records),
+            "note": firm_config.get("leadershipGovernanceNote", ""),
         },
     }

@@ -1,6 +1,6 @@
 from functools import lru_cache
 import os
-from typing import List
+from typing import List, Optional
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -12,11 +12,55 @@ class Settings(BaseSettings):
     rate_limit_requests: int = 120
     rate_limit_window_seconds: int = 60
 
+    # Strict enquiry rate limiting (per IP)
+    enquiry_rate_limit_requests: int = 5
+    enquiry_rate_limit_window_seconds: int = 600
+    duplicate_window_seconds: int = 120
+
+    # Configured delivery / storage integrations (never commit secrets)
+    resend_api_key: Optional[str] = None
+    contact_recipient_email: Optional[str] = None
+    contact_from_email: str = "Aurelia & Co. Enquiries <onboarding@resend.dev>"
+    crm_webhook_url: Optional[str] = None
+    crm_webhook_secret: Optional[str] = None
+
+    # Optional durable file storage for non-serverless deployments
+    enable_local_file_storage: bool = False
+    submission_store_path: Optional[str] = None
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
         extra="ignore",
     )
+
+    @property
+    def is_serverless(self) -> bool:
+        return bool(os.getenv("VERCEL") or os.getenv("AWS_LAMBDA_FUNCTION_NAME"))
+
+    @property
+    def email_delivery_configured(self) -> bool:
+        return bool(self.resend_api_key and self.contact_recipient_email)
+
+    @property
+    def crm_delivery_configured(self) -> bool:
+        return bool(self.crm_webhook_url)
+
+    @property
+    def local_file_storage_configured(self) -> bool:
+        return bool(
+            self.enable_local_file_storage
+            and self.submission_store_path
+            and not self.is_serverless
+        )
+
+    @property
+    def enquiry_delivery_configured(self) -> bool:
+        return (
+            self.email_delivery_configured
+            or self.crm_delivery_configured
+            or self.local_file_storage_configured
+        )
 
     @property
     def allowed_origins(self) -> List[str]:

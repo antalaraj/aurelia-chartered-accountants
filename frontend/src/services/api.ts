@@ -16,11 +16,11 @@ import type {
 import {
   DEMO_COMPLIANCE_ITEMS,
   DEMO_INSIGHTS,
-  DEMO_PARTNERS,
   DEMO_PRACTICE_AREAS,
   DEMO_WORKSPACE_OVERVIEW,
   DEMO_WORKSPACE_TASKS,
 } from './demoData';
+import { DEFAULT_FIRM_CONFIG, type FirmPublicConfig } from '../config/firmConfig';
 import { calculateTaxEstimateLocally } from '../features/taxation/taxCalculator';
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/+$/, '') ?? '';
@@ -33,7 +33,7 @@ interface ApiEnvelope<T> {
 
 async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
   const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 5000);
+  const timeout = window.setTimeout(() => controller.abort(), 6000);
   try {
     const response = await fetch(`${API_BASE}${path}`, {
       ...init,
@@ -64,12 +64,11 @@ export interface WithSource<T> {
   source: DataSourceMode;
 }
 
-export async function checkBackendHealth(): Promise<boolean> {
+export async function fetchFirmConfig(): Promise<FirmPublicConfig> {
   try {
-    await requestJson('/api/health');
-    return true;
+    return await requestJson<FirmPublicConfig>('/api/firm-config');
   } catch {
-    return false;
+    return DEFAULT_FIRM_CONFIG;
   }
 }
 
@@ -129,7 +128,8 @@ export async function fetchPartners(): Promise<WithSource<PartnerProfile[]>> {
     const data = await requestJson<PartnerProfile[]>('/api/partners');
     return { data, source: 'api' };
   } catch {
-    return { data: DEMO_PARTNERS, source: 'demo-fallback' };
+    // Never publish unverified fallback profiles if API fails
+    return { data: [], source: 'demo-fallback' };
   }
 }
 
@@ -196,7 +196,7 @@ export async function patchWorkspaceTask(
       task: {
         ...existing,
         completed,
-        status: completed ? 'Verified' : 'Pending Verification',
+        status: completed ? 'Marked Ready (Preview)' : 'Standard Requirement',
       },
       source: 'demo-fallback',
     };
@@ -205,34 +205,11 @@ export async function patchWorkspaceTask(
 
 export async function submitConsultationApi(
   payload: ConsultationPayload
-): Promise<WithSource<ConsultationConfirmation>> {
-  try {
-    const data = await requestJson<ConsultationConfirmation>('/api/consultations', {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    });
-    return { data, source: 'api' };
-  } catch (err) {
-    const ref = `AUR-INQ-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
-    if (err instanceof Error && err.message.includes('validation')) {
-      throw err;
-    }
-    return {
-      data: {
-        reference_id: ref,
-        submitted_at: new Date().toISOString(),
-        consultation_type: payload.consultation_type,
-        preferred_date: payload.preferred_date,
-        preferred_time: payload.preferred_time,
-        office_preference: payload.office_preference,
-        demo_mode: true,
-        message: `Inquiry reference ${ref} recorded for ${payload.full_name}. Formal scheduling confirmation will follow upon partner office review.`,
-        disclaimer:
-          'Online consultation inquiries are validated for scheduling review and do not establish a client-practitioner engagement.',
-      },
-      source: 'demo-fallback',
-    };
-  }
+): Promise<ConsultationConfirmation> {
+  return requestJson<ConsultationConfirmation>('/api/consultations', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
 }
 
 export async function submitContactEnquiryApi(

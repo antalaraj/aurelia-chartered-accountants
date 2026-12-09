@@ -1,35 +1,16 @@
 import React, { useState } from 'react';
-import { AlertCircle, CheckCircle2, MapPin } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Info, MapPin } from 'lucide-react';
 import { RevealText } from '../../components/animations/RevealText';
 import { submitContactEnquiryApi } from '../../services/api';
 import type { ContactEnquiryConfirmation, ContactEnquiryPayload } from '../../types';
+import type { FirmPublicConfig } from '../../config/firmConfig';
 import { useToast } from '../../components/ui/ToastProvider';
 
-const OFFICE_DIRECTORY = [
-  {
-    city: 'Mumbai',
-    role: 'Principal Office',
-    address: 'Configurable Office Address · Nariman Point / BKC, Mumbai — 400021',
-    phone: 'Telephone — Published upon firm confirmation',
-    email: 'mumbai@aurelia-ca.example',
-  },
-  {
-    city: 'Ahmedabad',
-    role: 'Regional Office',
-    address: 'Configurable Office Address · C.G. Road / Prahladnagar, Ahmedabad — 380015',
-    phone: 'Telephone — Published upon firm confirmation',
-    email: 'ahmedabad@aurelia-ca.example',
-  },
-  {
-    city: 'Bengaluru',
-    role: 'Advisory Office',
-    address: 'Configurable Office Address · MG Road / Lavelle Road, Bengaluru — 560001',
-    phone: 'Telephone — Published upon firm confirmation',
-    email: 'bengaluru@aurelia-ca.example',
-  },
-];
+interface ContactSectionProps {
+  firmConfig: FirmPublicConfig;
+}
 
-export const ContactSection: React.FC = () => {
+export const ContactSection: React.FC<ContactSectionProps> = ({ firmConfig }) => {
   const { pushToast } = useToast();
   const [form, setForm] = useState<ContactEnquiryPayload>({
     name: '',
@@ -38,6 +19,7 @@ export const ContactSection: React.FC = () => {
     contact_number: '',
     service_of_interest: 'Audit & Assurance',
     message: '',
+    website: '',
   });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -77,18 +59,18 @@ export const ContactSection: React.FC = () => {
       setConfirmation(response);
       pushToast({
         tone: 'success',
-        title: `Enquiry Recorded (${response.reference_id})`,
-        description: 'Accepted by the practice enquiry service.',
+        title: `Enquiry Delivered (${response.reference_id})`,
+        description: `Dispatched via ${response.delivery_channel}.`,
       });
     } catch (err) {
       const msg =
         err instanceof Error
           ? err.message
-          : 'The enquiry service is currently unavailable. Please verify the backend service is running before submitting.';
+          : 'Unable to deliver enquiry at this time. Please retry later or connect directly with your regional office.';
       setError(msg);
       pushToast({
         tone: 'error',
-        title: 'Enquiry Not Submitted',
+        title: 'Enquiry Not Delivered',
         description: msg,
       });
     } finally {
@@ -99,7 +81,7 @@ export const ContactSection: React.FC = () => {
   return (
     <section id="contact" className="py-20 sm:py-28 bg-white border-b border-[#E2E4E9]">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        {/* Left: Heading + Office Directory */}
+        {/* Left: Heading + Verified Regional Office Presence */}
         <div className="lg:col-span-5 space-y-8">
           <div>
             <span className="font-mono-tech text-[#9E7E43]">CONTACT AURELIA &amp; CO.</span>
@@ -115,18 +97,36 @@ export const ContactSection: React.FC = () => {
           </div>
 
           <div className="border-t border-[#E2E4E9] divide-y divide-[#E2E4E9]">
-            {OFFICE_DIRECTORY.map((office) => (
-              <div key={office.city} className="py-5 space-y-1.5">
+            {firmConfig.offices.map((office) => (
+              <div key={office.id} className="py-5 space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-display font-medium text-[18px] text-[#090D16] flex items-center gap-2">
                     <MapPin className="w-4 h-4 text-[#9E7E43]" />
-                    <span>{office.city}</span>
+                    <span>
+                      {office.city}, {office.state}
+                    </span>
                   </h3>
-                  <span className="font-mono-tech text-[10px] text-[#525866]">{office.role}</span>
+                  <span className="font-mono-tech text-[10px] text-[#525866]">
+                    {office.deskFocus}
+                  </span>
                 </div>
-                <p className="text-[13px] text-[#525866]">{office.address}</p>
-                <p className="text-[12.5px] text-[#525866]">{office.phone}</p>
-                <p className="text-[12.5px] font-mono text-[#090D16]">{office.email}</p>
+
+                {office.verifiedAddress ? (
+                  <p className="text-[13px] text-[#525866]">{office.verifiedAddress}</p>
+                ) : null}
+                {office.verifiedTelephone ? (
+                  <p className="text-[12.5px] text-[#525866]">{office.verifiedTelephone}</p>
+                ) : null}
+                {office.verifiedEmail ? (
+                  <p className="text-[12.5px] font-mono text-[#090D16]">{office.verifiedEmail}</p>
+                ) : null}
+
+                {!office.verifiedAddress && !office.verifiedTelephone && !office.verifiedEmail && (
+                  <p className="text-[12.5px] text-[#525866]">
+                    Direct office street coordinates and telephone extensions are furnished upon
+                    engagement onboarding.
+                  </p>
+                )}
               </div>
             ))}
           </div>
@@ -138,7 +138,7 @@ export const ContactSection: React.FC = () => {
             <div className="bg-white border border-[#10B981] p-6 sm:p-8 space-y-4">
               <div className="flex items-center justify-between gap-3">
                 <span className="font-mono-tech text-[#047857] inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4" /> ENQUIRY ACCEPTED
+                  <CheckCircle2 className="w-4 h-4" /> ENQUIRY DELIVERED
                 </span>
                 <span className="font-mono-tech text-[#090D16] border border-[#E2E4E9] px-2.5 py-1">
                   {confirmation.reference_id}
@@ -149,7 +149,9 @@ export const ContactSection: React.FC = () => {
               </h3>
               <p className="text-[14.5px] text-[#525866] leading-relaxed">{confirmation.message}</p>
               <p className="text-[12px] text-[#525866]">
-                Service of interest: <strong className="text-[#090D16]">{confirmation.service_of_interest}</strong>.
+                Service of interest:{' '}
+                <strong className="text-[#090D16]">{confirmation.service_of_interest}</strong> ·
+                Channel: <span className="font-mono">{confirmation.delivery_channel}</span>.
                 Submitting an enquiry does not establish a client-practitioner relationship.
               </p>
               <button
@@ -163,6 +165,7 @@ export const ContactSection: React.FC = () => {
                     contact_number: '',
                     service_of_interest: 'Audit & Assurance',
                     message: '',
+                    website: '',
                   });
                 }}
                 className="bg-[#090D16] text-white px-5 py-2.5 text-[13px] font-medium"
@@ -177,24 +180,58 @@ export const ContactSection: React.FC = () => {
                   Enquiry Form
                 </h3>
                 <p className="text-[13px] text-[#525866] mt-1">
-                  Please share high-level context only; refrain from attaching confidential
+                  Please share high-level context only; refrain from submitting confidential
                   documents or tax identifiers.
                 </p>
               </div>
 
-              {error && (
-                <div
-                  role="alert"
-                  className="border border-rose-300 bg-rose-50 px-4 py-3 text-[13px] text-rose-800 flex items-start gap-2"
-                >
-                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                  <span>{error}</span>
+              {!firmConfig.enquiryDeliveryConfigured && (
+                <div className="border border-[#9E7E43]/40 bg-white px-4 py-3 text-[12.5px] text-[#525866] flex items-start gap-2.5">
+                  <Info className="w-4 h-4 text-[#9E7E43] shrink-0 mt-0.5" />
+                  <span>
+                    Automated online delivery is currently awaiting firm transactional email or CRM
+                    configuration. Submitting this form will verify validation only and will not
+                    claim delivery until a backend destination is active.
+                  </span>
                 </div>
               )}
 
+              {error && (
+                <div
+                  role="alert"
+                  className="border border-rose-300 bg-rose-50 px-4 py-3 text-[13px] text-rose-800 space-y-1.5"
+                >
+                  <div className="flex items-start gap-2">
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span className="font-medium">{error}</span>
+                  </div>
+                  <p className="text-[12px] text-rose-700 pl-6">
+                    Alternative contact: Please reach out through your designated firm partner
+                    channel or wait until automated intake is enabled.
+                  </p>
+                </div>
+              )}
+
+              {/* Honeypot field for bot protection */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  id="contact-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={form.website ?? ''}
+                  onChange={(e) => setForm((p) => ({ ...p, website: e.target.value }))}
+                />
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="contact-name" className="block text-[13px] font-medium text-[#090D16] mb-1.5">
+                  <label
+                    htmlFor="contact-name"
+                    className="block text-[13px] font-medium text-[#090D16] mb-1.5"
+                  >
                     Name *
                   </label>
                   <input
@@ -208,7 +245,10 @@ export const ContactSection: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label htmlFor="contact-org" className="block text-[13px] font-medium text-[#090D16] mb-1.5">
+                  <label
+                    htmlFor="contact-org"
+                    className="block text-[13px] font-medium text-[#090D16] mb-1.5"
+                  >
                     Organisation
                   </label>
                   <input
@@ -224,7 +264,10 @@ export const ContactSection: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="contact-email" className="block text-[13px] font-medium text-[#090D16] mb-1.5">
+                  <label
+                    htmlFor="contact-email"
+                    className="block text-[13px] font-medium text-[#090D16] mb-1.5"
+                  >
                     Email *
                   </label>
                   <input
@@ -233,12 +276,15 @@ export const ContactSection: React.FC = () => {
                     required
                     value={form.email}
                     onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
-                    placeholder="name@company.in"
+                    placeholder="Your work email address"
                     className="w-full px-3.5 py-2.5 text-[14px] bg-white border border-[#E2E4E9] focus:outline-none focus:border-[#9E7E43]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="contact-phone" className="block text-[13px] font-medium text-[#090D16] mb-1.5">
+                  <label
+                    htmlFor="contact-phone"
+                    className="block text-[13px] font-medium text-[#090D16] mb-1.5"
+                  >
                     Contact Number *
                   </label>
                   <input
@@ -247,14 +293,17 @@ export const ContactSection: React.FC = () => {
                     required
                     value={form.contact_number}
                     onChange={(e) => setForm((p) => ({ ...p, contact_number: e.target.value }))}
-                    placeholder="+91 98XXX XXXXX"
+                    placeholder="Primary telephone number"
                     className="w-full px-3.5 py-2.5 text-[14px] bg-white border border-[#E2E4E9] focus:outline-none focus:border-[#9E7E43]"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="contact-service" className="block text-[13px] font-medium text-[#090D16] mb-1.5">
+                <label
+                  htmlFor="contact-service"
+                  className="block text-[13px] font-medium text-[#090D16] mb-1.5"
+                >
                   Service of Interest
                 </label>
                 <select
@@ -277,7 +326,10 @@ export const ContactSection: React.FC = () => {
               </div>
 
               <div>
-                <label htmlFor="contact-message" className="block text-[13px] font-medium text-[#090D16] mb-1.5">
+                <label
+                  htmlFor="contact-message"
+                  className="block text-[13px] font-medium text-[#090D16] mb-1.5"
+                >
                   Message *
                 </label>
                 <textarea
@@ -293,7 +345,7 @@ export const ContactSection: React.FC = () => {
 
               <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
                 <span className="text-[12px] text-[#525866]">
-                  Enquiries are submitted directly to our advisory intake service.
+                  Enquiries are accepted only when a verified delivery channel is active.
                 </span>
                 <button
                   type="submit"

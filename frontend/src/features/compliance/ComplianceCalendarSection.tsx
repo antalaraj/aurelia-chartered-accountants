@@ -21,23 +21,20 @@ interface ComplianceCalendarSectionProps {
 const CATEGORIES: ComplianceCategory[] = ['All', 'GST', 'Income Tax', 'TDS', 'MCA / ROC'];
 const STATUSES: Array<'All' | ComplianceStatus> = [
   'All',
-  'Upcoming',
-  'In Progress',
-  'Completed',
-  'Awaiting Information',
+  'Monthly Return',
+  'Quarterly Instalment',
+  'Annual Statutory',
   'Needs Verification',
 ];
 
 function statusStyle(status: ComplianceStatus): string {
   switch (status) {
-    case 'Completed':
-      return 'bg-[#10B981]/10 text-[#047857] border-[#10B981]/30';
-    case 'In Progress':
-      return 'bg-[#9E7E43]/12 text-[#7C602D] border-[#9E7E43]/35';
-    case 'Upcoming':
+    case 'Monthly Return':
       return 'bg-[#090D16]/5 text-[#090D16] border-[#E2E4E9]';
-    case 'Awaiting Information':
-      return 'bg-amber-50 text-amber-800 border-amber-200';
+    case 'Quarterly Instalment':
+      return 'bg-[#9E7E43]/12 text-[#7C602D] border-[#9E7E43]/35';
+    case 'Annual Statutory':
+      return 'bg-[#10B981]/10 text-[#047857] border-[#10B981]/30';
     case 'Needs Verification':
       return 'bg-slate-100 text-slate-700 border-slate-300';
   }

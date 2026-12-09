@@ -61,7 +61,7 @@ class WorkspaceService:
                 if status:
                     task["status"] = status
                 else:
-                    task["status"] = "Verified" if completed else "Pending Verification"
+                    task["status"] = "Marked Ready (Preview)" if completed else "Standard Requirement"
                 return copy.deepcopy(task)
         return None
 

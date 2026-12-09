@@ -19,10 +19,9 @@ export interface PracticeArea {
 export type ComplianceCategory = 'All' | 'GST' | 'Income Tax' | 'TDS' | 'MCA / ROC';
 
 export type ComplianceStatus =
-  | 'Upcoming'
-  | 'In Progress'
-  | 'Completed'
-  | 'Awaiting Information'
+  | 'Monthly Return'
+  | 'Quarterly Instalment'
+  | 'Annual Statutory'
   | 'Needs Verification';
 
 export interface ComplianceItem {
@@ -178,6 +177,7 @@ export interface ConsultationPayload {
   preferred_time: '10:30 IST' | '12:00 IST' | '15:00 IST' | '17:00 IST';
   office_preference: 'Mumbai' | 'Ahmedabad' | 'Bengaluru' | 'Virtual Briefing';
   notes?: string;
+  website?: string;
 }
 
 export interface ConsultationConfirmation {
@@ -187,7 +187,8 @@ export interface ConsultationConfirmation {
   preferred_date: string;
   preferred_time: string;
   office_preference: string;
-  demo_mode: boolean;
+  status: 'delivered' | 'stored';
+  delivery_channel: string;
   message: string;
   disclaimer: string;
 }
@@ -204,14 +205,15 @@ export interface ContactEnquiryPayload {
     | 'Corporate & FEMA'
     | 'General Practice Enquiry';
   message: string;
+  website?: string;
 }
 
 export interface ContactEnquiryConfirmation {
   reference_id: string;
   submitted_at: string;
-  name: string;
   service_of_interest: string;
-  status: string;
+  status: 'delivered' | 'stored';
+  delivery_channel: string;
   message: string;
 }
 

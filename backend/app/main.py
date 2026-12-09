@@ -11,6 +11,7 @@ from app.api import (
     compliance,
     consultations,
     contact,
+    firm,
     health,
     insights,
     partners,
@@ -19,16 +20,19 @@ from app.api import (
     workspace,
 )
 from app.config import get_settings
+from app.services.delivery_service import (
+    DeliveryFailedError,
+    DeliveryNotConfiguredError,
+    DuplicateSubmissionError,
+    EnquiryRateLimitError,
+)
 
 settings = get_settings()
 
 app = FastAPI(
     title=settings.app_name,
     version=settings.app_version,
-    description=(
-        "Lightweight demonstration REST API for Aurelia & Co. — Chartered Accountants. "
-        "Uses local JSON demonstration datasets and in-memory state."
-    ),
+    description="API service for Aurelia & Co. — Chartered Accountants.",
     docs_url="/docs",
     redoc_url="/redoc",
 )
@@ -46,7 +50,6 @@ _request_log: Dict[str, Deque[float]] = defaultdict(deque)
 
 @app.middleware("http")
 async def rate_limit_middleware(request: Request, call_next):
-    # Skip rate limiting for test clients or health probes
     if request.url.path in ("/api/health", "/docs", "/openapi.json"):
         return await call_next(request)
 
@@ -75,6 +78,36 @@ async def rate_limit_middleware(request: Request, call_next):
     return await call_next(request)
 
 
+def _error_response(status_code: int, code: str, message: str) -> JSONResponse:
+    return JSONResponse(
+        status_code=status_code,
+        content={
+            "status": "error",
+            "error": {"code": code, "message": message},
+        },
+    )
+
+
+@app.exception_handler(DeliveryNotConfiguredError)
+async def delivery_not_configured_handler(_request: Request, exc: DeliveryNotConfiguredError):
+    return _error_response(503, "delivery_not_configured", str(exc))
+
+
+@app.exception_handler(DeliveryFailedError)
+async def delivery_failed_handler(_request: Request, exc: DeliveryFailedError):
+    return _error_response(502, "delivery_failed", str(exc))
+
+
+@app.exception_handler(DuplicateSubmissionError)
+async def duplicate_submission_handler(_request: Request, exc: DuplicateSubmissionError):
+    return _error_response(409, "duplicate_submission", str(exc))
+
+
+@app.exception_handler(EnquiryRateLimitError)
+async def enquiry_rate_limit_handler(_request: Request, exc: EnquiryRateLimitError):
+    return _error_response(429, "enquiry_rate_limit_exceeded", str(exc))
+
+
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(_request: Request, exc: RequestValidationError):
     return JSONResponse(
@@ -83,7 +116,7 @@ async def validation_exception_handler(_request: Request, exc: RequestValidation
             "status": "error",
             "error": {
                 "code": "validation_error",
-                "message": "Request validation failed.",
+                "message": "Please review the highlighted input fields.",
                 "details": [
                     {
                         "field": ".".join(str(loc) for loc in err["loc"]),
@@ -98,19 +131,15 @@ async def validation_exception_handler(_request: Request, exc: RequestValidation
 
 @app.exception_handler(Exception)
 async def generic_exception_handler(_request: Request, _exc: Exception):
-    return JSONResponse(
-        status_code=500,
-        content={
-            "status": "error",
-            "error": {
-                "code": "internal_error",
-                "message": "An unexpected error occurred while processing the demonstration request.",
-            },
-        },
+    return _error_response(
+        500,
+        "internal_error",
+        "An unexpected error occurred while processing the request.",
     )
 
 
 app.include_router(health.router, prefix="/api")
+app.include_router(firm.router, prefix="/api")
 app.include_router(practice.router, prefix="/api")
 app.include_router(compliance.router, prefix="/api")
 app.include_router(partners.router, prefix="/api")
@@ -126,6 +155,5 @@ def root():
     return {
         "status": "ok",
         "service": settings.app_name,
-        "docs": "/docs",
         "health": "/api/health",
     }

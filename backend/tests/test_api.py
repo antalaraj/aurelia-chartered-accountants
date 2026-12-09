@@ -1,5 +1,9 @@
+from unittest.mock import MagicMock, patch
 from fastapi.testclient import TestClient
+
+from app.config import get_settings
 from app.main import app
+from app.services.delivery_service import reset_submission_guards
 
 client = TestClient(app)
 
@@ -9,14 +13,22 @@ def test_health_endpoint():
     assert response.status_code == 200
     body = response.json()
     assert body["status"] == "ok"
-    assert body["data"]["storage"] == "json-demo-and-in-memory"
+    assert "enquiryDeliveryConfigured" in body["data"]
+
+
+def test_firm_config_endpoint_has_no_unverified_placeholders():
+    response = client.get("/api/firm-config")
+    assert response.status_code == 200
+    data = response.json()["data"]
+    assert data["firmName"] == "Aurelia & Co."
+    assert data["leadershipPublished"] is False
+    assert len(data["offices"]) == 3
 
 
 def test_practice_areas_endpoint():
     response = client.get("/api/practice-areas")
     assert response.status_code == 200
-    body = response.json()
-    assert len(body["data"]) == 4
+    assert len(response.json()["data"]) == 4
 
 
 def test_compliance_filter_and_search():
@@ -27,10 +39,12 @@ def test_compliance_filter_and_search():
     assert all(item["category"] == "GST" for item in items)
 
 
-def test_partners_endpoint():
+def test_partners_endpoint_hides_unverified_profiles():
     response = client.get("/api/partners")
     assert response.status_code == 200
-    assert len(response.json()["data"]) == 3
+    body = response.json()
+    assert body["data"] == []
+    assert body["meta"]["leadershipPublished"] is False
 
 
 def test_insights_endpoint():
@@ -61,6 +75,8 @@ def test_tax_estimate_endpoint():
 def test_workspace_overview_and_patch():
     overview = client.get("/api/workspace/overview")
     assert overview.status_code == 200
+    assert "Standard Corporate Engagement Workflow" in overview.json()["data"]["clientName"]
+
     tasks_res = client.get("/api/workspace/tasks")
     assert tasks_res.status_code == 200
     first_task = tasks_res.json()["data"][0]
@@ -78,63 +94,114 @@ def test_workspace_overview_and_patch():
     )
 
 
-def test_consultation_validation_and_submission():
-    bad = client.post(
-        "/api/consultations",
-        json={
-            "full_name": "A",
-            "email": "invalid-email",
-            "consultation_type": "Audit & Assurance Briefing",
-            "preferred_date": "2026-12-20",
-            "preferred_time": "10:30 IST",
-        },
-    )
-    assert bad.status_code == 422
-
-    good = client.post(
-        "/api/consultations",
-        json={
-            "full_name": "Meera Nair",
-            "organization": "Demo Ventures Pvt. Ltd.",
-            "email": "meera@example.com",
-            "consultation_type": "Audit & Assurance Briefing",
-            "preferred_date": "2026-12-22",
-            "preferred_time": "10:30 IST",
-            "office_preference": "Mumbai",
-            "notes": "Demo scoping inquiry",
-        },
-    )
-    assert good.status_code == 200
-    data = good.json()["data"]
-    assert data["demo_mode"] is True
-    assert data["reference_id"].startswith("AUR-INQ-")
-
-
-def test_contact_enquiry_endpoint():
-    bad = client.post(
-        "/api/contact",
-        json={
-            "name": "A",
-            "email": "invalid",
-            "contact_number": "123",
-            "service_of_interest": "Audit & Assurance",
-            "message": "short",
-        },
-    )
-    assert bad.status_code == 422
-
-    good = client.post(
+def test_contact_returns_503_when_no_delivery_configured():
+    reset_submission_guards()
+    res = client.post(
         "/api/contact",
         json={
             "name": "Priya Menon",
-            "organisation": "Meridian Industrial Ltd.",
+            "organisation": "Industrial Corp",
             "email": "priya@company.in",
             "contact_number": "+91 98200 00000",
             "service_of_interest": "Audit & Assurance",
             "message": "Requesting an initial conversation regarding FY 2026-27 statutory audit scope.",
         },
     )
-    assert good.status_code == 200
-    data = good.json()["data"]
-    assert data["status"] == "accepted"
-    assert data["reference_id"].startswith("AUR-CNT-")
+    assert res.status_code == 503
+    assert res.json()["error"]["code"] == "delivery_not_configured"
+
+
+def test_consultation_returns_503_when_no_delivery_configured():
+    reset_submission_guards()
+    res = client.post(
+        "/api/consultations",
+        json={
+            "full_name": "Meera Nair",
+            "email": "meera@company.in",
+            "consultation_type": "Audit & Assurance Briefing",
+            "preferred_date": "2026-12-22",
+            "preferred_time": "10:30 IST",
+            "office_preference": "Mumbai",
+        },
+    )
+    assert res.status_code == 503
+    assert res.json()["error"]["code"] == "delivery_not_configured"
+
+
+def test_contact_honeypot_rejected():
+    res = client.post(
+        "/api/contact",
+        json={
+            "name": "Bot User",
+            "email": "bot@company.in",
+            "contact_number": "+91 98200 00000",
+            "service_of_interest": "Audit & Assurance",
+            "message": "Automated spam message with hidden field populated.",
+            "website": "https://spam.example",
+        },
+    )
+    assert res.status_code == 422
+
+
+def test_contact_delivery_with_mocked_resend_and_duplicate_protection(monkeypatch):
+    reset_submission_guards()
+    monkeypatch.setenv("RESEND_API_KEY", "test_resend_key_not_real")
+    monkeypatch.setenv("CONTACT_RECIPIENT_EMAIL", "enquiries@aurelia-internal-test.in")
+    get_settings.cache_clear()
+
+    try:
+        mock_response = MagicMock()
+        mock_response.status_code = 200
+        with patch("app.services.delivery_service.httpx.post", return_value=mock_response) as mock_post:
+            payload = {
+                "name": "Priya Menon",
+                "organisation": "Industrial Corp",
+                "email": "priya@company.in",
+                "contact_number": "+91 98200 00000",
+                "service_of_interest": "Audit & Assurance",
+                "message": "Requesting an initial conversation regarding FY 2026-27 statutory audit scope.",
+            }
+            first = client.post("/api/contact", json=payload)
+            assert first.status_code == 200
+            data = first.json()["data"]
+            assert data["status"] == "delivered"
+            assert data["delivery_channel"] == "email"
+            assert data["reference_id"].startswith("AUR-CNT-")
+            assert mock_post.call_count == 1
+
+            # Immediate duplicate submission should be rejected with 409
+            dup = client.post("/api/contact", json=payload)
+            assert dup.status_code == 409
+            assert dup.json()["error"]["code"] == "duplicate_submission"
+    finally:
+        monkeypatch.delenv("RESEND_API_KEY", raising=False)
+        monkeypatch.delenv("CONTACT_RECIPIENT_EMAIL", raising=False)
+        get_settings.cache_clear()
+        reset_submission_guards()
+
+
+def test_contact_returns_502_when_external_provider_fails(monkeypatch):
+    reset_submission_guards()
+    monkeypatch.setenv("CRM_WEBHOOK_URL", "https://crm.internal-test.invalid/intake")
+    get_settings.cache_clear()
+
+    try:
+        mock_response = MagicMock()
+        mock_response.status_code = 500
+        with patch("app.services.delivery_service.httpx.post", return_value=mock_response):
+            res = client.post(
+                "/api/contact",
+                json={
+                    "name": "Karan Mehta",
+                    "email": "karan@company.in",
+                    "contact_number": "+91 98200 22222",
+                    "service_of_interest": "Direct & Indirect Tax",
+                    "message": "Enquiring about FY 2026-27 corporate tax advisory scope.",
+                },
+            )
+            assert res.status_code == 502
+            assert res.json()["error"]["code"] == "delivery_failed"
+    finally:
+        monkeypatch.delenv("CRM_WEBHOOK_URL", raising=False)
+        get_settings.cache_clear()
+        reset_submission_guards()

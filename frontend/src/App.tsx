@@ -23,14 +23,18 @@ import { FaqSection } from './features/faq/FaqSection';
 import { ContactSection } from './features/contact/ContactSection';
 import {
   fetchComplianceItems,
+  fetchFirmConfig,
   fetchInsights,
   fetchPartners,
   fetchPracticeAreas,
 } from './services/api';
 import {
+  DEFAULT_FIRM_CONFIG,
+  type FirmPublicConfig,
+} from './config/firmConfig';
+import {
   DEMO_COMPLIANCE_ITEMS,
   DEMO_INSIGHTS,
-  DEMO_PARTNERS,
   DEMO_PRACTICE_AREAS,
 } from './services/demoData';
 import type {
@@ -69,8 +73,9 @@ export const App: React.FC = () => {
   const [complianceLoading, setComplianceLoading] = useState(true);
   const [complianceError, setComplianceError] = useState<string | null>(null);
 
-  const [partners, setPartners] = useState<PartnerProfile[]>(DEMO_PARTNERS);
+  const [partners, setPartners] = useState<PartnerProfile[]>([]);
   const [partnersLoading, setPartnersLoading] = useState(true);
+  const [firmConfig, setFirmConfig] = useState<FirmPublicConfig>(DEFAULT_FIRM_CONFIG);
 
   const [insights, setInsights] = useState<InsightArticle[]>(DEMO_INSIGHTS);
   const [insightsLoading, setInsightsLoading] = useState(true);
@@ -94,13 +99,15 @@ export const App: React.FC = () => {
     setInsightsLoading(true);
     setComplianceError(null);
 
-    const [practiceRes, compRes, partnersRes, insightsRes] = await Promise.all([
+    const [firmCfg, practiceRes, compRes, partnersRes, insightsRes] = await Promise.all([
+      fetchFirmConfig(),
       fetchPracticeAreas(),
       fetchComplianceItems(),
       fetchPartners(),
       fetchInsights(),
     ]);
 
+    setFirmConfig(firmCfg);
     setPracticeAreas(practiceRes.data);
     setComplianceItems(compRes.data);
     setPartners(partnersRes.data);
@@ -204,7 +211,11 @@ export const App: React.FC = () => {
             <TaxEstimatorSection />
 
             {/* 12. Professional Leadership */}
-            <PartnersSection partners={partners} loading={partnersLoading} />
+            <PartnersSection
+              partners={partners}
+              firmConfig={firmConfig}
+              loading={partnersLoading}
+            />
 
             {/* 13. Insights & Knowledge */}
             <InsightsSection
@@ -217,11 +228,11 @@ export const App: React.FC = () => {
             <FaqSection />
 
             {/* 15. Contact Aurelia & Co. */}
-            <ContactSection />
+            <ContactSection firmConfig={firmConfig} />
           </main>
 
           {/* 16. Corporate Footer & ICAI Disclaimer */}
-          <Footer />
+          <Footer firmConfig={firmConfig} />
 
           {/* Overlays & Modals */}
           <PracticeDetailSheet
@@ -234,6 +245,7 @@ export const App: React.FC = () => {
 
           <ClientWorkspaceModal
             open={workspaceOpen}
+            firmConfig={firmConfig}
             onClose={() => setWorkspaceOpen(false)}
           />
 

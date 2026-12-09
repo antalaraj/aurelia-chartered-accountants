@@ -1,100 +1,100 @@
 {
   "overview": {
-    "clientName": "Meridian Precision Components Pvt. Ltd.",
-    "clientCode": "AC-ENG-2026-04",
+    "clientName": "Standard Corporate Engagement Workflow",
+    "clientCode": "WORKFLOW-PREVIEW",
     "financialYear": "FY 2026–27",
-    "engagementPartner": "CA Ananya Deshpande",
-    "engagementStatus": "Active Engagement Preview",
-    "notice": "Illustrative engagement records are pre-populated for portal preview. Changes persist for the active session only; please do not upload confidential financial files.",
+    "engagementPartner": "Assigned Practice Vertical",
+    "engagementStatus": "Interactive Readiness Checklist Preview (No Authentication)",
+    "notice": "Informational Workflow Preview Only: This view illustrates standard engagement checklists in active browser memory without storing client data. Do not enter confidential financial details or upload client documents.",
     "trackers": [
       {
         "id": "itr",
-        "label": "Income Tax Return (ITR-6)",
+        "label": "Corporate Direct Tax Readiness (ITR)",
         "period": "FY 2026–27",
-        "baseProgress": 62
+        "baseProgress": 50
       },
       {
         "id": "gst",
-        "label": "GST Monthly & Annual Compliance",
+        "label": "GST Annual & Monthly Reconciliation",
         "period": "FY 2026–27",
-        "baseProgress": 78
+        "baseProgress": 50
       },
       {
         "id": "audit",
-        "label": "Statutory Audit & IFCoFR",
+        "label": "Statutory Audit & IFCoFR Readiness",
         "period": "FY 2026–27",
-        "baseProgress": 54
+        "baseProgress": 50
       }
     ]
   },
   "tasks": [
     {
       "id": "doc-fin-stmt",
-      "title": "Financial Statements (Draft Trial Balance & Schedules)",
+      "title": "Financial Statements & Trial Balance Groupings",
       "category": "Statutory Audit",
       "trackerKey": "audit",
       "completed": true,
-      "status": "Verified",
-      "owner": "Client Finance Controller",
-      "dueDate": "Dec 18, 2026",
+      "status": "Included in Scope",
+      "owner": "Entity Finance Team",
+      "dueDate": "Year-End Schedule",
       "documentMeta": {
-        "fileName": "Trial_Balance_Q3_FY27.xlsx",
-        "format": "XLSX · Trial Balance",
-        "size": "1.8 MB",
-        "lastUpdated": "Dec 04, 2026"
+        "fileName": "Trial Balance & Schedule Groupings",
+        "format": "XLSX / ERP Export",
+        "size": "Specified at Onboarding",
+        "lastUpdated": "Per Engagement Calendar"
       },
-      "notes": "Includes draft Balance Sheet, P&L groupings, and fixed asset register summary for audit walkthrough."
+      "notes": "Draft Balance Sheet, Statement of Profit & Loss groupings, and fixed asset register for statutory audit tie-out."
     },
     {
       "id": "doc-bank-stmt",
-      "title": "Bank Statements & Reconciliation Summaries",
+      "title": "Bank Statements & Year-End Reconciliation Summaries",
       "category": "Statutory Audit",
       "trackerKey": "audit",
       "completed": false,
-      "status": "Pending Receipt",
-      "owner": "Treasury Desk",
-      "dueDate": "Dec 22, 2026",
+      "status": "Standard Requirement",
+      "owner": "Treasury / Accounts",
+      "dueDate": "Monthly / Year-End",
       "documentMeta": {
-        "fileName": "Bank_Reconciliation_Nov26.pdf",
-        "format": "PDF · Bank Schedule",
-        "size": "—",
-        "lastUpdated": "Pending"
+        "fileName": "Bank Statements & Balance Confirmations",
+        "format": "PDF / Direct Confirmation",
+        "size": "Specified at Onboarding",
+        "lastUpdated": "Per Engagement Calendar"
       },
-      "notes": "Requires April–November 2026 current account statements and CC/OD balance confirmations."
+      "notes": "Current account statements, fixed deposit certificates, and working-capital facility balance confirmations."
     },
     {
       "id": "doc-gst-returns",
-      "title": "GST Returns (GSTR-1, GSTR-2B & GSTR-3B Pack)",
+      "title": "GST Returns (GSTR-1, GSTR-2B & GSTR-3B Summary)",
       "category": "GST Compliance",
       "trackerKey": "gst",
       "completed": true,
-      "status": "Reconciled",
-      "owner": "Indirect Tax Desk",
-      "dueDate": "Dec 15, 2026",
+      "status": "Included in Scope",
+      "owner": "Indirect Tax Coordinator",
+      "dueDate": "Monthly Statutory",
       "documentMeta": {
-        "fileName": "GST_2B_Reco_Apr_Nov_2026.csv",
-        "format": "CSV · Reconciliation",
-        "size": "940 KB",
-        "lastUpdated": "Dec 06, 2026"
+        "fileName": "GSTR-2B vs. Purchase Register Workpaper",
+        "format": "CSV / XLSX",
+        "size": "Specified at Onboarding",
+        "lastUpdated": "Per Engagement Calendar"
       },
-      "notes": "Monthly outward/inward tax credit reconciliation matched up to October 2026."
+      "notes": "Invoice-level reconciliation supporting eligible Input Tax Credit claims and annual GSTR-9 / 9C verification."
     },
     {
       "id": "doc-tds-cert",
-      "title": "TDS Certificates & Form 26AS / AIS Extract",
+      "title": "TDS Certificates, Form 26AS & AIS Reconciliation",
       "category": "Direct Tax",
       "trackerKey": "itr",
       "completed": false,
-      "status": "In Review",
+      "status": "Standard Requirement",
       "owner": "Tax Compliance Team",
-      "dueDate": "Dec 24, 2026",
+      "dueDate": "Quarterly / Annual",
       "documentMeta": {
-        "fileName": "TRACES_26AS_Q1_Q2_Extract.pdf",
-        "format": "PDF · Tax Extract",
-        "size": "620 KB",
-        "lastUpdated": "Dec 02, 2026"
+        "fileName": "TRACES 26AS & AIS Reconciliation",
+        "format": "PDF / JSON",
+        "size": "Specified at Onboarding",
+        "lastUpdated": "Per Engagement Calendar"
       },
-      "notes": "Cross-checking customer TDS deductions against revenue ledger for Q3 advance tax calibration."
+      "notes": "Cross-verification of tax deducted at source against revenue recognition and advance tax instalments."
     },
     {
       "id": "doc-purchase-sales",
@@ -102,16 +102,16 @@
       "category": "GST Compliance",
       "trackerKey": "gst",
       "completed": false,
-      "status": "Pending Verification",
+      "status": "Standard Requirement",
       "owner": "ERP Operations",
-      "dueDate": "Dec 20, 2026",
+      "dueDate": "Monthly Cut-Off",
       "documentMeta": {
-        "fileName": "ERP_Sales_Purchase_Nov26.xlsx",
-        "format": "XLSX · Register",
-        "size": "2.4 MB",
-        "lastUpdated": "Dec 07, 2026"
+        "fileName": "ERP Sales & Purchase Register",
+        "format": "XLSX / CSV",
+        "size": "Specified at Onboarding",
+        "lastUpdated": "Per Engagement Calendar"
       },
-      "notes": "Verify credit/debit notes and HSN-wise outward summary prior to November GSTR-3B sign-off."
+      "notes": "Verification of credit/debit notes, HSN classification, and outward tax liability before GSTR-3B filing."
     },
     {
       "id": "doc-supporting-sched",
@@ -119,16 +119,16 @@
       "category": "Direct Tax",
       "trackerKey": "itr",
       "completed": true,
-      "status": "Prepared",
-      "owner": "Aurelia Advisory Team",
-      "dueDate": "Dec 14, 2026",
+      "status": "Included in Scope",
+      "owner": "Advisory & Audit Team",
+      "dueDate": "Quarterly Instalment",
       "documentMeta": {
-        "fileName": "RPT_AdvanceTax_Workpaper_FY27.pdf",
-        "format": "PDF · Workpaper",
-        "size": "1.1 MB",
-        "lastUpdated": "Dec 05, 2026"
+        "fileName": "Related-Party & Advance Tax Schedules",
+        "format": "PDF / XLSX",
+        "size": "Specified at Onboarding",
+        "lastUpdated": "Per Engagement Calendar"
       },
-      "notes": "Schedule covering Q3 advance tax calculation and director remuneration thresholds."
+      "notes": "Schedule covering related-party disclosures under accounting standards and quarterly advance tax estimates."
     }
   ]
 }

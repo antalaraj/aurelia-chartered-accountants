@@ -6,16 +6,20 @@ describe('Aurelia & Co. Corporate Website Interactions', () => {
   beforeEach(() => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(() => Promise.reject(new Error('Service unreachable in unit test')))
+      vi.fn(() => Promise.reject(new Error('Automated delivery service unavailable')))
     );
   });
 
-  it('renders editorial hero, About Us, Values, Industries, and opens practice detail sheet', async () => {
+  it('renders editorial hero, About Us, Values, Industries, and hides unverified partner names', async () => {
     render(<App />);
     expect(screen.getByText(/Financial Clarity\./i)).toBeInTheDocument();
     expect(screen.getByText(/An Established Practice\. A Disciplined Approach\./i)).toBeInTheDocument();
     expect(screen.getByText(/Vision, Mission & Core Values/i)).toBeInTheDocument();
     expect(screen.getByText(/Industry Experience & Business Understanding/i)).toBeInTheDocument();
+
+    // Ensure unverified fictional partner profiles are not published publicly
+    expect(screen.queryByText(/Ananya Deshpande/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Meridian Precision Components/i)).not.toBeInTheDocument();
 
     const auditBtn = await screen.findByRole('button', {
       name: /View Audit & Assurance scope and deliverables/i,
@@ -52,7 +56,7 @@ describe('Aurelia & Co. Corporate Website Interactions', () => {
     expect(faqButton).toHaveAttribute('aria-expanded', 'true');
   });
 
-  it('shows honest error if contact backend is unreachable without claiming delivery', async () => {
+  it('shows honest error if contact delivery service is unavailable without claiming delivery', async () => {
     render(<App />);
     fireEvent.change(screen.getByLabelText(/^Name \*/i), {
       target: { value: 'Meera Nair' },
@@ -72,14 +76,14 @@ describe('Aurelia & Co. Corporate Website Interactions', () => {
     expect(screen.queryByText(/Thank You for Reaching Out/i)).not.toBeInTheDocument();
   });
 
-  it('opens Client Workspace modal, toggles checklist, and validates consultation form', async () => {
+  it('opens Client Workspace readiness preview, toggles checklist, and reports honest consultation failure when unconfigured', async () => {
     render(<App />);
     const workspaceBtn = screen.getByRole('button', { name: /Client Workspace/i });
     fireEvent.click(workspaceBtn);
 
-    expect(
-      await screen.findByRole('dialog', { name: /Client Workspace Portal/i })
-    ).toBeInTheDocument();
+    const modal = await screen.findByRole('dialog', { name: /Client Workspace Portal/i });
+    expect(modal).toBeInTheDocument();
+    expect(within(modal).getByText(/Unauthenticated Workflow Preview/i)).toBeInTheDocument();
 
     const checklistTab = screen.getByRole('tab', { name: /Document Checklist/i });
     fireEvent.click(checklistTab);
@@ -100,9 +104,8 @@ describe('Aurelia & Co. Corporate Website Interactions', () => {
     });
     fireEvent.click(screen.getByRole('button', { name: /Submit Consultation Request/i }));
 
-    expect(
-      await screen.findByText(/Consultation Request Recorded/i)
-    ).toBeInTheDocument();
+    expect(await within(modal).findByRole('alert')).toBeInTheDocument();
+    expect(within(modal).queryByText(/Consultation Request Delivered/i)).not.toBeInTheDocument();
   });
 
   it('opens global search modal and filters results', async () => {

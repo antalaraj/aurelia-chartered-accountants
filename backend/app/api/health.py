@@ -15,7 +15,6 @@ def health_check() -> dict:
             "version": settings.app_version,
             "environment": settings.environment,
             "timestamp": datetime.now(timezone.utc).isoformat(),
-            "storage": "json-demo-and-in-memory",
+            "enquiryDeliveryConfigured": settings.enquiry_delivery_configured,
         },
-        "meta": {"demo": True},
     }
