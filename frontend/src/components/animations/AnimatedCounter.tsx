@@ -1,62 +1,55 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { prefersReducedMotion } from './svgUtils';
 
 interface AnimatedCounterProps {
   target: number;
   suffix?: string;
   durationMs?: number;
+  format?: (value: number) => string;
+  className?: string;
 }
 
 export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
   target,
   suffix = '',
-  durationMs = 950,
+  durationMs = 520,
+  format,
+  className = '',
 }) => {
-  const [value, setValue] = useState(0);
-  const ref = useRef<HTMLSpanElement | null>(null);
-  const hasAnimated = useRef(false);
+  const [value, setValue] = useState(target);
+  const currentRef = useRef(target);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+    if (prefersReducedMotion()) {
+      currentRef.current = target;
       setValue(target);
       return;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting && !hasAnimated.current) {
-          hasAnimated.current = true;
-          const start = performance.now();
-          const tick = (now: number) => {
-            const elapsed = now - start;
-            const t = Math.min(1, elapsed / durationMs);
-            // Exponential deceleration matching cubic-bezier(0.16, 1, 0.3, 1)
-            const eased = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
-            setValue(Math.round(target * eased));
-            if (t < 1) {
-              requestAnimationFrame(tick);
-            }
-          };
-          requestAnimationFrame(tick);
-        }
-      },
-      { threshold: 0.2 }
-    );
+    const from = currentRef.current;
+    if (from === target) return;
 
-    observer.observe(el);
-    return () => observer.disconnect();
+    let rafId = 0;
+    const start = performance.now();
+
+    const tick = (now: number) => {
+      const elapsed = now - start;
+      const t = Math.min(1, elapsed / durationMs);
+      // Exponential deceleration matching cubic-bezier(0.16, 1, 0.3, 1)
+      const eased = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+      const next = Math.round(from + (target - from) * eased);
+      currentRef.current = next;
+      setValue(next);
+      if (t < 1) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
   }, [target, durationMs]);
 
-  return (
-    <span ref={ref} className="tabular-nums">
-      {value}
-      {suffix}
-    </span>
-  );
+  const rendered = format ? format(value) : `${value}${suffix}`;
+
+  return <span className={`tabular-nums ${className}`}>{rendered}</span>;
 };

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { ExternalLink, X } from 'lucide-react';
+import { ArrowUp, ExternalLink, X } from 'lucide-react';
 import { Wordmark } from '../ui/Wordmark';
+import { LineDraw } from '../animations/LineDraw';
 import type { FirmPublicConfig } from '../../config/firmConfig';
 
 interface FooterProps {
@@ -10,40 +11,71 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ firmConfig }) => {
   const [legalDoc, setLegalDoc] = useState<'privacy' | 'terms' | null>(null);
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
-    <footer className="bg-[#090D16] text-white pt-16 sm:pt-20 pb-10">
+    <footer className="bg-[#090D16] text-white pt-16 sm:pt-24 pb-10 overflow-hidden">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
+        {/* Oversized Editorial Architectural Brand Signature */}
+        <div className="pb-10">
+          <div className="flex items-end justify-between gap-4 mb-6">
+            <span className="font-mono-tech text-[#9E7E43] text-[11px]">
+              CHARTERED ACCOUNTANTS &amp; FINANCIAL ADVISORY
+            </span>
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="inline-flex items-center gap-2 font-mono-tech text-[11px] text-white/75 hover:text-[#9E7E43] transition-colors group"
+            >
+              <span>RETURN TO TOP</span>
+              <ArrowUp className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" />
+            </button>
+          </div>
+          <p
+            aria-hidden="true"
+            className="font-display font-semibold text-[44px] sm:text-[72px] lg:text-[96px] leading-[0.95] tracking-[-0.04em] text-white/[0.92] select-none"
+          >
+            Aurelia &amp; Co.
+          </p>
+        </div>
+
+        <LineDraw accent="dark" className="mb-10" />
+
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-white/15">
           <div>
             <Wordmark inverted />
             <p className="mt-4 text-[13.5px] text-white/65 max-w-md">
-              Established in {firmConfig.establishedYear}. Chartered Accountancy, Statutory &amp;
-              Internal Audit, Direct &amp; Indirect Taxation, Valuation, and Corporate Compliance
-              across Mumbai, Ahmedabad and Bengaluru.
+              {firmConfig.establishedYearConfirmed && firmConfig.establishedYear
+                ? `Established in ${firmConfig.establishedYear}. `
+                : ''}
+              Chartered Accountancy, Statutory &amp; Internal Audit, Direct &amp; Indirect Taxation,
+              Valuation, and Corporate Compliance.
             </p>
           </div>
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-white/75">
-            <a href="#about" className="hover:text-white transition-colors">
-              About
-            </a>
-            <a href="#practice-areas" className="hover:text-white transition-colors">
-              Practice Areas
-            </a>
-            <a href="#industries" className="hover:text-white transition-colors">
-              Industries
-            </a>
-            <a href="#partners" className="hover:text-white transition-colors">
-              Leadership
-            </a>
-            <a href="#insights" className="hover:text-white transition-colors">
-              Insights
-            </a>
-            <a href="#faqs" className="hover:text-white transition-colors">
-              FAQs
-            </a>
-            <a href="#contact" className="hover:text-white transition-colors">
-              Contact
-            </a>
+            {[
+              { href: '#about', label: 'About' },
+              { href: '#practice-areas', label: 'Practice Areas' },
+              { href: '#industries', label: 'Industries' },
+              { href: '#partners', label: 'Leadership' },
+              { href: '#insights', label: 'Insights' },
+              { href: '#faqs', label: 'FAQs' },
+              { href: '#contact', label: 'Contact' },
+            ].map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="relative py-0.5 hover:text-white transition-colors group"
+              >
+                <span>{link.label}</span>
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-0 left-0 right-0 h-px bg-[#9E7E43] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-editorial"
+                />
+              </a>
+            ))}
             <button
               type="button"
               onClick={() => setLegalDoc('privacy')}

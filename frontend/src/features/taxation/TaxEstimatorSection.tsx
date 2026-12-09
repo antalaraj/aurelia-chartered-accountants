@@ -11,6 +11,8 @@ import {
 } from 'recharts';
 import { Calculator, CheckCircle2, Info } from 'lucide-react';
 import { RevealText } from '../../components/animations/RevealText';
+import { SectionTransition } from '../../components/animations/SectionTransition';
+import { AnimatedCounter } from '../../components/animations/AnimatedCounter';
 import type { AgeCategory, ResidentialStatus, TaxEstimateInput, TaxEstimateResult } from '../../types';
 import { calculateTaxEstimateLocally, formatINR } from './taxCalculator';
 import { estimateTaxApi } from '../../services/api';
@@ -72,22 +74,28 @@ export const TaxEstimatorSection: React.FC = () => {
     }
   };
 
+  // Proportional allocation metrics for visual breakdown bar
+  const lowerRegime =
+    result.recommended_regime === 'old' ? result.old_regime : result.new_regime;
+  const grossAdjusted = Math.max(1, lowerRegime.gross_adjusted_income);
+  const taxSharePct = Math.min(100, Math.round((lowerRegime.total_annual_tax / grossAdjusted) * 100));
+  const netRetentionPct = Math.max(0, 100 - taxSharePct);
+
   return (
     <section
       id="tax-estimator"
       className="py-20 sm:py-28 bg-white border-b border-[#E2E4E9]"
     >
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
+        <SectionTransition index="10" label="TAXATION UTILITY · FY 2026–27" />
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12">
           <div className="lg:col-span-7">
-            <span className="font-mono-tech text-[#9E7E43]">
-              TAXATION UTILITY · FY 2026–27
-            </span>
-            <RevealText className="mt-3">
-              <h2 className="font-display font-semibold text-[32px] sm:text-[42px] text-[#090D16]">
-                Income Tax Regime Estimator (Indicative)
-              </h2>
-            </RevealText>
+            <RevealText
+              variant="word"
+              text="Income Tax Regime Estimator (Indicative)"
+              className="font-display font-semibold text-[32px] sm:text-[42px] text-[#090D16]"
+            />
           </div>
           <div className="lg:col-span-5">
             <div className="bg-[#F7F7F5] border border-[#E2E4E9] p-3.5 text-[12px] text-[#525866] flex items-start gap-2.5">
@@ -109,7 +117,7 @@ export const TaxEstimatorSection: React.FC = () => {
                 <span className="font-mono-tech text-[#090D16]">ASSESSMENT PARAMETERS</span>
               </div>
               <span className="font-mono-tech text-[#525866]">
-                {sourceLabel === 'api' ? 'FY 2026–27 · VERIFIED RULES' : 'FY 2026–27 · INCOME-TAX ACT, 2025'}
+                {sourceLabel === 'api' ? 'FY 2026–27 · API SYNCED' : 'FY 2026–27 · INCOME-TAX ACT, 2025'}
               </span>
             </div>
 
@@ -271,9 +279,20 @@ export const TaxEstimatorSection: React.FC = () => {
 
           {/* Right Comparison & Breakdown Panel */}
           <div className="lg:col-span-7 space-y-6">
-            {/* Recommendation Callout */}
-            <div className="bg-[#090D16] text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-[#090D16]">
-              <div>
+            {/* Recommendation Callout with Subtle Ledger Line Overlay */}
+            <div className="relative overflow-hidden bg-[#090D16] text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-[#090D16]">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 600 120"
+                className="pointer-events-none absolute inset-0 w-full h-full opacity-20"
+                preserveAspectRatio="none"
+              >
+                <line x1="0" y1="36" x2="600" y2="36" stroke="#FFFFFF" strokeOpacity="0.18" />
+                <line x1="0" y1="84" x2="600" y2="84" stroke="#FFFFFF" strokeOpacity="0.12" />
+                <line x1="420" y1="0" x2="420" y2="120" stroke="#9E7E43" strokeOpacity="0.45" />
+              </svg>
+
+              <div className="relative">
                 <span className="font-mono-tech text-[#10B981] flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5" /> ILLUSTRATIVE OUTCOME ({result.financial_year})
                 </span>
@@ -281,11 +300,31 @@ export const TaxEstimatorSection: React.FC = () => {
                   {result.lower_liability_label}
                 </p>
               </div>
-              <div className="sm:text-right shrink-0">
+              <div className="relative sm:text-right shrink-0">
                 <span className="font-mono-tech text-white/60">ESTIMATED DIFFERENCE</span>
                 <p className="font-display text-[26px] font-semibold text-[#9E7E43] tabular-nums">
-                  {formatINR(result.tax_difference)}
+                  <AnimatedCounter target={result.tax_difference} format={formatINR} />
                 </p>
+              </div>
+            </div>
+
+            {/* Proportional Visual Income-vs-Tax Strip */}
+            <div className="border border-[#E2E4E9] bg-[#F7F7F5] p-4 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-tech text-[#525866]">
+                <span>LOWER-LIABILITY REGIME ALLOCATION</span>
+                <span>
+                  NET POST-TAX RETENTION: {netRetentionPct}% · ESTIMATED TAX SHARE: {taxSharePct}%
+                </span>
+              </div>
+              <div className="w-full h-2.5 bg-white border border-[#E2E4E9] flex overflow-hidden">
+                <div
+                  className="h-full bg-[#090D16] transition-all duration-500 ease-editorial"
+                  style={{ width: `${netRetentionPct}%` }}
+                />
+                <div
+                  className="h-full bg-[#9E7E43] transition-all duration-500 ease-editorial"
+                  style={{ width: `${taxSharePct}%` }}
+                />
               </div>
             </div>
 
@@ -299,7 +338,7 @@ export const TaxEstimatorSection: React.FC = () => {
                   return (
                     <div
                       key={reg.regime}
-                      className={`border p-5 flex flex-col justify-between ${
+                      className={`border p-5 flex flex-col justify-between transition-colors duration-300 ${
                         isBetter ? 'border-[#10B981] bg-[#10B981]/[0.03]' : 'border-[#E2E4E9] bg-white'
                       }`}
                     >
@@ -315,7 +354,7 @@ export const TaxEstimatorSection: React.FC = () => {
                           )}
                         </div>
                         <p className="mt-3 font-display text-[28px] font-semibold text-[#090D16] tabular-nums">
-                          {formatINR(reg.total_annual_tax)}
+                          <AnimatedCounter target={reg.total_annual_tax} format={formatINR} />
                         </p>
                         <p className="text-[12px] text-[#525866] tabular-nums">
                           Monthly: {formatINR(reg.monthly_equivalent)} · Eff. Rate:{' '}

@@ -167,7 +167,7 @@ export const App: React.FC = () => {
             <HeroSection firmConfig={firmConfig} onJumpTo={jumpToSection} />
 
             {/* 03. About Aurelia & Co. */}
-            <AboutSection />
+            <AboutSection firmConfig={firmConfig} />
 
             {/* 04. Our Vision, Mission & Core Values */}
             <ValuesSection />

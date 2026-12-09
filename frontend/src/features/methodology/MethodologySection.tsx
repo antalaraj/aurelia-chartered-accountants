@@ -3,6 +3,9 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Check, FileSpreadsheet } from 'lucide-react';
 import { RevealText } from '../../components/animations/RevealText';
+import { SectionTransition } from '../../components/animations/SectionTransition';
+import { prefersReducedMotion } from '../../components/animations/svgUtils';
+import { AssuranceDiagram } from './AssuranceDiagram';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -74,12 +77,7 @@ export const MethodologySection: React.FC = () => {
 
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section) return;
-
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    if (!section || prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -147,7 +145,7 @@ export const MethodologySection: React.FC = () => {
         if (leftColRef.current && rightColRef.current) {
           ScrollTrigger.create({
             trigger: rightColRef.current,
-            start: 'top 110px',
+            start: 'top 100px',
             end: 'bottom bottom',
             pin: leftColRef.current,
             pinSpacing: false,
@@ -175,115 +173,126 @@ export const MethodologySection: React.FC = () => {
         <div className="ledger-line-h absolute left-0 right-0 bottom-[14%] h-px bg-white/[0.04]" />
       </div>
 
-      <div className="relative max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-        <div ref={leftColRef} className="lg:col-span-5">
-          <span className="font-mono-tech text-[#9E7E43]">
-            ASSURANCE &amp; ADVISORY FRAMEWORK
-          </span>
+      <div className="relative max-w-[1320px] mx-auto px-5 sm:px-8">
+        <SectionTransition index="07" label="ASSURANCE & ADVISORY FRAMEWORK" dark />
 
-          <RevealText className="mt-3">
-            <h2 className="font-display font-semibold text-[32px] sm:text-[42px] text-white leading-[1.08]">
-              Technical Rigour Across Review Stages
-            </h2>
-          </RevealText>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+          <div ref={leftColRef} className="lg:col-span-5">
+            <RevealText
+              variant="word"
+              text="Technical Rigour Across Review Stages"
+              className="font-display font-semibold text-[32px] sm:text-[40px] text-white leading-[1.08]"
+            />
 
-          <p className="mt-5 text-[15px] text-white/70 leading-relaxed max-w-md">
-            Our assurance and regulatory review methodology structures complex statutory
-            procedures into four transparent stages, ensuring documentation completeness and clear
-            partner accountability.
-          </p>
+            <p className="mt-4 text-[14.5px] text-white/70 leading-relaxed max-w-md">
+              Our assurance methodology integrates planning, risk assessment, audit evidence,
+              evaluation, reporting, and partner review into four structured stages.
+            </p>
 
-          <div className="mt-9 hidden sm:flex items-stretch gap-5">
-            <div className="relative w-[2px] bg-white/15">
-              <div
-                ref={progressBarRef}
-                style={{ transformOrigin: 'top center' }}
-                className="absolute inset-0 bg-[#9E7E43]"
-              />
-            </div>
+            {/* Interactive SVG Concentric Methodology Diagram */}
+            <AssuranceDiagram activePhase={activePhase} />
 
-            <div className="space-y-3 py-1">
-              {PHASES.map((phase, idx) => {
-                const isActive = idx === activePhase;
-                return (
-                  <div
-                    key={phase.number}
-                    className={`flex items-center gap-3 transition-colors duration-300 ${
-                      isActive ? 'text-white' : 'text-white/45'
-                    }`}
-                  >
-                    <span className="font-mono-tech text-[#9E7E43]">{phase.number}</span>
-                    <span className="text-[13.5px] font-medium">{phase.title}</span>
-                  </div>
-                );
-              })}
+            {/* Vertical phase progress selector */}
+            <div className="mt-6 hidden sm:flex items-stretch gap-5">
+              <div className="relative w-[2px] bg-white/15">
+                <div
+                  ref={progressBarRef}
+                  style={{ transformOrigin: 'top center' }}
+                  className="absolute inset-0 bg-[#9E7E43]"
+                />
+              </div>
+
+              <div className="space-y-2.5 py-0.5">
+                {PHASES.map((phase, idx) => {
+                  const isActive = idx === activePhase;
+                  return (
+                    <button
+                      key={phase.number}
+                      type="button"
+                      onClick={() => setActivePhase(idx)}
+                      className={`flex items-center gap-3 text-left transition-colors duration-300 ${
+                        isActive ? 'text-white' : 'text-white/45 hover:text-white/80'
+                      }`}
+                    >
+                      <span className="font-mono-tech text-[#9E7E43]">{phase.number}</span>
+                      <span className="text-[13px] font-medium">{phase.title}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
-        </div>
 
-        <div ref={rightColRef} className="lg:col-span-7 space-y-6 relative">
-          <div
-            aria-hidden="true"
-            className="lg:hidden absolute left-4 top-6 bottom-6 w-px bg-white/15"
-          />
+          <div ref={rightColRef} className="lg:col-span-7 space-y-6 relative">
+            <div
+              aria-hidden="true"
+              className="lg:hidden absolute left-4 top-6 bottom-6 w-px bg-white/15"
+            />
 
-          {PHASES.map((phase, idx) => {
-            const isActive = idx === activePhase;
-            return (
-              <article
-                key={phase.number}
-                className="methodology-phase-card relative pl-10 lg:pl-0 transition-colors duration-500"
-              >
-                <span
-                  aria-hidden="true"
-                  className={`lg:hidden absolute left-2.5 top-7 w-3 h-3 rounded-full border ${
-                    isActive
-                      ? 'bg-[#9E7E43] border-[#9E7E43]'
-                      : 'bg-[#090D16] border-white/30'
-                  }`}
-                />
-
-                <div
-                  className={`border p-6 sm:p-8 transition-colors duration-500 ${
-                    isActive
-                      ? 'bg-[#101624] border-[#9E7E43]/70'
-                      : 'bg-[#0D121E] border-white/10'
-                  }`}
+            {PHASES.map((phase, idx) => {
+              const isActive = idx === activePhase;
+              return (
+                <article
+                  key={phase.number}
+                  onMouseEnter={() => setActivePhase(idx)}
+                  className="methodology-phase-card relative pl-10 lg:pl-0 transition-colors duration-500"
                 >
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="font-mono-tech text-[#9E7E43]">Stage {phase.number}</span>
+                  <span
+                    aria-hidden="true"
+                    className={`lg:hidden absolute left-2.5 top-7 w-3 h-3 rounded-full border ${
+                      isActive
+                        ? 'bg-[#9E7E43] border-[#9E7E43]'
+                        : 'bg-[#090D16] border-white/30'
+                    }`}
+                  />
+
+                  <div
+                    className={`border p-6 sm:p-8 transition-all duration-500 ${
+                      isActive
+                        ? 'bg-[#111829] border-[#9E7E43]/75'
+                        : 'bg-[#0D121E] border-white/10'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-4">
+                      <span className="font-mono-tech text-[#9E7E43]">Stage {phase.number}</span>
+                      <span
+                        className={`w-2 h-2 rounded-full ${
+                          isActive ? 'bg-[#10B981]' : 'bg-white/20'
+                        }`}
+                      />
+                    </div>
+
+                    <h3 className="mt-3 font-display font-medium text-[22px] sm:text-[26px] text-white">
+                      {phase.title}
+                    </h3>
+                    <p className="mt-2.5 text-[14.5px] text-white/70 leading-relaxed">
+                      {phase.description}
+                    </p>
+
+                    <ul className="mt-5 space-y-2 border-t border-white/10 pt-5">
+                      {phase.activities.map((activity) => (
+                        <li
+                          key={activity}
+                          className="flex items-start gap-2.5 text-[13.5px] text-white/80"
+                        >
+                          <Check className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
+                          <span>{activity}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-5 pt-4 border-t border-white/10 flex items-center gap-2.5 text-[12.5px] text-white/75">
+                      <FileSpreadsheet className="w-4 h-4 text-[#9E7E43] shrink-0" />
+                      <span>
+                        <strong className="font-medium text-white">Typical Output:</strong>{' '}
+                        {phase.deliverable}
+                      </span>
+                    </div>
                   </div>
-
-                  <h3 className="mt-3 font-display font-medium text-[22px] sm:text-[26px] text-white">
-                    {phase.title}
-                  </h3>
-                  <p className="mt-2.5 text-[14.5px] text-white/70 leading-relaxed">
-                    {phase.description}
-                  </p>
-
-                  <ul className="mt-5 space-y-2 border-t border-white/10 pt-5">
-                    {phase.activities.map((activity) => (
-                      <li
-                        key={activity}
-                        className="flex items-start gap-2.5 text-[13.5px] text-white/80"
-                      >
-                        <Check className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
-                        <span>{activity}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mt-5 pt-4 border-t border-white/10 flex items-center gap-2.5 text-[12.5px] text-white/75">
-                    <FileSpreadsheet className="w-4 h-4 text-[#9E7E43] shrink-0" />
-                    <span>
-                      <strong className="font-medium text-white">Typical Output:</strong>{' '}
-                      {phase.deliverable}
-                    </span>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+                </article>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

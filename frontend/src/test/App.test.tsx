@@ -20,8 +20,27 @@ describe('Aurelia & Co. Corporate Website Interactions', () => {
     ).toBeInTheDocument();
     expect(screen.queryByText(/EST\. 2004/i)).not.toBeInTheDocument();
     expect(screen.getByText(/An Established Practice\. A Disciplined Approach\./i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', {
+        name: /Geometric governance blueprint representing assurance, taxation, advisory and partner oversight/i,
+      })
+    ).toBeInTheDocument();
     expect(screen.getByText(/Vision, Mission & Core Values/i)).toBeInTheDocument();
     expect(screen.getByText(/Industry Experience & Business Understanding/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', {
+        name: /Connected sector ecosystem mapping regulatory focus areas/i,
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', {
+        name: /Regional desk coordination network across Ahmedabad, Mumbai, and Bengaluru/i,
+      })
+    ).toBeInTheDocument();
+
+    // Interactive Core Value switch
+    fireEvent.click(screen.getByRole('button', { name: /Technical Excellence/i }));
+    expect(screen.getByText(/ACTIVE PRINCIPLE · 02/i)).toBeInTheDocument();
 
     // Ensure unverified fictional partner profiles are not published publicly
     expect(screen.queryByText(/Ananya Deshpande/i)).not.toBeInTheDocument();

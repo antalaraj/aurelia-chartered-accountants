@@ -88,24 +88,32 @@ export const Header: React.FC<HeaderProps> = ({
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-400 ease-editorial ${
         scrolled
-          ? 'bg-[#F7F7F5]/90 backdrop-blur-md border-b border-[#E2E4E9]'
+          ? 'bg-[#F7F7F5]/92 backdrop-blur-md border-b border-[#E2E4E9]'
           : 'bg-[#F7F7F5]/75 backdrop-blur-xs border-b border-transparent'
       }`}
     >
+      {/* GPU-composited hairline scroll progress bar */}
       <div
         aria-hidden="true"
-        className="absolute bottom-0 left-0 h-[1.5px] bg-[#9E7E43] transition-[width] duration-75"
-        style={{ width: `${scrollProgress * 100}%` }}
+        className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#9E7E43] origin-left transition-transform duration-75"
+        style={{ transform: `scaleX(${scrollProgress})` }}
       />
 
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between gap-4">
-        <a
+        <motion.a
           href="#top"
           aria-label="Aurelia & Co. Chartered Accountants Home"
-          className="focus-visible:outline-2 focus-visible:outline-[#9E7E43] shrink-0"
+          initial={{ opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          className="focus-visible:outline-2 focus-visible:outline-[#9E7E43] shrink-0 group flex items-center gap-2.5"
         >
+          <span
+            aria-hidden="true"
+            className="hidden sm:inline-block w-1.5 h-6 bg-[#9E7E43] transition-transform duration-300 ease-editorial group-hover:scale-y-75"
+          />
           <Wordmark />
-        </a>
+        </motion.a>
 
         <nav aria-label="Primary Navigation" className="hidden xl:flex items-center gap-6">
           {PRIMARY_NAV.map((item) => {
@@ -118,11 +126,17 @@ export const Header: React.FC<HeaderProps> = ({
                   e.preventDefault();
                   navigateTo(item.id);
                 }}
-                className={`relative text-[13.5px] font-medium transition-colors py-1 ${
+                className={`group relative text-[13.5px] font-medium transition-colors py-1 ${
                   isActive ? 'text-[#090D16]' : 'text-[#525866] hover:text-[#090D16]'
                 }`}
               >
                 {item.label}
+                {!isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute -bottom-1 left-0 right-0 h-[1.5px] bg-[#9E7E43]/45 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-editorial"
+                  />
+                )}
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-dot"
@@ -140,7 +154,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               aria-expanded={resourcesOpen}
               onClick={() => setResourcesOpen((prev) => !prev)}
-              className={`inline-flex items-center gap-1.5 text-[13.5px] font-medium transition-colors py-1 ${
+              className={`group relative inline-flex items-center gap-1.5 text-[13.5px] font-medium transition-colors py-1 ${
                 isResourceActive || resourcesOpen
                   ? 'text-[#090D16]'
                   : 'text-[#525866] hover:text-[#090D16]'
@@ -152,17 +166,29 @@ export const Header: React.FC<HeaderProps> = ({
                   resourcesOpen ? 'rotate-180' : ''
                 }`}
               />
+              {isResourceActive && (
+                <motion.span
+                  layoutId="nav-active-dot"
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute -bottom-1 left-0 right-0 h-[1.5px] bg-[#9E7E43]"
+                />
+              )}
             </button>
 
             <AnimatePresence>
               {resourcesOpen && (
                 <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 4 }}
-                  transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute left-0 top-full mt-3 w-64 bg-white border border-[#E2E4E9] shadow-xl py-2 z-50"
+                  initial={{ opacity: 0, y: 8, clipPath: 'inset(0 0 15% 0)' }}
+                  animate={{ opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)' }}
+                  exit={{ opacity: 0, y: 4, clipPath: 'inset(0 0 15% 0)' }}
+                  transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute left-0 top-full mt-3 w-72 bg-white border border-[#E2E4E9] shadow-xl py-2 z-50"
                 >
+                  <div className="px-4 py-1.5 border-b border-[#E2E4E9] mb-1">
+                    <span className="font-mono-tech text-[10px] text-[#9E7E43]">
+                      GOVERNANCE &amp; TOOLS
+                    </span>
+                  </div>
                   {RESOURCE_NAV.map((item) => (
                     <a
                       key={item.id}
@@ -171,13 +197,19 @@ export const Header: React.FC<HeaderProps> = ({
                         e.preventDefault();
                         navigateTo(item.id);
                       }}
-                      className={`block px-4 py-2 text-[13px] transition-colors ${
+                      className={`flex items-center justify-between px-4 py-2 text-[13px] transition-colors ${
                         activeSection === item.id
                           ? 'bg-[#F7F7F5] text-[#090D16] font-medium border-l-2 border-[#9E7E43]'
                           : 'text-[#525866] hover:text-[#090D16] hover:bg-[#F7F7F5]'
                       }`}
                     >
-                      {item.label}
+                      <span>{item.label}</span>
+                      <span
+                        aria-hidden="true"
+                        className={`w-1.5 h-1.5 rounded-full ${
+                          activeSection === item.id ? 'bg-[#9E7E43]' : 'bg-transparent'
+                        }`}
+                      />
                     </a>
                   ))}
                 </motion.div>
@@ -191,12 +223,17 @@ export const Header: React.FC<HeaderProps> = ({
               e.preventDefault();
               navigateTo('contact');
             }}
-            className={`relative text-[13.5px] font-medium transition-colors py-1 ${
+            className={`group relative text-[13.5px] font-medium transition-colors py-1 ${
               activeSection === 'contact' ? 'text-[#090D16]' : 'text-[#525866] hover:text-[#090D16]'
             }`}
           >
             Contact
-            {activeSection === 'contact' && (
+            {!activeSection || activeSection !== 'contact' ? (
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-1 left-0 right-0 h-[1.5px] bg-[#9E7E43]/45 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-editorial"
+              />
+            ) : (
               <motion.span
                 layoutId="nav-active-dot"
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
@@ -211,7 +248,7 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={onOpenSearch}
             aria-label="Open global search"
-            className="inline-flex items-center gap-2 px-3 py-2 text-[12.5px] text-[#525866] hover:text-[#090D16] border border-[#E2E4E9] bg-white/80 hover:bg-white transition-colors"
+            className="inline-flex items-center gap-2 px-3 py-2 text-[12.5px] text-[#525866] hover:text-[#090D16] border border-[#E2E4E9] hover:border-[#9E7E43] bg-white/80 hover:bg-white transition-all"
           >
             <Search className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Search</span>
@@ -223,9 +260,9 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onOpenWorkspace}
-            className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 text-[12.5px] font-medium bg-[#090D16] text-white hover:bg-[#192134] transition-colors"
+            className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 text-[12.5px] font-medium bg-[#090D16] text-white hover:bg-[#192134] transition-colors group"
           >
-            <ShieldCheck className="w-3.5 h-3.5 text-[#9E7E43]" />
+            <ShieldCheck className="w-3.5 h-3.5 text-[#9E7E43] transition-transform duration-300 group-hover:scale-110" />
             <span>Client Workspace</span>
           </button>
 
@@ -248,15 +285,22 @@ export const Header: React.FC<HeaderProps> = ({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
             className="xl:hidden bg-[#F7F7F5] border-t border-[#E2E4E9] overflow-y-auto max-h-[80vh]"
           >
             <nav aria-label="Mobile Navigation" className="px-5 py-4 flex flex-col gap-1">
               {[...PRIMARY_NAV, ...RESOURCE_NAV, { id: 'contact', label: 'Contact Aurelia & Co.' }].map(
-                (item) => (
-                  <a
+                (item, idx) => (
+                  <motion.a
                     key={item.id}
                     href={`#${item.id}`}
+                    initial={{ opacity: 0, x: -8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{
+                      duration: 0.28,
+                      delay: Math.min(idx * 0.025, 0.25),
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
                     onClick={(e) => {
                       e.preventDefault();
                       navigateTo(item.id);
@@ -268,7 +312,7 @@ export const Header: React.FC<HeaderProps> = ({
                     }`}
                   >
                     {item.label}
-                  </a>
+                  </motion.a>
                 )
               )}
             </nav>

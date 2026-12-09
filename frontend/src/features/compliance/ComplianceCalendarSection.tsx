@@ -1,6 +1,8 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
+import { motion } from 'motion/react';
 import { ArrowUpDown, AlertTriangle, Calendar, Search } from 'lucide-react';
 import { RevealText } from '../../components/animations/RevealText';
+import { SectionTransition } from '../../components/animations/SectionTransition';
 import type { ComplianceCategory, ComplianceItem, ComplianceStatus } from '../../types';
 
 interface ComplianceCalendarSectionProps {
@@ -40,6 +42,15 @@ function statusStyle(status: ComplianceStatus): string {
   }
 }
 
+function getMonthTag(isoDate: string): string {
+  const parts = isoDate.split('-');
+  if (parts.length < 2) return 'All';
+  const year = parts[0];
+  const monthIdx = Number(parts[1]) - 1;
+  const names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return `${names[monthIdx] ?? 'Ref'} ${year}`;
+}
+
 export const ComplianceCalendarSection: React.FC<ComplianceCalendarSectionProps> = ({
   items,
   loading,
@@ -54,11 +65,20 @@ export const ComplianceCalendarSection: React.FC<ComplianceCalendarSectionProps>
   onToggleSort,
   onRetry,
 }) => {
+  const [selectedMonth, setSelectedMonth] = useState<string>('All');
+  const [highlightedId, setHighlightedId] = useState<string | null>(null);
+
+  const monthOptions = useMemo(() => {
+    const months = Array.from(new Set(items.map((i) => getMonthTag(i.dueDate))));
+    return ['All', ...months];
+  }, [items]);
+
   const filteredItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return items
       .filter((item) => selectedCategory === 'All' || item.category === selectedCategory)
       .filter((item) => selectedStatus === 'All' || item.status === selectedStatus)
+      .filter((item) => selectedMonth === 'All' || getMonthTag(item.dueDate) === selectedMonth)
       .filter(
         (item) =>
           !q ||
@@ -72,7 +92,7 @@ export const ComplianceCalendarSection: React.FC<ComplianceCalendarSectionProps>
           ? a.dueDate.localeCompare(b.dueDate)
           : b.dueDate.localeCompare(a.dueDate)
       );
-  }, [items, selectedCategory, selectedStatus, searchQuery, sortOrder]);
+  }, [items, selectedCategory, selectedStatus, selectedMonth, searchQuery, sortOrder]);
 
   return (
     <section
@@ -80,16 +100,15 @@ export const ComplianceCalendarSection: React.FC<ComplianceCalendarSectionProps>
       className="py-20 sm:py-28 bg-[#F7F7F5] border-b border-[#E2E4E9]"
     >
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
+        <SectionTransition index="09" label="REGULATORY REFERENCE TOOL" />
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10">
           <div className="lg:col-span-7">
-            <span className="font-mono-tech text-[#9E7E43]">
-              REGULATORY REFERENCE TOOL
-            </span>
-            <RevealText className="mt-3">
-              <h2 className="font-display font-semibold text-[32px] sm:text-[42px] text-[#090D16]">
-                Compliance Information &amp; Calendar
-              </h2>
-            </RevealText>
+            <RevealText
+              variant="word"
+              text="Compliance Information & Calendar"
+              className="font-display font-semibold text-[32px] sm:text-[42px] text-[#090D16]"
+            />
           </div>
           <div className="lg:col-span-5">
             <div className="bg-white border border-[#E2E4E9] p-3.5 flex items-start gap-2.5 text-[12px] text-[#525866]">
@@ -100,6 +119,38 @@ export const ComplianceCalendarSection: React.FC<ComplianceCalendarSectionProps>
                 CBDT, and MCA notifications prior to statutory filing.
               </span>
             </div>
+          </div>
+        </div>
+
+        {/* Visual Architectural Month Timeline Strip */}
+        <div className="bg-white border border-[#E2E4E9] p-4 sm:p-5 mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <span className="font-mono-tech text-[#525866]">
+              PERIOD TIMELINE · SELECT REFERENCE WINDOW
+            </span>
+            <span className="font-mono-tech text-[10px] text-[#9E7E43]">
+              {filteredItems.length} OF {items.length} REFERENCE FILINGS VISIBLE
+            </span>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {monthOptions.map((month) => {
+              const active = selectedMonth === month;
+              return (
+                <button
+                  key={month}
+                  type="button"
+                  onClick={() => setSelectedMonth(month)}
+                  className={`relative px-3.5 py-1.5 font-mono-tech text-[11px] border transition-colors ${
+                    active
+                      ? 'bg-[#090D16] text-white border-[#090D16]'
+                      : 'bg-[#F7F7F5] text-[#525866] border-[#E2E4E9] hover:border-[#9E7E43]'
+                  }`}
+                >
+                  {month === 'All' ? 'All Periods' : month}
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -203,6 +254,7 @@ export const ComplianceCalendarSection: React.FC<ComplianceCalendarSectionProps>
                 onCategoryChange('All');
                 onStatusChange('All');
                 onSearchChange('');
+                setSelectedMonth('All');
               }}
               className="mt-4 px-4 py-2 border border-[#E2E4E9] text-[13px] text-[#090D16] hover:border-[#090D16]"
             >
@@ -226,51 +278,74 @@ export const ComplianceCalendarSection: React.FC<ComplianceCalendarSectionProps>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E2E4E9]">
-                  {filteredItems.map((item) => (
-                    <tr key={item.id} className="hover:bg-[#F7F7F5]/70 transition-colors">
-                      <td className="py-4 px-5 font-mono-tech text-[#090D16] whitespace-nowrap">
-                        {item.displayDate}
-                      </td>
-                      <td className="py-4 px-5 text-[14px] font-medium text-[#090D16]">
-                        {item.filingName}
-                      </td>
-                      <td className="py-4 px-5">
-                        <span className="font-mono-tech text-[#9E7E43] border border-[#9E7E43]/30 bg-[#9E7E43]/5 px-2 py-0.5 whitespace-nowrap">
-                          {item.category}
-                        </span>
-                      </td>
-                      <td className="py-4 px-5 text-[13px] text-[#525866] whitespace-nowrap">
-                        {item.financialYear} · {item.filingPeriod}
-                      </td>
-                      <td className="py-4 px-5 text-[13px] text-[#525866]">
-                        {item.applicableEntity}
-                      </td>
-                      <td className="py-4 px-5 whitespace-nowrap">
-                        <span
-                          className={`inline-flex items-center px-2.5 py-0.5 text-[11.5px] font-medium border ${statusStyle(
-                            item.status
-                          )}`}
-                        >
-                          {item.status}
-                        </span>
-                      </td>
-                      <td className="py-4 px-5 text-[11.5px] text-[#525866] space-y-1">
-                        <span
-                          className={`inline-flex items-center px-2 py-0.5 text-[10.5px] font-medium border ${
-                            item.verificationStatus === 'Verified'
-                              ? 'bg-[#10B981]/10 text-[#047857] border-[#10B981]/30'
-                              : 'bg-amber-50 text-amber-800 border-amber-200'
-                          }`}
-                        >
-                          {item.verificationStatus}
-                        </span>
-                        <div className="text-[#090D16]">{item.verificationSource}</div>
-                        <div className="text-[11px] text-[#525866]">
-                          Verified on: {item.verificationDate}
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
+                  {filteredItems.map((item, idx) => {
+                    const isActive = highlightedId === item.id;
+                    return (
+                      <motion.tr
+                        key={item.id}
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: 0.25,
+                          delay: Math.min(idx * 0.02, 0.2),
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
+                        onMouseEnter={() => setHighlightedId(item.id)}
+                        className={`transition-colors ${
+                          isActive ? 'bg-[#F7F7F5]' : 'hover:bg-[#F7F7F5]/70'
+                        }`}
+                      >
+                        <td className="py-4 px-5 font-mono-tech text-[#090D16] whitespace-nowrap">
+                          <span className="inline-flex items-center gap-2">
+                            <span
+                              className={`w-1.5 h-1.5 rounded-full ${
+                                isActive ? 'bg-[#9E7E43]' : 'bg-[#E2E4E9]'
+                              }`}
+                            />
+                            {item.displayDate}
+                          </span>
+                        </td>
+                        <td className="py-4 px-5 text-[14px] font-medium text-[#090D16]">
+                          {item.filingName}
+                        </td>
+                        <td className="py-4 px-5">
+                          <span className="font-mono-tech text-[#9E7E43] border border-[#9E7E43]/30 bg-[#9E7E43]/5 px-2 py-0.5 whitespace-nowrap">
+                            {item.category}
+                          </span>
+                        </td>
+                        <td className="py-4 px-5 text-[13px] text-[#525866] whitespace-nowrap">
+                          {item.financialYear} · {item.filingPeriod}
+                        </td>
+                        <td className="py-4 px-5 text-[13px] text-[#525866]">
+                          {item.applicableEntity}
+                        </td>
+                        <td className="py-4 px-5 whitespace-nowrap">
+                          <span
+                            className={`inline-flex items-center px-2.5 py-0.5 text-[11.5px] font-medium border ${statusStyle(
+                              item.status
+                            )}`}
+                          >
+                            {item.status}
+                          </span>
+                        </td>
+                        <td className="py-4 px-5 text-[11.5px] text-[#525866] space-y-1">
+                          <span
+                            className={`inline-flex items-center px-2 py-0.5 text-[10.5px] font-medium border ${
+                              item.verificationStatus === 'Verified'
+                                ? 'bg-[#10B981]/10 text-[#047857] border-[#10B981]/30'
+                                : 'bg-amber-50 text-amber-800 border-amber-200'
+                            }`}
+                          >
+                            {item.verificationStatus}
+                          </span>
+                          <div className="text-[#090D16]">{item.verificationSource}</div>
+                          <div className="text-[11px] text-[#525866]">
+                            Verified on: {item.verificationDate}
+                          </div>
+                        </td>
+                      </motion.tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
