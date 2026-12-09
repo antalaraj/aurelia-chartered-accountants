@@ -86,11 +86,11 @@ export const ComplianceCalendarSection: React.FC<ComplianceCalendarSectionProps>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10">
           <div className="lg:col-span-7">
             <span className="font-mono-tech text-[#9E7E43]">
-              SECTION 06 // STATUTORY COMPLIANCE TRACKER
+              REGULATORY REFERENCE TOOL
             </span>
             <RevealText className="mt-3">
               <h2 className="font-display font-semibold text-[32px] sm:text-[42px] text-[#090D16]">
-                Interactive Compliance Calendar
+                Compliance Information &amp; Calendar
               </h2>
             </RevealText>
           </div>

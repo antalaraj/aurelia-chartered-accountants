@@ -108,3 +108,33 @@ def test_consultation_validation_and_submission():
     data = good.json()["data"]
     assert data["demo_mode"] is True
     assert data["reference_id"].startswith("AUR-INQ-")
+
+
+def test_contact_enquiry_endpoint():
+    bad = client.post(
+        "/api/contact",
+        json={
+            "name": "A",
+            "email": "invalid",
+            "contact_number": "123",
+            "service_of_interest": "Audit & Assurance",
+            "message": "short",
+        },
+    )
+    assert bad.status_code == 422
+
+    good = client.post(
+        "/api/contact",
+        json={
+            "name": "Priya Menon",
+            "organisation": "Meridian Industrial Ltd.",
+            "email": "priya@company.in",
+            "contact_number": "+91 98200 00000",
+            "service_of_interest": "Audit & Assurance",
+            "message": "Requesting an initial conversation regarding FY 2026-27 statutory audit scope.",
+        },
+    )
+    assert good.status_code == 200
+    data = good.json()["data"]
+    assert data["status"] == "accepted"
+    assert data["reference_id"].startswith("AUR-CNT-")

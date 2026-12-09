@@ -7,26 +7,26 @@
     "publishedAt": "December 2026",
     "author": "CA Rohan Kulkarni",
     "readingTime": "6 min read",
-    "source": "Editorial Briefing — General Informational Commentary",
+    "source": "Reference: Income-tax Act, 2025 & Finance Act, 2026 (Verify prevailing CBDT circulars)",
     "isIllustrative": true,
     "content": [
       "For Financial Year 2026–27 (Assessment Year 2027–28), India's direct tax framework transitions into the modernized structure of the Income-tax Act, 2025 alongside Finance Act, 2026 provisions. Practical compliance depends heavily on clean reconciliation between Form 26AS, AIS/TIS statements, and audited books of account.",
       "Under the New Tax Regime, resident individuals benefit from a seven-tier progressive structure up to ₹24,00,000, a ₹75,000 standard deduction for salaried taxpayers, and Section 87A rebate protection up to ₹12,00,000 of net taxable income (with marginal relief just above the threshold).",
-      "For corporate controllers and finance teams, quarterly advance tax projections should incorporate normalized profit estimates and deferred tax schedules early in Q3 to prevent interest exposure. Readers should verify specific notifications and CBDT circulars before relying on any general commentary."
+      "For corporate controllers and finance teams, quarterly advance tax projections should incorporate normalized profit estimates and deferred tax schedules early in Q3 to prevent interest exposure. Readers should verify specific notifications and CBDT circulars before relying on general commentary."
     ]
   },
   {
     "id": "insight-gst-2b-reconciliation",
-    "title": "Automated GSTR-2B vs. Purchase Register Controls for Multi-State Enterprises",
-    "summary": "A practical framework for reconciling vendor compliance, credit reversal rules, and annual GSTR-9 / 9C audit trails ahead of year-end closing.",
+    "title": "GSTR-2B vs. Purchase Register Controls for Multi-State Enterprises",
+    "summary": "A structured framework for reconciling vendor compliance, credit reversal rules, and annual GSTR-9 / 9C audit trails ahead of year-end closing.",
     "category": "GST",
     "publishedAt": "November 2026",
     "author": "Direct & Indirect Tax Desk",
     "readingTime": "5 min read",
-    "source": "Editorial Briefing — General Informational Commentary",
+    "source": "Reference: CGST Act, 2017 & CGST Rules (Verify prevailing CBIC notifications)",
     "isIllustrative": true,
     "content": [
-      "Input Tax Credit (ITC) governance remains one of the highest-impact risk areas during departmental GST scrutiny. Discrepancies between supplier GSTR-1 filings, auto-drafted GSTR-2B statements, and ERP purchase registers frequently trigger automated mismatch intimations.",
+      "Input Tax Credit (ITC) governance remains a primary focus area during departmental GST scrutiny. Discrepancies between supplier GSTR-1 filings, auto-drafted GSTR-2B statements, and ERP purchase registers frequently trigger automated mismatch intimations.",
       "An institutional control cycle separates invoice-level reconciliation into three buckets: exact matches cleared for GSTR-3B claim, timing differences queued for follow-up, and ineligible or blocked credits segregated before ledger posting.",
       "Establishing a continuous monthly reconciliation discipline compresses annual GSTR-9 and GSTR-9C preparation timelines and preserves clear audit evidence. Always consult prevailing CBIC rules and notifications for statutory deadlines."
     ]
@@ -39,7 +39,7 @@
     "publishedAt": "November 2026",
     "author": "CA Ananya Deshpande",
     "readingTime": "7 min read",
-    "source": "Editorial Briefing — General Informational Commentary",
+    "source": "Reference: Companies Act, 2013 & ICAI Standards on Auditing / IFCoFR Guidance",
     "isIllustrative": true,
     "content": [
       "Internal Financial Controls over Financial Reporting (IFCoFR) require demonstrable evidence of both control design and operating effectiveness throughout the financial year, not merely at balance sheet date.",
@@ -55,7 +55,7 @@
     "publishedAt": "October 2026",
     "author": "CA Vikramaditya Rao & CA Rohan Kulkarni",
     "readingTime": "6 min read",
-    "source": "Editorial Briefing — General Informational Commentary",
+    "source": "Reference: Companies Act, 2013 & FEMA (Non-Debt Instruments) Rules",
     "isIllustrative": true,
     "content": [
       "Inbound investments into Indian private companies intersect simultaneously with Companies Act, 2013 private placement rules and RBI Foreign Exchange Management (Non-Debt Instruments) reporting timelines.",
@@ -64,14 +64,30 @@
     ]
   },
   {
+    "id": "insight-qoe-working-capital",
+    "title": "Quality of Earnings & Working Capital Peg Discipline in Diligence",
+    "summary": "Key financial diligence considerations when normalizing historical EBITDA, assessing working capital seasonality, and identifying debt-like items.",
+    "category": "Financial Advisory",
+    "publishedAt": "November 2026",
+    "author": "CA Vikramaditya Rao",
+    "readingTime": "6 min read",
+    "source": "Reference: ICAI Valuation Standards (2018) & Transaction Advisory Practice Notes",
+    "isIllustrative": true,
+    "content": [
+      "In private capital transactions, headline reported EBITDA rarely captures underlying operating cash generation without careful adjustment for non-recurring expenses, promoter-related transactions, and revenue cut-off consistency.",
+      "Establishing an objective net working capital peg requires trailing twelve-month normalization rather than single-date snapshots, particularly for businesses with seasonal receivable cycles or advance customer billing.",
+      "Early identification of contingent tax demands, unrecorded employee benefit obligations, and capital expenditure deferrals supports balanced transaction documentation."
+    ]
+  },
+  {
     "id": "insight-regulatory-checklist-q3",
     "title": "Year-End Governance & Regulatory Checklist for Indian Boards",
     "summary": "An editorial governance calendar covering related-party transaction reviews, MSME vendor ageing, and audit trail readiness.",
-    "category": "Regulatory Updates",
+    "category": "Regulatory Developments",
     "publishedAt": "December 2026",
     "author": "Aurelia Research Desk",
     "readingTime": "4 min read",
-    "source": "Editorial Briefing — General Informational Commentary",
+    "source": "Reference: Companies Act, 2013 & MCA / CBDT Statutory Provisions (Verify latest circulars)",
     "isIllustrative": true,
     "content": [
       "As enterprises enter the final quarter of FY 2026–27, Audit Committees and Chief Financial Officers typically review related-party transaction omnibus limits, MSME supplier payment ageing under the 45-day threshold, and accounting software audit-trail logs.",

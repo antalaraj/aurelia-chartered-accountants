@@ -2,22 +2,25 @@ import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import App from '../App';
 
-describe('Aurelia & Co. Application Interactions', () => {
+describe('Aurelia & Co. Corporate Website Interactions', () => {
   beforeEach(() => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(() => Promise.reject(new Error('Offline in unit test')))
+      vi.fn(() => Promise.reject(new Error('Service unreachable in unit test')))
     );
   });
 
-  it('renders hero, practice areas, and opens practice detail sheet', async () => {
+  it('renders editorial hero, About Us, Values, Industries, and opens practice detail sheet', async () => {
     render(<App />);
-    expect(screen.getByText(/Precision in Assurance\./i)).toBeInTheDocument();
+    expect(screen.getByText(/Financial Clarity\./i)).toBeInTheDocument();
+    expect(screen.getByText(/An Established Practice\. A Disciplined Approach\./i)).toBeInTheDocument();
+    expect(screen.getByText(/Vision, Mission & Core Values/i)).toBeInTheDocument();
+    expect(screen.getByText(/Industry Experience & Business Understanding/i)).toBeInTheDocument();
 
-    const auditCard = await screen.findByRole('button', {
-      name: /01 \/\/ AUDIT & ASSURANCE/i,
+    const auditBtn = await screen.findByRole('button', {
+      name: /View Audit & Assurance scope and deliverables/i,
     });
-    fireEvent.click(auditCard);
+    fireEvent.click(auditBtn);
 
     const sheet = await screen.findByRole('dialog', {
       name: /Audit & Assurance Practice Sheet/i,
@@ -37,6 +40,36 @@ describe('Aurelia & Co. Application Interactions', () => {
       ).toBeGreaterThan(0);
       expect(screen.queryByText(/Form MGT-7/i)).not.toBeInTheDocument();
     });
+  });
+
+  it('toggles FAQ accordion items accessibly', () => {
+    render(<App />);
+    const faqButton = screen.getByRole('button', {
+      name: /What is the difference between statutory audit and internal audit\?/i,
+    });
+    expect(faqButton).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(faqButton);
+    expect(faqButton).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('shows honest error if contact backend is unreachable without claiming delivery', async () => {
+    render(<App />);
+    fireEvent.change(screen.getByLabelText(/^Name \*/i), {
+      target: { value: 'Meera Nair' },
+    });
+    fireEvent.change(screen.getByLabelText(/^Email \*/i), {
+      target: { value: 'meera@company.in' },
+    });
+    fireEvent.change(screen.getByLabelText(/^Contact Number \*/i), {
+      target: { value: '+91 98200 11111' },
+    });
+    fireEvent.change(screen.getByLabelText(/^Message \*/i), {
+      target: { value: 'Enquiring regarding statutory audit requirements for FY 2026-27.' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Submit Enquiry/i }));
+
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    expect(screen.queryByText(/Thank You for Reaching Out/i)).not.toBeInTheDocument();
   });
 
   it('opens Client Workspace modal, toggles checklist, and validates consultation form', async () => {
@@ -63,7 +96,7 @@ describe('Aurelia & Co. Application Interactions', () => {
       target: { value: 'Arjun Patel' },
     });
     fireEvent.change(screen.getByLabelText(/Email Address/i), {
-      target: { value: 'arjun@example.com' },
+      target: { value: 'arjun@company.in' },
     });
     fireEvent.click(screen.getByRole('button', { name: /Submit Consultation Request/i }));
 

@@ -2,6 +2,8 @@ import type {
   ComplianceItem,
   ConsultationConfirmation,
   ConsultationPayload,
+  ContactEnquiryConfirmation,
+  ContactEnquiryPayload,
   DataSourceMode,
   InsightArticle,
   PartnerProfile,
@@ -231,4 +233,13 @@ export async function submitConsultationApi(
       source: 'demo-fallback',
     };
   }
+}
+
+export async function submitContactEnquiryApi(
+  payload: ContactEnquiryPayload
+): Promise<ContactEnquiryConfirmation> {
+  return requestJson<ContactEnquiryConfirmation>('/api/contact', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
 }

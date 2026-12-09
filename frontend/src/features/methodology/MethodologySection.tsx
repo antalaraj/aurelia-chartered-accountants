@@ -19,7 +19,7 @@ const PHASES: MethodologyPhase[] = [
     number: '01',
     title: 'Risk & Control Architecture',
     description:
-      'Establish materiality benchmarks, map entity-level governance controls, and identify statutory exposure points across ERP and financial workflows.',
+      'Establish materiality benchmarks, map entity-level governance controls, and identify statutory exposure points across accounting and operational workflows.',
     activities: [
       'Entity scoping & regulatory applicability matrix',
       'Walkthroughs of revenue, procurement & treasury controls',
@@ -33,11 +33,11 @@ const PHASES: MethodologyPhase[] = [
     description:
       'Execute ledger-level analytical procedures, third-party balance confirmations, and sampling across high-value balances and cut-off periods.',
     activities: [
-      'Trial balance tie-out & journal entry anomaly screening',
+      'Trial balance tie-out & journal entry review',
       'Debtors, creditors & bank confirmation reconciliation',
       'Ind AS / AS accounting policy & estimate testing',
     ],
-    deliverable: 'Substantive Audit Workpapers & Variance Pack',
+    deliverable: 'Audit Workpapers & Variance Pack',
   },
   {
     number: '03',
@@ -55,7 +55,7 @@ const PHASES: MethodologyPhase[] = [
     number: '04',
     title: 'Partner Sign-Off & Reporting',
     description:
-      'Conclude with independent partner-level quality review, management letter remediation tracking, and structured board/audit committee reporting.',
+      'Conclude with independent partner-level quality review, management letter remediation tracking, and structured board or audit committee reporting.',
     activities: [
       'Engagement Quality Control Review (EQCR) checkpoint',
       'Management observation debrief & timeline sign-off',
@@ -82,7 +82,6 @@ export const MethodologySection: React.FC = () => {
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      // Architectural ledger grid lines drawing on scroll
       gsap.fromTo(
         '.ledger-line-h',
         { scaleX: 0, transformOrigin: 'left center' },
@@ -115,7 +114,6 @@ export const MethodologySection: React.FC = () => {
         }
       );
 
-      // Phase activation and vertical progress rail
       const cards = gsap.utils.toArray<HTMLElement>('.methodology-phase-card');
       cards.forEach((card, index) => {
         ScrollTrigger.create({
@@ -144,7 +142,6 @@ export const MethodologySection: React.FC = () => {
         );
       }
 
-      // Pin left column only on desktop viewports (>= 1024px)
       const mm = gsap.matchMedia();
       mm.add('(min-width: 1024px)', () => {
         if (leftColRef.current && rightColRef.current) {
@@ -168,36 +165,34 @@ export const MethodologySection: React.FC = () => {
       ref={sectionRef}
       className="relative bg-[#090D16] text-white py-20 sm:py-28 border-b border-white/10 overflow-hidden"
     >
-      {/* Subtle architectural ledger grid lines */}
+      {/* Subtle architectural ledger lines */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 max-w-[1320px] mx-auto">
-        <div className="ledger-line-v absolute top-0 bottom-0 left-[8%] w-px bg-white/[0.06]" />
-        <div className="ledger-line-v absolute top-0 bottom-0 left-[46%] w-px bg-white/[0.06]" />
-        <div className="ledger-line-v absolute top-0 bottom-0 right-[6%] w-px bg-white/[0.06]" />
-        <div className="ledger-line-h absolute left-0 right-0 top-[18%] h-px bg-white/[0.05]" />
-        <div className="ledger-line-h absolute left-0 right-0 top-[54%] h-px bg-white/[0.05]" />
-        <div className="ledger-line-h absolute left-0 right-0 bottom-[14%] h-px bg-white/[0.05]" />
+        <div className="ledger-line-v absolute top-0 bottom-0 left-[8%] w-px bg-white/[0.05]" />
+        <div className="ledger-line-v absolute top-0 bottom-0 left-[46%] w-px bg-white/[0.05]" />
+        <div className="ledger-line-v absolute top-0 bottom-0 right-[6%] w-px bg-white/[0.05]" />
+        <div className="ledger-line-h absolute left-0 right-0 top-[18%] h-px bg-white/[0.04]" />
+        <div className="ledger-line-h absolute left-0 right-0 top-[54%] h-px bg-white/[0.04]" />
+        <div className="ledger-line-h absolute left-0 right-0 bottom-[14%] h-px bg-white/[0.04]" />
       </div>
 
       <div className="relative max-w-[1320px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-        {/* Left pinned column on desktop */}
         <div ref={leftColRef} className="lg:col-span-5">
           <span className="font-mono-tech text-[#9E7E43]">
-            SECTION 05 // ASSURANCE &amp; ADVISORY FRAMEWORK
+            ASSURANCE &amp; ADVISORY FRAMEWORK
           </span>
 
           <RevealText className="mt-3">
             <h2 className="font-display font-semibold text-[32px] sm:text-[42px] text-white leading-[1.08]">
-              Four-Stage Engagement Architecture
+              Technical Rigour Across Review Stages
             </h2>
           </RevealText>
 
           <p className="mt-5 text-[15px] text-white/70 leading-relaxed max-w-md">
-            Every assurance, tax reconciliation, and transaction advisory mandate follows a
-            documented four-phase methodology engineered for audit defensibility and executive
-            clarity.
+            Our assurance and regulatory review methodology structures complex statutory
+            procedures into four transparent stages, ensuring documentation completeness and clear
+            partner accountability.
           </p>
 
-          {/* Vertical progress rail + phase index */}
           <div className="mt-9 hidden sm:flex items-stretch gap-5">
             <div className="relative w-[2px] bg-white/15">
               <div
@@ -226,9 +221,7 @@ export const MethodologySection: React.FC = () => {
           </div>
         </div>
 
-        {/* Right sequential phases */}
         <div ref={rightColRef} className="lg:col-span-7 space-y-6 relative">
-          {/* Mobile vertical timeline spine */}
           <div
             aria-hidden="true"
             className="lg:hidden absolute left-4 top-6 bottom-6 w-px bg-white/15"
@@ -239,9 +232,8 @@ export const MethodologySection: React.FC = () => {
             return (
               <article
                 key={phase.number}
-                className={`methodology-phase-card relative pl-10 lg:pl-0 transition-colors duration-500`}
+                className="methodology-phase-card relative pl-10 lg:pl-0 transition-colors duration-500"
               >
-                {/* Mobile timeline node */}
                 <span
                   aria-hidden="true"
                   className={`lg:hidden absolute left-2.5 top-7 w-3 h-3 rounded-full border ${
@@ -259,12 +251,7 @@ export const MethodologySection: React.FC = () => {
                   }`}
                 >
                   <div className="flex items-center justify-between gap-4">
-                    <span className="font-mono-tech text-[#9E7E43]">
-                      PHASE {phase.number} // 04
-                    </span>
-                    <span className="font-mono-tech text-white/45">
-                      STAGE {idx + 1}
-                    </span>
+                    <span className="font-mono-tech text-[#9E7E43]">Stage {phase.number}</span>
                   </div>
 
                   <h3 className="mt-3 font-display font-medium text-[22px] sm:text-[26px] text-white">
@@ -289,7 +276,7 @@ export const MethodologySection: React.FC = () => {
                   <div className="mt-5 pt-4 border-t border-white/10 flex items-center gap-2.5 text-[12.5px] text-white/75">
                     <FileSpreadsheet className="w-4 h-4 text-[#9E7E43] shrink-0" />
                     <span>
-                      <strong className="font-medium text-white">Deliverable:</strong>{' '}
+                      <strong className="font-medium text-white">Typical Output:</strong>{' '}
                       {phase.deliverable}
                     </span>
                   </div>

@@ -365,15 +365,31 @@ export const DEMO_INSIGHTS: InsightArticle[] = [
     ],
   },
   {
+    id: 'insight-qoe-working-capital',
+    title: 'Quality of Earnings & Working Capital Peg Discipline in Diligence',
+    summary:
+      'Key financial diligence considerations when normalizing historical EBITDA, assessing working capital seasonality, and identifying debt-like items.',
+    category: 'Financial Advisory',
+    publishedAt: 'November 2026',
+    author: 'CA Vikramaditya Rao',
+    readingTime: '6 min read',
+    source: 'Reference: ICAI Valuation Standards (2018) & Transaction Advisory Practice Notes',
+    isIllustrative: true,
+    content: [
+      'In private capital transactions, headline reported EBITDA rarely captures underlying operating cash generation without careful adjustment for non-recurring expenses, promoter-related transactions, and revenue cut-off consistency.',
+      'Establishing an objective net working capital peg requires trailing twelve-month normalization rather than single-date snapshots.',
+    ],
+  },
+  {
     id: 'insight-regulatory-checklist-q3',
     title: 'Year-End Governance & Regulatory Checklist for Indian Boards',
     summary:
       'An editorial governance calendar covering related-party transaction reviews, MSME vendor ageing, and audit trail readiness.',
-    category: 'Regulatory Updates',
+    category: 'Regulatory Developments',
     publishedAt: 'December 2026',
     author: 'Aurelia Research Desk',
     readingTime: '4 min read',
-    source: 'Editorial Briefing — General Informational Commentary',
+    source: 'Reference: Companies Act, 2013 & MCA / CBDT Statutory Provisions (Verify latest circulars)',
     isIllustrative: true,
     content: [
       'As enterprises enter the final quarter of FY 2026–27, Audit Committees review related-party transaction omnibus limits, MSME supplier payment ageing under the 45-day threshold, and accounting software audit-trail logs.',

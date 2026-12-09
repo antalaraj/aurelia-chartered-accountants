@@ -81,11 +81,11 @@ export const TaxEstimatorSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12">
           <div className="lg:col-span-7">
             <span className="font-mono-tech text-[#9E7E43]">
-              SECTION 07 // FY 2026–27 TAX REGIME ESTIMATOR
+              TAXATION UTILITY · FY 2026–27
             </span>
             <RevealText className="mt-3">
               <h2 className="font-display font-semibold text-[32px] sm:text-[42px] text-[#090D16]">
-                New vs. Old Tax Regime Comparative Engine
+                Income Tax Regime Estimator (Indicative)
               </h2>
             </RevealText>
           </div>

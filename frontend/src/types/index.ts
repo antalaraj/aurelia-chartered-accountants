@@ -57,7 +57,8 @@ export type InsightCategory =
   | 'GST'
   | 'Audit & Assurance'
   | 'Corporate Law'
-  | 'Regulatory Updates';
+  | 'Financial Advisory'
+  | 'Regulatory Developments';
 
 export interface InsightArticle {
   id: string;
@@ -189,6 +190,29 @@ export interface ConsultationConfirmation {
   demo_mode: boolean;
   message: string;
   disclaimer: string;
+}
+
+export interface ContactEnquiryPayload {
+  name: string;
+  organisation?: string;
+  email: string;
+  contact_number: string;
+  service_of_interest:
+    | 'Audit & Assurance'
+    | 'Direct & Indirect Tax'
+    | 'Transaction & Valuation'
+    | 'Corporate & FEMA'
+    | 'General Practice Enquiry';
+  message: string;
+}
+
+export interface ContactEnquiryConfirmation {
+  reference_id: string;
+  submitted_at: string;
+  name: string;
+  service_of_interest: string;
+  status: string;
+  message: string;
 }
 
 export interface ToastMessage {

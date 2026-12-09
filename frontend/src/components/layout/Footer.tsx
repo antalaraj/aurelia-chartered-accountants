@@ -44,7 +44,7 @@ export const Footer: React.FC = () => {
   return (
     <footer className="bg-[#090D16] text-white pt-16 sm:pt-20 pb-10">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-white/15">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-white/15">
           <div>
             <Wordmark inverted />
             <p className="mt-4 text-[13.5px] text-white/65 max-w-md">
@@ -53,18 +53,27 @@ export const Footer: React.FC = () => {
               and Bengaluru.
             </p>
           </div>
-          <div className="flex flex-wrap gap-5 text-[13px] text-white/75">
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-white/75">
+            <a href="#about" className="hover:text-white transition-colors">
+              About
+            </a>
             <a href="#practice-areas" className="hover:text-white transition-colors">
               Practice Areas
             </a>
-            <a href="#framework" className="hover:text-white transition-colors">
-              Framework
+            <a href="#industries" className="hover:text-white transition-colors">
+              Industries
             </a>
             <a href="#partners" className="hover:text-white transition-colors">
-              Partners
+              Leadership
             </a>
             <a href="#insights" className="hover:text-white transition-colors">
               Insights
+            </a>
+            <a href="#faqs" className="hover:text-white transition-colors">
+              FAQs
+            </a>
+            <a href="#contact" className="hover:text-white transition-colors">
+              Contact
             </a>
             <button
               type="button"

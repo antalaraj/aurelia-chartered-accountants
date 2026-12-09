@@ -10,6 +10,7 @@ from fastapi.responses import JSONResponse
 from app.api import (
     compliance,
     consultations,
+    contact,
     health,
     insights,
     partners,
@@ -117,6 +118,7 @@ app.include_router(insights.router, prefix="/api")
 app.include_router(taxation.router, prefix="/api")
 app.include_router(workspace.router, prefix="/api")
 app.include_router(consultations.router, prefix="/api")
+app.include_router(contact.router, prefix="/api")
 
 
 @app.get("/")

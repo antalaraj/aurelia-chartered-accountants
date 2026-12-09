@@ -5,18 +5,23 @@ import { Header } from './components/navigation/Header';
 import { GlobalSearchModal } from './components/navigation/GlobalSearchModal';
 import { Footer } from './components/layout/Footer';
 import { HeroSection } from './features/hero/HeroSection';
-import { BentoMetrics } from './features/hero/BentoMetrics';
+import { AboutSection } from './features/about/AboutSection';
+import { ValuesSection } from './features/about/ValuesSection';
+import { ApproachSection } from './features/about/ApproachSection';
 import { PracticeAreasSection } from './features/practice-areas/PracticeAreasSection';
 import { PracticeDetailSheet } from './features/practice-areas/PracticeDetailSheet';
+import { IndustriesSection } from './features/industries/IndustriesSection';
 import { MethodologySection } from './features/methodology/MethodologySection';
+import { LifecycleSection } from './features/lifecycle/LifecycleSection';
 import { ComplianceCalendarSection } from './features/compliance/ComplianceCalendarSection';
 import { TaxEstimatorSection } from './features/taxation/TaxEstimatorSection';
 import { PartnersSection } from './features/partners/PartnersSection';
 import { ClientWorkspaceModal } from './features/workspace/ClientWorkspaceModal';
 import { InsightsSection } from './features/insights/InsightsSection';
 import { InsightModal } from './features/insights/InsightModal';
+import { FaqSection } from './features/faq/FaqSection';
+import { ContactSection } from './features/contact/ContactSection';
 import {
-  checkBackendHealth,
   fetchComplianceItems,
   fetchInsights,
   fetchPartners,
@@ -38,17 +43,23 @@ import type {
 } from './types';
 
 const SECTION_IDS = [
+  'about',
+  'values',
+  'approach',
   'practice-areas',
+  'industries',
   'framework',
+  'lifecycle',
   'compliance',
   'tax-estimator',
   'partners',
   'insights',
+  'faqs',
+  'contact',
 ];
 
 export const App: React.FC = () => {
-  const [apiConnected, setApiConnected] = useState<boolean | null>(null);
-  const [activeSection, setActiveSection] = useState<string>('practice-areas');
+  const [activeSection, setActiveSection] = useState<string>('about');
 
   // Datasets
   const [practiceAreas, setPracticeAreas] = useState<PracticeArea[]>(DEMO_PRACTICE_AREAS);
@@ -83,15 +94,13 @@ export const App: React.FC = () => {
     setInsightsLoading(true);
     setComplianceError(null);
 
-    const [healthy, practiceRes, compRes, partnersRes, insightsRes] = await Promise.all([
-      checkBackendHealth(),
+    const [practiceRes, compRes, partnersRes, insightsRes] = await Promise.all([
       fetchPracticeAreas(),
       fetchComplianceItems(),
       fetchPartners(),
       fetchInsights(),
     ]);
 
-    setApiConnected(healthy);
     setPracticeAreas(practiceRes.data);
     setComplianceItems(compRes.data);
     setPartners(partnersRes.data);
@@ -147,14 +156,35 @@ export const App: React.FC = () => {
           />
 
           <main className="flex-1">
-            <HeroSection apiConnected={apiConnected} onJumpTo={jumpToSection} />
-            <BentoMetrics />
+            {/* 02. Corporate Editorial Hero */}
+            <HeroSection onJumpTo={jumpToSection} />
+
+            {/* 03. About Aurelia & Co. */}
+            <AboutSection />
+
+            {/* 04. Our Vision, Mission & Core Values */}
+            <ValuesSection />
+
+            {/* 05. Our Professional Approach */}
+            <ApproachSection />
+
+            {/* 06. Practice Areas & Services */}
             <PracticeAreasSection
               practiceAreas={practiceAreas}
               loading={practiceLoading}
               onSelectArea={setSelectedPractice}
             />
+
+            {/* 07. Industries We Serve */}
+            <IndustriesSection />
+
+            {/* 08. Assurance & Advisory Framework */}
             <MethodologySection />
+
+            {/* 09. Client Relationship & Business Lifecycle */}
+            <LifecycleSection />
+
+            {/* 10. Compliance Information & Calendar */}
             <ComplianceCalendarSection
               items={complianceItems}
               loading={complianceLoading}
@@ -169,15 +199,28 @@ export const App: React.FC = () => {
               onToggleSort={() => setCompSort((s) => (s === 'asc' ? 'desc' : 'asc'))}
               onRetry={() => void loadInitialData()}
             />
+
+            {/* 11. Tax Estimator */}
             <TaxEstimatorSection />
+
+            {/* 12. Professional Leadership */}
             <PartnersSection partners={partners} loading={partnersLoading} />
+
+            {/* 13. Insights & Knowledge */}
             <InsightsSection
               insights={insights}
               loading={insightsLoading}
               onSelectArticle={setSelectedInsight}
             />
+
+            {/* 14. Frequently Asked Questions */}
+            <FaqSection />
+
+            {/* 15. Contact Aurelia & Co. */}
+            <ContactSection />
           </main>
 
+          {/* 16. Corporate Footer & ICAI Disclaimer */}
           <Footer />
 
           {/* Overlays & Modals */}

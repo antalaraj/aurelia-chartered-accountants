@@ -15,7 +15,8 @@ const INSIGHT_CATEGORIES: InsightCategory[] = [
   'GST',
   'Audit & Assurance',
   'Corporate Law',
-  'Regulatory Updates',
+  'Financial Advisory',
+  'Regulatory Developments',
 ];
 
 export const InsightsSection: React.FC<InsightsSectionProps> = ({
@@ -38,20 +39,18 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10">
           <div className="lg:col-span-7">
-            <span className="font-mono-tech text-[#9E7E43]">
-              SECTION 10 // INSIGHTS &amp; KNOWLEDGE
-            </span>
+            <span className="font-mono-tech text-[#9E7E43]">PUBLICATIONS &amp; KNOWLEDGE</span>
             <RevealText className="mt-3">
               <h2 className="font-display font-semibold text-[32px] sm:text-[42px] text-[#090D16]">
-                Technical Briefings &amp; Commentary
+                Insights &amp; Technical Briefings
               </h2>
             </RevealText>
           </div>
           <div className="lg:col-span-5">
-            <p className="text-[14px] text-[#525866]">
-              Technical briefings and regulatory commentary across direct tax, GST, audit, and
-              corporate law. General informational commentary; not a substitute for formal
-              statutory advice.
+            <p className="text-[14px] text-[#525866] leading-relaxed">
+              Practice commentary across direct tax, GST, statutory assurance, corporate law, and
+              financial advisory. General informational commentary; always verify applicable
+              statutory notifications.
             </p>
           </div>
         </div>
@@ -85,14 +84,14 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({
           </div>
         ) : visible.length === 0 ? (
           <div className="border border-[#E2E4E9] p-8 text-center text-[14px] text-[#525866]">
-            No illustrative articles match the selected category.
+            No articles match the selected category.
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {visible.map((article) => (
               <article
                 key={article.id}
-                className="border border-[#E2E4E9] bg-[#F7F7F5]/60 hover:bg-white hover:border-[#9E7E43] transition-colors p-6 sm:p-7 flex flex-col justify-between gap-6"
+                className="border border-[#E2E4E9] bg-[#F7F7F5]/55 hover:bg-white hover:border-[#9E7E43] transition-colors p-6 sm:p-7 flex flex-col justify-between gap-6"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -114,16 +113,16 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({
                     <span>{article.publishedAt}</span>
                   </div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono-tech text-[10px] text-[#525866]">
-                      TECHNICAL BRIEFING
+                    <span className="text-[11px] text-[#525866] truncate max-w-[60%]">
+                      {article.source}
                     </span>
                     <button
                       type="button"
                       onClick={() => onSelectArticle(article)}
-                      className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#090D16] hover:text-[#9E7E43] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#090D16] hover:text-[#9E7E43] transition-colors shrink-0"
                     >
                       <BookOpen className="w-3.5 h-3.5" />
-                      <span>Read Briefing</span>
+                      <span>Read Article</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
