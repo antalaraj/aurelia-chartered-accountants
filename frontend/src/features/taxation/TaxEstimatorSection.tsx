@@ -115,7 +115,7 @@ export const TaxEstimatorSection: React.FC = () => {
 
             {/* Gross Annual Income */}
             <div>
-              <div className="flex items-center justify-between gap-2 mb-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <label htmlFor="gross-income-input" className="text-[13.5px] font-medium text-[#090D16]">
                   Gross Annual Income (INR)
                 </label>
@@ -152,7 +152,7 @@ export const TaxEstimatorSection: React.FC = () => {
 
             {/* Eligible Old-Regime Deductions */}
             <div>
-              <div className="flex items-center justify-between gap-2 mb-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <label htmlFor="old-deductions-input" className="text-[13.5px] font-medium text-[#090D16]">
                   Eligible Old-Regime Deductions (80C, 80D, HRA)
                 </label>
