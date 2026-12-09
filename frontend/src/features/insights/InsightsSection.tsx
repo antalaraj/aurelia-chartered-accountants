@@ -40,7 +40,7 @@ const EditorialMarginSvg: React.FC = () => (
       letterSpacing="1.6"
       fontFamily="Geist Mono, monospace"
     >
-      TECHNICAL MONOGRAPH · AURELIA &amp; CO.
+      ILLUSTRATIVE REFERENCE NOTE · AURELIA &amp; CO.
     </text>
   </svg>
 );
@@ -66,21 +66,21 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({
   return (
     <section id="insights" className="py-20 sm:py-28 bg-white border-b border-[#E2E4E9]">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <SectionTransition index="12" label="PUBLICATIONS & KNOWLEDGE" />
+        <SectionTransition index="12" label="REFERENCE NOTES & COMMENTARY" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10">
           <div className="lg:col-span-7">
             <RevealText
               variant="word"
-              text="Insights & Technical Briefings"
+              text="Reference Notes & Statutory Updates"
               className="font-display font-semibold text-[32px] sm:text-[42px] text-[#090D16]"
             />
           </div>
           <FadeUp y={16} delay={0.1} className="lg:col-span-5">
             <p className="text-[14px] text-[#525866] leading-relaxed">
-              Practice commentary across direct tax, GST, statutory assurance, corporate law, and
-              financial advisory. General informational commentary; always verify applicable
-              statutory notifications.
+              Illustrative summaries covering Indian income-tax changes, GST reconciliations,
+              company audit controls, and ROC/FEMA compliance. Always refer to official statutory
+              notifications before relying on general notes.
             </p>
           </FadeUp>
         </div>

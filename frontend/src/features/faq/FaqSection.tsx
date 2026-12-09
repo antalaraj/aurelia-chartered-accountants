@@ -13,45 +13,39 @@ interface FaqItem {
 const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'faq-services',
-    question: 'What services does a Chartered Accountancy firm provide?',
+    question: 'Does the firm assist both businesses and individual taxpayers?',
     answer:
-      'A Chartered Accountancy firm typically provides statutory and internal audit, tax audit, direct and indirect tax advisory and return compliance, GST reconciliation and representation, financial due diligence, business valuation, Virtual CFO support, and corporate or foreign exchange regulatory filings.',
+      'Yes. Engagements cover companies, LLPs, partnership firms, and individual taxpayers, spanning statutory and internal audits, annual income-tax computations and returns, monthly GST compliance, and corporate or FEMA filings.',
   },
   {
     id: 'faq-audit-diff',
     question: 'What is the difference between statutory audit and internal audit?',
     answer:
-      'A statutory audit is a legally mandated examination of an entity’s financial statements to express an independent opinion on whether they present a true and fair view under applicable accounting and auditing standards. An internal audit is a risk-focused review of internal controls, operational processes, and governance practices designed to assist management and the Audit Committee.',
+      'A statutory audit is required under law (such as the Companies Act, 2013) to report whether financial statements show a true and fair view. An internal audit reviews internal controls, expense approvals, inventory or billing processes, and compliance gaps to help management strengthen operations.',
   },
   {
-    id: 'faq-tax-audit',
-    question: 'When might a business require a tax audit?',
+    id: 'faq-docs',
+    question: 'What documents are usually needed before starting an audit or tax return?',
     answer:
-      'Tax audit applicability depends on turnover, gross receipts, presumptive taxation elections, and profit thresholds prescribed under Indian income-tax legislation as amended from time to time. Entities approaching applicable thresholds should have their turnover and transaction records reviewed against prevailing statutory provisions.',
+      'Depending on the service, typical records include the trial balance, bank statements and loan confirmations, GST returns (GSTR-1, GSTR-2B, GSTR-3B), purchase and sales registers, Form 26AS/AIS/TIS statements, TDS challans, and prior-year returns or audit reports.',
   },
   {
     id: 'faq-gst-support',
-    question: 'What support is available for GST compliance?',
+    question: 'How does monthly GST compliance and reconciliation support work?',
     answer:
-      'GST assistance generally covers monthly and quarterly return preparation (such as GSTR-1 and GSTR-3B), reconciliation of purchase registers with auto-drafted GSTR-2B input tax credit statements, annual GSTR-9 and GSTR-9C reconciliations, and preparation of factual submissions in response to departmental scrutiny notices.',
+      'Before each monthly due date, sales and purchase registers are checked against auto-drafted GSTR-2B statements so eligible Input Tax Credit, vendor mismatches, and ineligible credits are clearly separated prior to preparing GSTR-1 and GSTR-3B. Annual GSTR-9 and GSTR-9C reconciliations build on those monthly workings.',
   },
   {
-    id: 'faq-fdd',
-    question: 'What is financial due diligence?',
+    id: 'faq-fees',
+    question: 'How are professional fees determined for an engagement?',
     answer:
-      'Financial due diligence is an independent review of a target business’s historical financial performance, quality of earnings, net working capital requirements, indebtedness, and contingent tax or regulatory exposures prior to an investment, acquisition, or restructuring.',
+      'Fees are based on the agreed scope of work, volume of accounting entries or returns, regulatory complexity, and statutory reporting timelines. Fee terms and deliverables are documented in an engagement letter before work begins.',
   },
   {
     id: 'faq-initiate',
-    question: 'How can a business initiate an engagement?',
+    question: 'What happens after submitting an online enquiry or consultation request?',
     answer:
-      'Prospective engagements begin with an introductory conversation to understand the entity’s structure, statutory timelines, and scope requirements, followed by independence checks and the issuance of a formal engagement letter defining scope, responsibilities, and deliverables.',
-  },
-  {
-    id: 'faq-consultation-info',
-    question: 'What information is generally required for an initial consultation?',
-    answer:
-      'An initial discussion generally requires only high-level context such as the nature of the entity (company, LLP, partnership, or individual), industry sector, relevant financial year or transaction timeline, and the specific compliance or advisory areas under consideration. Confidential financial records should only be shared after formal onboarding.',
+      'Enquiries are reviewed by the relevant engagement partner once active delivery is enabled, and an introductory call is arranged to confirm the scope, conflict-of-interest checks, and required documentation. Submitting an online form does not create a client-practitioner relationship.',
   },
 ];
 
@@ -95,7 +89,7 @@ export const FaqSection: React.FC = () => {
                   <path d="M48 24 L156 56 L256 88" stroke="#9E7E43" strokeOpacity="0.6" strokeWidth="1.2" />
                 </svg>
                 <p className="mt-2 font-mono-tech text-[10px] text-[#525866]">
-                  SCOPE CLARITY · INDEPENDENCE · ENGAGEMENT CHARTER
+                  PRACTICE SCOPE · DOCUMENTATION · FEES · ENGAGEMENT STEPS
                 </p>
               </div>
             </FadeUp>

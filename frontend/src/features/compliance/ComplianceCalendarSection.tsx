@@ -127,7 +127,7 @@ export const ComplianceCalendarSection: React.FC<ComplianceCalendarSectionProps>
         <div className="bg-[#090D16] text-white p-4 sm:p-5 mb-4 flex flex-wrap items-center justify-between gap-4 border border-[#090D16]">
           <div className="space-y-1">
             <span className="font-mono-tech text-[#9E7E43] block">
-              PERIOD TIMELINE · SELECT REFERENCE WINDOW
+              FILTER BY REFERENCE MONTH
             </span>
             <p className="text-[12.5px] text-white/70">
               Showing {filteredItems.length} of {items.length} statutory &amp; compliance entries

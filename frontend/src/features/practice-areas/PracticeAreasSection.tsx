@@ -29,15 +29,15 @@ export const PracticeAreasSection: React.FC<PracticeAreasSectionProps> = ({
           <div className="lg:col-span-7">
             <RevealText
               variant="word"
-              text="Core Chartered Accountancy & Advisory Services"
+              text="Audit, Tax, Valuation & Corporate Compliance"
               className="font-display font-semibold text-[34px] sm:text-[46px] text-[#090D16] leading-[1.06]"
             />
           </div>
           <FadeUp y={16} delay={0.1} className="lg:col-span-5">
             <p className="text-[15px] text-[#525866] leading-relaxed">
-              Four distinct service verticals spanning statutory audit, direct and indirect tax,
-              valuation, and regulatory compliance. Select any vertical to inspect scope,
-              deliverables, and applicable statutory standards.
+              Core Chartered Accountancy practices covering statutory audits, direct and indirect
+              tax filings, transaction diligence, and MCA/FEMA compliance. Select any area to read
+              the detailed scope and deliverables.
             </p>
           </FadeUp>
         </div>
@@ -123,7 +123,7 @@ export const PracticeAreasSection: React.FC<PracticeAreasSectionProps> = ({
 
                     <div className="pt-4 flex flex-wrap items-center justify-between gap-4 border-t border-[#E2E4E9]">
                       <span className="text-[12px] text-[#525866]">
-                        Governed by formal engagement charter
+                        Scope confirmed by written engagement letter
                       </span>
                       <button
                         type="button"

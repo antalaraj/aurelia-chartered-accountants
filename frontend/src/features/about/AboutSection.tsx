@@ -16,34 +16,34 @@ interface AboutSectionProps {
   firmConfig: FirmPublicConfig;
 }
 
-const EVOLUTION_COLUMNS = [
+const PRACTICE_STANDARDS = [
   {
     index: '01',
-    phase: 'Foundation',
-    title: 'Statutory Audit & Direct Tax',
+    area: 'Scope',
+    title: 'Clear Engagement Letters',
     detail:
-      'Built around statutory audit independence, tax compliance rigour, and clear financial statement discipline.',
+      'Every assignment starts with a written scope setting out statutory obligations, management responsibilities, and deliverables.',
   },
   {
     index: '02',
-    phase: 'Controls & Tax',
-    title: 'Internal Audit & GST Governance',
+    area: 'Documentation',
+    title: 'Structured Working Papers',
     detail:
-      'Extended into risk-based internal controls, Ind AS reporting opinions, and multi-state GST reconciliation.',
+      'Audit evidence, tax workings, and reconciliations are indexed to ledger schedules and supporting records before conclusions are drawn.',
   },
   {
     index: '03',
-    phase: 'Advisory',
-    title: 'Transaction, Valuation & FEMA',
+    area: 'Statutory Focus',
+    title: 'Reconciliation Against Portals',
     detail:
-      'Integrated financial due diligence, regulatory valuation standards, Virtual CFO reporting, and RBI / MCA compliance.',
+      'Accounting records are cross-checked against GST returns, Form 26AS, AIS, and ROC filings to address discrepancies early.',
   },
   {
     index: '04',
-    phase: 'Coordination',
-    title: 'Structured Mandate Delivery',
+    area: 'Communication',
+    title: 'Practical Issue Reporting',
     detail:
-      'Consistent review standards supporting closely held entities, corporate boards, and multi-unit operations across India.',
+      'Management teams and partners receive plain summaries of accounting, tax, or control matters needing timely attention.',
   },
 ];
 
@@ -75,7 +75,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ firmConfig }) => {
 
   const confirmedOffices = firmConfig.officesConfirmed
     ? firmConfig.offices.map((o) => o.city).join(', ')
-    : 'India Statutory Frameworks';
+    : 'Companies Act, Income-tax Act & GST';
 
   return (
     <section
@@ -83,41 +83,43 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ firmConfig }) => {
       className="py-20 sm:py-28 bg-white border-b border-[#E2E4E9] overflow-x-clip"
     >
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 space-y-20">
-        {/* Two-column asymmetric editorial introduction */}
+        {/* Two-column firm overview */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           <div className="lg:col-span-6 space-y-6">
-            <SectionTransition index="02" label="WHO WE ARE" variant="eyebrow" />
+            <SectionTransition index="02" label="ABOUT THE FIRM" variant="eyebrow" />
 
             <RevealText
               variant="word"
-              text="A Disciplined Practice. Clear Statutory Perspective."
+              text="About Aurelia & Co."
               className="font-display font-semibold text-[34px] sm:text-[46px] text-[#090D16] leading-[1.06] tracking-[-0.035em]"
             />
 
             <div className="space-y-4 text-[15.5px] text-[#525866] leading-[1.74] max-w-xl">
               <LineReveal delay={0.05}>
                 <p>
-                  Aurelia &amp; Co. is a Chartered Accountancy practice serving companies,
-                  partnerships, and business owners across{' '}
+                  Aurelia &amp; Co. is an Indian Chartered Accountancy firm working with corporate
+                  entities, LLPs, partnership firms, and individual taxpayers. Our day-to-day work
+                  covers{' '}
                   <strong className="font-medium text-[#090D16]">
-                    audit and assurance, direct and indirect taxation, financial due diligence, and
-                    corporate compliance
+                    financial audits, tax return preparation and representation, due diligence, and
+                    regulatory compliance filings
                   </strong>
                   .
                 </p>
               </LineReveal>
               <LineReveal delay={0.14}>
                 <p>
-                  Each assignment begins with a clear definition of statutory scope, careful
-                  examination of underlying accounting records, and timely working-paper review—so
-                  management receives dependable reporting rather than last-minute filings.
+                  Rather than treating compliance as an isolated year-end task, we review ledgers,
+                  tax credits, and statutory registers on a structured schedule. Clients work
+                  directly with the engagement team and supervising Chartered Accountant so queries
+                  are addressed clearly.
                 </p>
               </LineReveal>
               <LineReveal delay={0.22}>
                 <p>
-                  Professional independence, client confidentiality, and adherence to the Code of
-                  Ethics of the Institute of Chartered Accountants of India (ICAI) guide every
-                  matter we undertake.
+                  All professional work is conducted in accordance with the auditing standards,
+                  confidentiality rules, and Code of Ethics prescribed by the Institute of
+                  Chartered Accountants of India (ICAI).
                 </p>
               </LineReveal>
             </div>
@@ -135,22 +137,22 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ firmConfig }) => {
                   </div>
                 ) : (
                   <div>
-                    <span className="font-mono-tech text-[#525866] block">GOVERNANCE</span>
+                    <span className="font-mono-tech text-[#525866] block">PROFESSIONAL BODY</span>
                     <p className="mt-1 text-[14px] font-medium text-[#090D16]">
-                      ICAI Code of Ethics
+                      ICAI Standards &amp; Ethics
                     </p>
                   </div>
                 )}
                 <div>
                   <span className="font-mono-tech text-[#525866] block">
-                    {firmConfig.officesConfirmed ? 'CONFIRMED OFFICES' : 'JURISDICTION'}
+                    {firmConfig.officesConfirmed ? 'CONFIRMED OFFICES' : 'APPLICABLE LAWS'}
                   </span>
                   <p className="mt-1 text-[14px] font-medium text-[#090D16]">{confirmedOffices}</p>
                 </div>
                 <div>
-                  <span className="font-mono-tech text-[#525866] block">FOCUS</span>
+                  <span className="font-mono-tech text-[#525866] block">CLIENT PROFILE</span>
                   <p className="mt-1 text-[14px] font-medium text-[#090D16]">
-                    Assurance, Tax &amp; Advisory
+                    Companies, LLPs &amp; Individuals
                   </p>
                 </div>
               </div>
@@ -162,19 +164,18 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ firmConfig }) => {
           </div>
         </div>
 
-        {/* Open Architectural Ledger Continuum (Zero Repetitive Box Cards) */}
+        {/* Working Standards Strip (Factual practice discipline without invented history) */}
         <div className="pt-14 border-t border-[#E2E4E9]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10">
             <FadeUp y={16} className="lg:col-span-7">
-              <span className="font-mono-tech text-[#9E7E43]">PRACTICE ARCHITECTURE</span>
+              <span className="font-mono-tech text-[#9E7E43]">WORKING STANDARDS</span>
               <h3 className="mt-2 font-display font-semibold text-[28px] sm:text-[34px] text-[#090D16]">
-                Multi-Disciplinary Practice Evolution
+                How Engagements Are Organised
               </h3>
             </FadeUp>
             <FadeUp y={16} delay={0.1} className="lg:col-span-5">
               <p className="text-[14px] text-[#525866] leading-relaxed">
-                A coordinated progression across statutory assurance, direct and indirect taxation,
-                valuation, and regulatory advisory.
+                Consistent procedures followed across audit, tax, and compliance assignments.
               </p>
             </FadeUp>
           </div>
@@ -191,7 +192,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ firmConfig }) => {
             />
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#E2E4E9]">
-              {EVOLUTION_COLUMNS.map((step, idx) => (
+              {PRACTICE_STANDARDS.map((step, idx) => (
                 <FadeUp
                   key={step.index}
                   y={16}
@@ -200,7 +201,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ firmConfig }) => {
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-mono-tech text-[#9E7E43]">
-                      {step.index} // {step.phase.toUpperCase()}
+                      {step.index} · {step.area.toUpperCase()}
                     </span>
                     <span
                       aria-hidden="true"

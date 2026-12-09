@@ -21,51 +21,51 @@ interface MethodologyPhase {
 const PHASES: MethodologyPhase[] = [
   {
     number: '01',
-    title: 'Risk & Control Architecture',
+    title: 'Audit Planning & Control Review',
     description:
-      'Establish materiality benchmarks, map entity-level governance controls, and identify statutory exposure points across accounting and operational workflows.',
+      'Set materiality benchmarks, understand key accounting workflows, and note statutory reporting or tax risks before fieldwork begins.',
     activities: [
-      'Entity scoping & regulatory applicability matrix',
-      'Walkthroughs of revenue, procurement & treasury controls',
-      'IFCoFR & tax risk register calibration',
+      'Entity scoping and Companies Act / Tax Audit applicability check',
+      'Walkthroughs of revenue, purchasing, payroll, and bank controls',
+      'Review of prior audit qualifications and pending tax matters',
     ],
-    deliverable: 'Engagement Charter & Risk Control Matrix (RCM)',
+    deliverable: 'Engagement Plan & Risk Control Summary',
   },
   {
     number: '02',
-    title: 'Substantive Verification',
+    title: 'Vouching, Ledger & Balance Verification',
     description:
-      'Execute ledger-level analytical procedures, third-party balance confirmations, and sampling across high-value balances and cut-off periods.',
+      'Carry out ledger scrutiny, sample vouching of supporting invoices, and independent third-party bank and balance confirmations.',
     activities: [
-      'Trial balance tie-out & journal entry review',
-      'Debtors, creditors & bank confirmation reconciliation',
-      'Ind AS / AS accounting policy & estimate testing',
+      'Trial balance tie-out and period-end journal entry verification',
+      'Bank, debtor, creditor, and inventory balance confirmations',
+      'Review of AS / Ind AS accounting policies and provisions',
     ],
-    deliverable: 'Audit Workpapers & Variance Pack',
+    deliverable: 'Indexed Audit Working Papers',
   },
   {
     number: '03',
-    title: 'Regulatory & Tax Reconciliation',
+    title: 'Tax & Statutory Portal Reconciliation',
     description:
-      'Cross-verify books of account against GST portals, Form 26AS/AIS, TDS statements, MCA registers, and cross-border FEMA filings.',
+      'Compare books of account against GST returns, Form 26AS/AIS, TDS quarterly statements, and MCA statutory registers.',
     activities: [
-      'GSTR-2B vs. purchase register ITC eligibility check',
-      'Direct tax computation & deferred tax schedule review',
-      'ROC / FEMA event-based filing completeness check',
+      'GSTR-2B vs. purchase register input credit verification',
+      'Direct tax computation, advance tax, and deferred tax working review',
+      'ROC event-based filing and FEMA register check',
     ],
-    deliverable: 'Multi-Portal Reconciliation & Compliance Dossier',
+    deliverable: 'Reconciliation Schedule & Compliance Summary',
   },
   {
     number: '04',
-    title: 'Partner Sign-Off & Reporting',
+    title: 'Partner Quality Review & Reporting',
     description:
-      'Conclude with independent partner-level quality review, management letter remediation tracking, and structured board or audit committee reporting.',
+      'Complete supervising partner review of working papers, discuss audit or control findings with management, and issue final signed reports.',
     activities: [
-      'Engagement Quality Control Review (EQCR) checkpoint',
-      'Management observation debrief & timeline sign-off',
-      'Archival of final signed reports & statutory packs',
+      'Partner review of key judgments and working papers',
+      'Management discussion on internal control observations',
+      'Issuance of signed statutory reports and file archival',
     ],
-    deliverable: 'Final Signed Report & Governance Summary',
+    deliverable: 'Signed Auditor Report & Management Letter',
   },
 ];
 
@@ -176,14 +176,14 @@ export const MethodologySection: React.FC = () => {
           <div className="lg:col-span-5 lg:sticky lg:top-24">
             <RevealText
               variant="word"
-              text="Technical Rigour Across Review Stages"
+              text="Audit Quality Across Review Stages"
               className="font-display font-semibold text-[30px] sm:text-[40px] text-white leading-[1.08]"
             />
 
             <FadeUp y={14} delay={0.1}>
               <p className="mt-3.5 text-[14.5px] text-white/70 leading-relaxed max-w-md">
-                Our assurance methodology integrates planning, risk assessment, audit evidence,
-                evaluation, reporting, and partner review into four structured stages.
+                Audit and assurance engagements move from scoping and control checks through ledger
+                verification, tax reconciliations, and final partner review.
               </p>
             </FadeUp>
 

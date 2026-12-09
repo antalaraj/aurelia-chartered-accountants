@@ -66,7 +66,7 @@ export const DEFAULT_FIRM_CONFIG: FirmPublicConfig = {
   ],
   leadershipPublished: false,
   leadershipGovernanceNote:
-    'Individual partner names, ICAI fellowship or associate membership particulars, and photographs are withheld from public display until formally confirmed by the firm.',
+    'Partner profiles, ICAI membership particulars, and photographs will be published once formally authorised by the firm. Active assignments are supervised directly by the firm’s engagement partners.',
   practiceVerticalLeads: [
     {
       id: 'lead-assurance',

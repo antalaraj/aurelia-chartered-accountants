@@ -4,19 +4,19 @@
     "index": "01",
     "code": "01 // AUDIT & ASSURANCE",
     "title": "Audit & Assurance",
-    "tagline": "Independent examination of financial statements, internal control evaluation, and accounting standards advisory.",
+    "tagline": "Statutory audits, internal audits, tax audits, and financial statement compliance under Indian standards.",
     "services": [
       "Statutory Audit",
       "Internal Audit",
       "Tax Audit",
       "Ind AS & Accounting Advisory"
     ],
-    "overview": "We carry out independent statutory audits, risk-focused internal control reviews, and tax audits to support reliable financial reporting. Each engagement examines underlying books of account, verifies statutory disclosures, and provides management and boards with documented observations.",
+    "overview": "Statutory audits under the Companies Act, 2013, internal audits, and tax audits require systematic examination of accounting books and supporting documents. We review trial balances, internal controls, and financial statement disclosures to express an independent audit opinion and share practical observations with management.",
     "scopeOfWork": [
-      "Statutory audit under the Companies Act, 2013, including CARO 2020 reporting and assessment of Internal Financial Controls over Financial Reporting (IFCoFR).",
-      "Internal audit reviews examining operational controls across procurement, sales, inventory, and treasury processes.",
-      "Tax audit under the Income-tax Act, 2025, covering verification of books, tax schedules, and statutory reporting clauses.",
-      "Accounting advisory on Accounting Standards (AS) and Ind AS implementation, including revenue recognition, leases, and consolidation."
+      "Statutory audit of companies under the Companies Act, 2013, including CARO 2020 clauses and Internal Financial Controls over Financial Reporting (IFCoFR).",
+      "Internal audit reviews of operational processes including procurement, billing, inventory control, and cash approvals.",
+      "Tax audit under the Income-tax Act, 2025, examining tax adjustments, disallowances, and statutory schedules.",
+      "Technical assistance on Accounting Standards (AS) and Ind AS transitions covering revenue recognition, leases, and financial disclosures."
     ],
     "applicableLawsAndStandards": [
       "Companies Act, 2013 & CARO 2020",
@@ -27,80 +27,80 @@
     "typicalDeliverables": [
       "Independent Auditor's Report & IFCoFR Report",
       "Management Letter on Internal Control Observations",
-      "Audit Committee Summary Presentation",
-      "Technical Accounting Position Memoranda"
+      "Audit Committee Discussion Summary",
+      "Accounting Standard Working Notes"
     ],
     "engagementProcess": [
-      "Engagement scoping, materiality assessment, and risk review",
-      "Walkthroughs and testing of key internal controls",
-      "Substantive ledger verification and balance confirmations",
-      "Partner review, working paper documentation, and reporting"
+      "Scoping, materiality determination, and review of prior audit files",
+      "Process walkthroughs and testing of key accounting controls",
+      "Vouching, ledger scrutiny, and balance confirmations",
+      "Partner review, working paper completion, and audit reporting"
     ],
     "relatedPracticeIds": [
       "direct-indirect-tax",
       "corporate-fema"
     ],
-    "disclaimer": "General overview for informational reference. Assurance engagements are governed by formal engagement letters, ICAI independence rules, and applicable auditing standards."
+    "disclaimer": "General service overview. An audit provides reasonable assurance based on audit evidence obtained and is governed by a formal engagement letter and ICAI auditing standards."
   },
   {
     "id": "direct-indirect-tax",
     "index": "02",
     "code": "02 // DIRECT & INDIRECT TAX",
     "title": "Direct & Indirect Tax",
-    "tagline": "Income-tax compliance, cross-border withholding advisory, and GST administration and representation.",
+    "tagline": "Income-tax return preparation, TDS reconciliation, cross-border withholding, and GST compliance.",
     "services": [
-      "Corporate & Direct Taxation",
-      "International Tax & Withholding",
-      "GST Compliance & Reconciliations",
-      "Assessment & Notice Representation"
+      "Corporate & Individual Income Tax",
+      "Cross-Border Tax & Form 15CA/15CB",
+      "GST Returns & ITC Reconciliation",
+      "Assessment & Notice Replies"
     ],
-    "overview": "We assist companies, partnerships, and non-resident entities with Indian income-tax compliance under the Income-tax Act, 2025 and Goods and Services Tax (GST) administration. Work focuses on accurate computation, reconciliation between accounting ledgers and tax portals, and structured documentation for assessments.",
+    "overview": "Businesses and individual taxpayers face recurring filing, withholding, and portal-reconciliation obligations under the Income-tax Act, 2025 and GST legislation. We handle tax computations, advance tax reviews, foreign remittance certifications, monthly GST matching, and written responses to departmental notices.",
     "scopeOfWork": [
-      "Preparation and review of corporate and non-corporate tax computations, advance tax estimates, deferred tax schedules, and annual income-tax returns.",
-      "Review of cross-border remittances for withholding tax obligations, Double Taxation Avoidance Agreement (DTAA) eligibility, Form 15CA/15CB certifications, and transfer pricing documentation.",
-      "Monthly and annual GST reconciliations covering GSTR-1, GSTR-2B, GSTR-3B, and GSTR-9 / 9C input tax credit verification.",
-      "Drafting factual submissions and supporting schedules for GST scrutiny intimations, income-tax assessments, and appellate proceedings."
+      "Tax computations, advance tax estimates, deferred tax schedules, and income-tax return filings for companies, LLPs, partnerships, and individuals.",
+      "Withholding tax opinions on foreign remittances, Double Taxation Avoidance Agreement (DTAA) checks, and Form 15CA/15CB certifications.",
+      "Monthly and annual GST filings (GSTR-1, GSTR-3B, GSTR-9 / 9C) alongside GSTR-2B input tax credit reconciliation against purchase registers.",
+      "Preparation of factual submissions and reconciliation statements for GST scrutiny notices and income-tax assessment proceedings."
     ],
     "applicableLawsAndStandards": [
       "Income-tax Act, 2025 & Finance Act, 2026",
       "CGST / SGST / IGST Acts & Rules",
       "Applicable Double Taxation Avoidance Agreements (DTAAs)",
-      "Indian Transfer Pricing Regulations"
+      "Indian Transfer Pricing Rules"
     ],
     "typicalDeliverables": [
-      "Annual Tax Computation & Advance Tax Schedule",
-      "Withholding Tax & DTAA Position Note",
-      "Monthly ITC Reconciliation & GST Compliance Summary",
-      "Written Submissions for Scrutiny & Assessment Notices"
+      "Annual Tax Computation & Advance Tax Working",
+      "Withholding Tax & Form 15CB Documentation",
+      "Monthly GSTR-2B vs. Purchase Register Reconciliation",
+      "Written Submissions for Assessment & Scrutiny Notices"
     ],
     "engagementProcess": [
-      "Review of prior tax returns and open compliance positions",
-      "Transaction-level taxability and credit classification review",
-      "Pre-filing reconciliation across books, Form 26AS/AIS, and GST portals",
-      "Documentation compilation and representation under formal authority"
+      "Review of past returns, TRACES credits, and open proceedings",
+      "Classification of income, expenses, and GST taxability",
+      "Reconciliation between books, Form 26AS/AIS, and GST portals",
+      "Preparation of return filings or assessment responses under written authority"
     ],
     "relatedPracticeIds": [
       "audit-assurance",
       "transaction-valuation"
     ],
-    "disclaimer": "General tax practice information. Tax outcomes depend on specific facts, supporting evidence, and prevailing statutory notifications."
+    "disclaimer": "General tax practice information. Outcomes depend on transaction facts, supporting documents, and prevailing statutory notifications."
   },
   {
     "id": "transaction-valuation",
     "index": "03",
     "code": "03 // TRANSACTION & VALUATION",
     "title": "Transaction & Valuation",
-    "tagline": "Financial due diligence, valuation advisory, and management reporting oversight.",
+    "tagline": "Financial due diligence, MIS reporting support, and valuation advisory within statutory rules.",
     "services": [
       "Financial Due Diligence",
       "Valuation Advisory",
-      "Management Accounting & CFO Support"
+      "Management Accounting & Budgeting"
     ],
-    "overview": "We support promoters, corporate boards, and investors during equity raises, acquisitions, and restructurings through independent financial examination and cashflow analysis. The objective is to give decision-makers clear visibility into historical earnings quality, working capital movements, and financial commitments.",
+    "overview": "Prior to an investment, business sale, or debt restructuring, promoters and investors rely on verified numbers rather than unadjusted management accounts. We examine historical earnings, working capital swings, and off-balance-sheet liabilities, alongside ongoing monthly MIS reporting and valuation analysis.",
     "scopeOfWork": [
-      "Buy-side and sell-side financial due diligence examining historical earnings adjustments, working capital trends, indebtedness, and contingent exposures.",
-      "Business and share valuation analysis using discounted cash flow and market multiple methodologies for commercial planning and transaction evaluation.",
-      "Ongoing financial oversight covering monthly MIS packs, rolling cashflow forecasts, budgeting, and banking covenant monitoring."
+      "Buy-side and sell-side financial due diligence reviewing revenue recognition, one-off items, working capital seasonality, and pending tax or statutory dues.",
+      "Financial modelling and commercial valuation analysis using discounted cash flow and comparable multiple methods.",
+      "Monthly management reporting covering budget-to-actual variance tracking, receivables ageing, and cashflow planning."
     ],
     "applicableLawsAndStandards": [
       "ICAI Valuation Standards (2018)",
@@ -109,38 +109,38 @@
       "Income-tax Valuation Rules"
     ],
     "typicalDeliverables": [
-      "Financial Due Diligence Observations Report",
-      "Financial Model & Valuation Sensitivity Schedules",
-      "Monthly Management Information & Variance Pack",
-      "Pre-Diligence Financial Documentation Checklist"
+      "Financial Due Diligence Findings Report",
+      "Financial Model & Cashflow Projections",
+      "Monthly MIS & Budget Variance Pack",
+      "Data Room Document Readiness Checklist"
     ],
     "engagementProcess": [
-      "Confidentiality undertaking, scope definition, and information request",
-      "Examination of historical financial statements and management interviews",
-      "Financial normalisation, working capital review, and sensitivity modelling",
-      "Summary walkthrough of findings with management or investors"
+      "Non-disclosure agreement, scope confirmation, and data request list",
+      "Review of audited accounts, bank statements, and management schedules",
+      "Adjustment analysis for non-recurring items and working capital",
+      "Summary review with the client or transaction stakeholders"
     ],
     "relatedPracticeIds": [
       "corporate-fema",
       "direct-indirect-tax"
     ],
-    "disclaimer": "Informational overview only. Statutory valuations under the Companies Act, 2013 or FEMA are undertaken strictly by eligible Registered Valuers or prescribed intermediaries where required by law."
+    "disclaimer": "General service description. Statutory valuations under the Companies Act, 2013 or FEMA are issued strictly by eligible Registered Valuers or prescribed intermediaries where mandated by law."
   },
   {
     "id": "corporate-fema",
     "index": "04 // CORPORATE & FEMA",
     "title": "Corporate & FEMA",
-    "tagline": "MCA/ROC statutory filings, entity structure evaluations, and RBI FEMA reporting compliance.",
+    "tagline": "MCA/ROC annual filings, entity structure comparisons, and RBI FEMA reporting.",
     "services": [
-      "MCA / ROC Compliance Filings",
+      "MCA / ROC Statutory Filings",
       "Entity Structure Evaluation",
-      "RBI / FEMA Reporting"
+      "RBI / FEMA Compliance & Reporting"
     ],
-    "overview": "We assist Indian companies, LLPs, and wholly-owned subsidiaries in meeting statutory filing requirements with the Ministry of Corporate Affairs (MCA) and reporting obligations under the Foreign Exchange Management Act (FEMA). Clear procedural sequencing helps businesses maintain accurate statutory registers and avoid late filing penalties.",
+    "overview": "Companies, LLPs, and entities receiving overseas investment must keep statutory registers current and submit event-based filings on time. We handle routine MCA forms, entity setup comparisons, and foreign exchange reporting on the RBI FIRMS portal.",
     "scopeOfWork": [
-      "Preparation and filing of annual MCA forms (AOC-4, MGT-7/7A), director KYC, charge filings, and maintenance of statutory registers.",
-      "Comparative evaluation of business structures (private limited company, LLP, or Indian subsidiary) from a tax and regulatory compliance perspective.",
-      "Reporting on the RBI FIRMS portal (including Form FC-GPR and FC-TRS), annual Foreign Liabilities and Assets (FLA) returns, and inbound/outbound compliance reviews."
+      "Annual MCA filings (AOC-4, MGT-7/7A), Form 8 and Form 11 for LLPs, DIR-3 KYC, charge filings, and statutory register updates.",
+      "Tax and compliance comparison when choosing between a private limited company, LLP, partnership firm, or Indian subsidiary.",
+      "RBI FIRMS portal reporting including Form FC-GPR and FC-TRS, annual Foreign Liabilities and Assets (FLA) returns, and AD Bank documentation reviews."
     ],
     "applicableLawsAndStandards": [
       "Companies Act, 2013 & MCA V3 Rules",
@@ -149,21 +149,21 @@
       "Limited Liability Partnership Act, 2008"
     ],
     "typicalDeliverables": [
-      "Annual MCA / ROC Compliance Tracker",
-      "Comparative Entity Structuring Note",
-      "RBI FIRMS / FLA Filing Acknowledgement Pack",
-      "Pre-Filing Register & Documentation Review"
+      "Annual MCA / ROC Compliance Calendar",
+      "Entity Structure & Tax Comparison Note",
+      "RBI FIRMS / FLA Filing Acknowledgements",
+      "Statutory Register & Shareholding Review Note"
     ],
     "engagementProcess": [
-      "Review of statutory registers, shareholding records, and remittance advices",
-      "Mapping applicable MCA and RBI filing timelines",
-      "Form preparation, external certification coordination, and portal submission",
-      "Updating statutory registers and archiving acknowledgements"
+      "Verification of COI, MOA/AOA, statutory registers, and bank FIRC advices",
+      "Mapping applicable ROC and RBI deadlines",
+      "Preparation and verification of forms and supporting attachments",
+      "Portal filing, acknowledgement tracking, and record retention"
     ],
     "relatedPracticeIds": [
       "transaction-valuation",
       "audit-assurance"
     ],
-    "disclaimer": "General corporate and FEMA compliance overview. Applicable RBI Master Directions, AD Bank procedures, and MCA circulars should be verified prior to each filing."
+    "disclaimer": "General compliance summary. Filing applicability and timelines depend on entity classification and prevailing MCA and RBI directions."
   }
 ]

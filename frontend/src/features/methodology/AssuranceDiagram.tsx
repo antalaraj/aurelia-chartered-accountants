@@ -34,10 +34,10 @@ export const AssuranceDiagram: React.FC<AssuranceDiagramProps> = ({
     <div className="mt-6 border border-white/15 bg-[#0D1320] p-4 max-w-[400px]">
       <div className="flex items-center justify-between pb-2.5 mb-2 border-b border-white/10">
         <span className="font-mono-tech text-[10px] text-[#9E7E43]">
-          ASSURANCE PROCESS ENGINE
+          AUDIT &amp; REVIEW CYCLE
         </span>
         <span className="font-mono-tech text-[10px] text-[#10B981]">
-          PHASE 0{activePhase + 1} / 04
+          STAGE 0{activePhase + 1} / 04
         </span>
       </div>
 

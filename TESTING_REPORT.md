@@ -4,7 +4,7 @@
 
 - **Command:** `.\.venv\Scripts\python.exe -m pytest -v` (in `backend/`)
 - **Environment:** Python 3.13.14, FastAPI 0.115.6, Pydantic 2.10.4, Pytest 8.3.4
-- **Result:** **20 passed in 0.84s** (0 failed)
+- **Result:** **20 passed in 0.82s** (0 failed, 1 warning)
 
 ### Covered Test Cases
 - `tests/test_api.py` (15 tests):
@@ -34,11 +34,11 @@
 
 - **TypeScript Strict Check (`tsc -b`):** **Passed (0 errors)**
 - **ESLint (`eslint .`):** **Passed (0 errors, 0 warnings)**
-- **Vitest Suite (`vitest.mjs run`):** **2 test files, 10 passed (0 failed)** in 30.19s
+- **Vitest Suite (`vitest.mjs run`):** **2 test files, 10 passed (0 failed)** in 38.78s
   - `src/test/taxCalculator.test.ts` (4 tests): verified local FY 2026–27 slab logic, marginal relief, non-resident rules, and Old vs New comparison
-  - `src/test/App.test.tsx` (6 tests): verified custom SVG compositions, hidden unverified partner names and unconfirmed office cities (`Mumbai, Maharashtra`), interactive Values switcher, Sector & Regulatory Context heading, Practice Area slide-over sheet, Compliance filtering, FAQ accordion, honest Contact & Consultation errors when unavailable, Engagement Readiness Preview checklist, and Global Search
-- **Production Build (`vite.js build`):** **Passed in 13.07s**
-  - Output: `dist/index.html` (2.08 kB), `dist/assets/index-CZspaKV9.css` (49.56 kB), `dist/assets/icons-B3lU07Nk.js` (12.98 kB), `dist/assets/motion-BSNCze2e.js` (254.32 kB), `dist/assets/charts-Dvgwrpmy.js` (387.88 kB), `dist/assets/index-DU2h7M-V.js` (437.45 kB)
+  - `src/test/App.test.tsx` (6 tests): verified custom SVG compositions, hidden unverified partner names and unconfirmed office cities (`Mumbai, Maharashtra`), interactive Values switcher (`Technical Competence`), `About Aurelia & Co.` heading, Practice Area slide-over sheet, Compliance filtering, FAQ accordion, honest Contact & Consultation errors when unavailable, Engagement Readiness Preview checklist, and Global Search
+- **Production Build (`vite.js build`):** **Passed in 17.73s**
+  - Output: `dist/index.html` (2.08 kB), `dist/assets/index-COtH-wos.css` (49.56 kB), `dist/assets/icons-B3lU07Nk.js` (12.98 kB), `dist/assets/motion-BSNCze2e.js` (254.32 kB), `dist/assets/charts-Dvgwrpmy.js` (387.88 kB), `dist/assets/index-Cw70B_hz.js` (435.21 kB)
 
 ### Content & Authenticity Verification Summary
 - Placeholder copy / fake testimonials: None present (verified across JSON datasets & UI components)

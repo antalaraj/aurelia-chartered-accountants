@@ -11,59 +11,59 @@ gsap.registerPlugin(ScrollTrigger);
 const LIFECYCLE_STAGES = [
   {
     step: '01',
-    horizon: 'Formation',
-    title: 'Business Establishment',
+    tag: 'Setup',
+    title: 'Incorporation & Registrations',
     detail:
-      'Entity structure evaluations across private companies, LLPs, and subsidiaries, alongside initial MCA and tax registrations.',
+      'Selecting an entity form (company, LLP, or partnership) alongside PAN, TAN, GST, and initial MCA filings.',
   },
   {
     step: '02',
-    horizon: 'Controls',
-    title: 'Financial Reporting',
+    tag: 'Accounts',
+    title: 'Bookkeeping & Financial Reporting',
     detail:
-      'Alignment of chart of accounts, AS / Ind AS accounting policies, and monthly management reporting packs.',
+      'Setting up the chart of accounts, AS or Ind AS accounting policies, and monthly financial close checklists.',
   },
   {
     step: '03',
-    horizon: 'Assurance',
-    title: 'Statutory Audit Requirements',
+    tag: 'Audit',
+    title: 'Annual Statutory & Tax Audits',
     detail:
-      'Independent audit examinations under the Companies Act, 2013, CARO reporting, and IFCoFR control assessments.',
+      'Year-end financial statement examinations under the Companies Act, 2013 and tax audits where turnover limits apply.',
   },
   {
     step: '04',
-    horizon: 'Compliance',
-    title: 'Tax Compliance',
+    tag: 'Tax Filings',
+    title: 'Periodic Tax & GST Returns',
     detail:
-      'Corporate tax computations, advance tax projections, TDS return filings, and monthly/annual GST reconciliations.',
+      'Quarterly TDS returns, advance tax instalments, monthly GSTR-1/3B filings, and annual return reconciliations.',
   },
   {
     step: '05',
-    horizon: 'Evolution',
-    title: 'Corporate Restructuring',
+    tag: 'Restructuring',
+    title: 'Capital Changes & Restructuring',
     detail:
-      'Accounting, valuation, and regulatory compliance support during capital reorganisations, amalgamations, or entity transitions.',
+      'Accounting, tax evaluation, and ROC filings when issuing shares, onboarding investors, or reorganising business units.',
   },
   {
     step: '06',
-    horizon: 'Transactions',
-    title: 'Financial Due Diligence',
+    tag: 'Diligence',
+    title: 'Transaction Due Diligence',
     detail:
-      'Historical earnings normalisation, working capital analysis, and diligence readiness during investment or acquisition processes.',
+      'Verification of historical earnings, receivables, and tax contingencies prior to equity investment or acquisition.',
   },
   {
     step: '07',
-    horizon: 'Filings',
-    title: 'Regulatory Obligations',
+    tag: 'FEMA / ROC',
+    title: 'Foreign Exchange & Event Filings',
     detail:
-      'Ongoing MCA / ROC event-based filings and RBI FEMA reporting including FC-GPR, FC-TRS, and annual FLA returns.',
+      'RBI FIRMS reporting (FC-GPR, FC-TRS, annual FLA return) and Companies Act event filings.',
   },
   {
     step: '08',
-    horizon: 'Continuity',
-    title: 'Ongoing Advisory Requirements',
+    tag: 'Ongoing',
+    title: 'Periodic Budgeting & Advisory',
     detail:
-      'Virtual CFO oversight, board pack preparation, budget variance tracking, and periodic governance consultations.',
+      'Quarterly board packs, cashflow forecasting, and ongoing regulatory reviews as business volume changes.',
   },
 ];
 
@@ -116,21 +116,21 @@ export const LifecycleSection: React.FC = () => {
       className="py-20 sm:py-28 bg-white border-b border-[#E2E4E9]"
     >
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <SectionTransition index="08" label="CLIENT RELATIONSHIP" variant="eyebrow" />
+        <SectionTransition index="08" label="BUSINESS STAGES" variant="eyebrow" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-16">
           <div className="lg:col-span-7">
             <RevealText
               variant="word"
-              text="Professional Support Across the Business Lifecycle"
+              text="Compliance & Advisory Across Business Stages"
               className="font-display font-semibold text-[34px] sm:text-[46px] text-[#090D16] leading-[1.06]"
             />
           </div>
           <FadeUp y={16} delay={0.1} className="lg:col-span-5">
             <p className="text-[14.5px] text-[#525866] leading-relaxed">
-              As an enterprise progresses from incorporation to multi-entity governance, regulatory
-              obligations expand in scope. Support is calibrated cleanly to each stage without
-              unnecessary complexity.
+              Statutory, accounting, and tax obligations shift as a business moves from registration
+              to multi-entity operations. Assignments are scoped selectively for whichever stage an
+              organisation is in.
             </p>
           </FadeUp>
         </div>
@@ -188,7 +188,7 @@ export const LifecycleSection: React.FC = () => {
                       >
                         <span className="font-mono-tech text-[#9E7E43]">STAGE {stage.step}</span>
                         <span className="font-mono-tech text-[10px] px-2 py-0.5 bg-[#F7F7F5] border border-[#E2E4E9] text-[#525866]">
-                          {stage.horizon}
+                          {stage.tag}
                         </span>
                       </div>
 

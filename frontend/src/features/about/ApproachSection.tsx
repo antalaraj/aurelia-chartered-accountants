@@ -10,24 +10,24 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface ApproachStage {
   number: string;
-  beat: string;
+  stepName: string;
   title: string;
   description: string;
-  focusPoints: string[];
+  activities: string[];
   renderDiagram: () => React.ReactNode;
 }
 
 const APPROACH_STAGES: ApproachStage[] = [
   {
     number: '01',
-    beat: 'Understand',
-    title: 'Understanding Requirements',
+    stepName: 'Initial Review',
+    title: 'Understanding the Assignment',
     description:
-      'Understand the organisation, its operations, reporting requirements and engagement objectives before defining technical scope.',
-    focusPoints: [
-      'Entity governance structure & industry dynamics',
-      'Statutory deadlines and reporting obligations',
-      'Engagement objectives & independence screening',
+      'Review the client entity type (company, LLP, partnership, or individual), accounting system, prior filings, and specific statutory deadlines.',
+    activities: [
+      'Confirm entity structure and applicable statutory acts',
+      'Check prior-year audit reports or open tax notices',
+      'Carry out conflict and independence screening',
     ],
     renderDiagram: () => (
       <svg viewBox="0 0 220 150" fill="none" className="w-full max-w-[220px] h-auto" aria-hidden="true">
@@ -41,14 +41,14 @@ const APPROACH_STAGES: ApproachStage[] = [
   },
   {
     number: '02',
-    beat: 'Analyse',
-    title: 'Planning & Assessment',
+    stepName: 'Scoping',
+    title: 'Planning & Information Request',
     description:
-      'Define the engagement scope, calibrate risk thresholds, and establish a disciplined execution timeline.',
-    focusPoints: [
-      'Risk identification across accounting and tax streams',
-      'Materiality calibration & sampling design',
-      'Clear engagement letter & milestone charter',
+      'Issue a formal engagement letter and provide the finance team with a clear checklist of trial balances, tax schedules, and bank records needed.',
+    activities: [
+      'Set written terms covering scope and fee basis',
+      'Share document checklist with target dates',
+      'Identify key compliance or valuation checkpoints',
     ],
     renderDiagram: () => (
       <svg viewBox="0 0 220 150" fill="none" className="w-full max-w-[220px] h-auto" aria-hidden="true">
@@ -61,14 +61,14 @@ const APPROACH_STAGES: ApproachStage[] = [
   },
   {
     number: '03',
-    beat: 'Execute & Review',
-    title: 'Execution & Review',
+    stepName: 'Execution',
+    title: 'Verification & Review',
     description:
-      'Carry out substantive and analytical procedures with thorough documentation and senior technical oversight.',
-    focusPoints: [
-      'Workpaper verification against statutory records',
-      'Cross-portal tax & compliance reconciliation',
-      'Layered technical quality review',
+      'Examine books of account, reconcile GST/TDS portals, prepare computations or audit working papers, and complete senior technical review.',
+    activities: [
+      'Reconcile trial balance with Form 26AS, AIS, and GSTR-2B',
+      'Verify high-value transactions and statutory provisions',
+      'Document queries for discussion with client finance staff',
     ],
     renderDiagram: () => (
       <svg viewBox="0 0 220 150" fill="none" className="w-full max-w-[220px] h-auto" aria-hidden="true">
@@ -80,14 +80,14 @@ const APPROACH_STAGES: ApproachStage[] = [
   },
   {
     number: '04',
-    beat: 'Advise & Report',
-    title: 'Communication & Reporting',
+    stepName: 'Reporting',
+    title: 'Sign-Off & Follow-Up',
     description:
-      'Communicate relevant observations, statutory conclusions, and formal deliverables clearly to management and boards.',
-    focusPoints: [
-      'Structured management letter & findings summary',
-      'Signed statutory reports & compliance packs',
-      'Ongoing remedial governance dialogue',
+      'Deliver signed audit reports, filed return acknowledgements, or written advisory notes, and walk management through any open points.',
+    activities: [
+      'Partner review prior to statutory sign-off',
+      'File approved returns and retain portal acknowledgements',
+      'Summarise control or tax observations for the next period',
     ],
     renderDiagram: () => (
       <svg viewBox="0 0 220 150" fill="none" className="w-full max-w-[220px] h-auto" aria-hidden="true">
@@ -139,24 +139,24 @@ export const ApproachSection: React.FC = () => {
           <div className="lg:col-span-7">
             <FadeUp y={10} duration={0.55}>
               <span className="font-mono-tech text-[#9E7E43]">
-                04 // OUR PROFESSIONAL APPROACH
+                04 // WORKING PROCESS
               </span>
             </FadeUp>
             <RevealText
               variant="word"
-              text="How We Approach Every Engagement"
+              text="How Engagements Are Managed"
               className="mt-3 font-display font-semibold text-[34px] sm:text-[46px] text-[#090D16] leading-[1.06]"
             />
           </div>
           <FadeUp y={16} delay={0.1} className="lg:col-span-5">
             <p className="text-[14.5px] text-[#525866] leading-relaxed">
-              While every assignment is tailored to client context, statutory obligations, and scale,
-              our practice follows a disciplined four-beat progression from scoping to reporting.
+              While exact procedures vary by assignment, most audit, tax, and compliance mandates
+              follow four practical stages from initial scoping to sign-off.
             </p>
           </FadeUp>
         </div>
 
-        {/* Continuous Horizontal SVG Pathway Selector */}
+        {/* Interactive Stage Selector */}
         <div className="relative pt-4">
           <svg
             aria-hidden="true"
@@ -187,7 +187,7 @@ export const ApproachSection: React.FC = () => {
                         selected ? 'text-[#9E7E43]' : 'text-[#525866]'
                       }`}
                     >
-                      {stage.number} · {stage.beat.toUpperCase()}
+                      {stage.number} · {stage.stepName.toUpperCase()}
                     </span>
                     <span className="font-display font-medium text-[15px] block mt-0.5">
                       {stage.title}
@@ -205,7 +205,7 @@ export const ApproachSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Split Asymmetric Active Stage Stage + Quick Overview List */}
+        {/* Active Stage Detail + Process Overview */}
         <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#E2E4E9] bg-[#F7F7F5]/45">
           <div className="lg:col-span-7 p-8 sm:p-11 border-b lg:border-b-0 lg:border-r border-[#E2E4E9] bg-white">
             <AnimatePresence mode="wait">
@@ -223,7 +223,7 @@ export const ApproachSection: React.FC = () => {
 
                 <div className="sm:col-span-7 space-y-4">
                   <span className="font-mono-tech text-[#9E7E43]">
-                    STAGE {current.number} — {current.beat.toUpperCase()}
+                    STEP {current.number} — {current.stepName.toUpperCase()}
                   </span>
                   <h3 className="font-display font-semibold text-[26px] sm:text-[30px] text-[#090D16] leading-tight">
                     {current.title}
@@ -232,7 +232,7 @@ export const ApproachSection: React.FC = () => {
                     {current.description}
                   </p>
                   <ul className="space-y-1.5 pt-2 border-t border-[#E2E4E9] text-[13px] text-[#090D16]">
-                    {current.focusPoints.map((pt) => (
+                    {current.activities.map((pt) => (
                       <li key={pt} className="flex items-center gap-2">
                         <span className="w-1.5 h-1.5 bg-[#9E7E43] shrink-0" aria-hidden="true" />
                         <span>{pt}</span>
@@ -246,16 +246,11 @@ export const ApproachSection: React.FC = () => {
 
           <div className="lg:col-span-5 p-7 sm:p-9 flex flex-col justify-between gap-4">
             <FadeUp y={10}>
-              <span className="font-mono-tech text-[#525866]">ENGAGEMENT CONTINUUM</span>
+              <span className="font-mono-tech text-[#525866]">ENGAGEMENT STAGES</span>
             </FadeUp>
             <div className="divide-y divide-[#E2E4E9]">
               {APPROACH_STAGES.map((stage, idx) => (
-                <FadeUp
-                  key={stage.number}
-                  y={14}
-                  delay={idx * 0.06}
-                  className="py-3.5"
-                >
+                <FadeUp key={stage.number} y={14} delay={idx * 0.06} className="py-3.5">
                   <div
                     onClick={() => setActiveStage(idx)}
                     className="cursor-pointer flex items-start gap-3 group"

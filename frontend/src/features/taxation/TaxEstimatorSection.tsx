@@ -319,9 +319,9 @@ export const TaxEstimatorSection: React.FC = () => {
             {/* Proportional Visual Income-vs-Tax Strip */}
             <div className="border border-[#E2E4E9] bg-[#F7F7F5] p-4 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-tech text-[#525866]">
-                <span>LOWER-LIABILITY REGIME ALLOCATION</span>
+                <span>TAX VS. INCOME SHARE (LOWER-LIABILITY REGIME)</span>
                 <span>
-                  NET POST-TAX RETENTION: {netRetentionPct}% · ESTIMATED TAX SHARE: {taxSharePct}%
+                  AFTER ESTIMATED TAX: {netRetentionPct}% · ESTIMATED TAX SHARE: {taxSharePct}%
                 </span>
               </div>
               <div className="w-full h-2.5 bg-white border border-[#E2E4E9] flex overflow-hidden">

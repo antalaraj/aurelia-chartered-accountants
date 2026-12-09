@@ -55,10 +55,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ firmConfig, onJumpTo }
             transition={{ duration: 0.7, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
             className="mt-5 text-[15.5px] sm:text-[16.5px] text-[#525866] max-w-lg leading-[1.68]"
           >
-            Aurelia &amp; Co. is an Indian Chartered Accountancy practice providing statutory and
-            internal audit, direct and indirect taxation, valuation advisory, and corporate
-            regulatory compliance services. Every mandate combines thorough documentation, clear
-            communication, and practical guidance.
+            Aurelia &amp; Co. is a Chartered Accountancy practice advising companies, partnerships,
+            and individual taxpayers on statutory and internal audits, direct and indirect
+            taxation, financial due diligence, and corporate filings under Indian law.
           </motion.p>
 
           <motion.div

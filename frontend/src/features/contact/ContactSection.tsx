@@ -134,13 +134,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ firmConfig }) =>
             <div>
               <RevealText
                 variant="word"
-                text="Let's Discuss Your Professional Requirements."
+                text="Contact & Engagement Enquiries"
                 className="font-display font-semibold text-[32px] sm:text-[40px] text-[#090D16]"
               />
               <FadeUp y={14} delay={0.1}>
                 <p className="mt-4 text-[15px] text-[#525866] leading-relaxed">
-                  Connect with Aurelia &amp; Co. to discuss your accounting, audit, taxation or
-                  financial advisory requirements.
+                  Write to Aurelia &amp; Co. with a brief outline of your accounting, audit,
+                  taxation, or compliance requirements.
                 </p>
               </FadeUp>
             </div>

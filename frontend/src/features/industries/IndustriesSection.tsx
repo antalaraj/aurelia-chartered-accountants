@@ -173,9 +173,9 @@ export const IndustriesSection: React.FC = () => {
           </div>
           <FadeUp y={16} delay={0.1} className="lg:col-span-5">
             <p className="text-[14.5px] text-[#525866] leading-relaxed">
-              Reference overview of common accounting standards, GST taxability considerations, and
-              internal control priorities across industry sectors. This summary is informational and
-              does not represent unverified client claims.
+              Statutory, GST, and accounting requirements differ across sectors. Select an industry
+              below for a factual reference summary of common regulatory considerations. This
+              overview does not represent an unverified client list.
             </p>
           </FadeUp>
         </div>
@@ -297,7 +297,7 @@ export const IndustriesSection: React.FC = () => {
                 letterSpacing="1.1"
                 fontFamily="Geist Mono, monospace"
               >
-                MATRIX
+                RULES
               </text>
             </svg>
           </div>
@@ -307,7 +307,7 @@ export const IndustriesSection: React.FC = () => {
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E4E9] pb-4">
                 <span className="font-mono-tech text-[#9E7E43]">
-                  SECTOR DOSSIER · {current.index} / 08
+                  SECTOR OVERVIEW · {current.index} / 08
                 </span>
                 <span className="font-mono-tech text-[10px] text-[#090D16]">
                   {current.frameworks}

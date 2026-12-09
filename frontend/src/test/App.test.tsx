@@ -19,7 +19,9 @@ describe('Aurelia & Co. Corporate Website Interactions', () => {
       })
     ).toBeInTheDocument();
     expect(screen.queryByText(/EST\. 2004/i)).not.toBeInTheDocument();
-    expect(screen.getByText(/A Disciplined Practice\. Clear Statutory Perspective\./i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /About Aurelia & Co\./i })
+    ).toBeInTheDocument();
     expect(
       screen.getByRole('img', {
         name: /Geometric governance blueprint representing assurance, taxation, advisory and partner oversight/i,
@@ -45,8 +47,8 @@ describe('Aurelia & Co. Corporate Website Interactions', () => {
     expect(screen.queryByText(/Mumbai, Maharashtra/i)).not.toBeInTheDocument();
 
     // Interactive Core Value switch
-    fireEvent.click(screen.getByRole('button', { name: /Technical Excellence/i }));
-    expect(screen.getByText(/ACTIVE PRINCIPLE · 02/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Technical Competence/i }));
+    expect(screen.getByText(/PRACTICE PRINCIPLE · 02/i)).toBeInTheDocument();
     expect(screen.queryByText(/Meridian Precision Components/i)).not.toBeInTheDocument();
 
     const auditBtn = await screen.findByRole('button', {

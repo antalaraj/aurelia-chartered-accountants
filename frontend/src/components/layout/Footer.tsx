@@ -30,7 +30,7 @@ export const Footer: React.FC<FooterProps> = ({ firmConfig }) => {
               onClick={scrollToTop}
               className="inline-flex items-center gap-2 font-mono-tech text-[11px] text-white/75 hover:text-[#9E7E43] transition-colors group"
             >
-              <span>RETURN TO TOP</span>
+              <span>BACK TO TOP</span>
               <ArrowUp className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" />
             </button>
           </div>
