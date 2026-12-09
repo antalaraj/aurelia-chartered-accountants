@@ -12,8 +12,8 @@ This repository includes a root `vercel.json` configured with **Vercel Services*
 - **Root Directory:** `.` (leave as repository root — do **not** set to `backend` or `frontend`)
 - **Framework Preset:** `Services` (auto-detected from root `vercel.json`)
 - **Routing:**
-  - `/api/*` → routed automatically to `backend/main.py` (`app`)
-  - `/*` → routed to `frontend/` (Vite SPA)
+  - `/api/(.*)` → routed automatically to `aurelia-co-api` (`backend/main.py:app`)
+  - `/(.*)` → routed to `frontend` (`frontend/`, Vite SPA)
 - **Environment Variables:**
   - `VITE_API_BASE_URL` is **not required** (empty string uses same-origin `/api/...` requests automatically).
   - Optional: `ENVIRONMENT=production`, `FRONTEND_ORIGIN=https://<your-vercel-domain>.vercel.app` (Vercel deployment hostnames are also read automatically from `VERCEL_URL`).
