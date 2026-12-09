@@ -23,7 +23,7 @@ export const PracticeAreasSection: React.FC<PracticeAreasSectionProps> = ({
       className="py-20 sm:py-28 border-b border-[#E2E4E9] bg-[#F7F7F5]"
     >
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <SectionTransition index="05" label="PRACTICE AREAS & SERVICES" />
+        <SectionTransition index="05" label="Practice Areas" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-16">
           <div className="lg:col-span-7">
@@ -35,9 +35,9 @@ export const PracticeAreasSection: React.FC<PracticeAreasSectionProps> = ({
           </div>
           <FadeUp y={16} delay={0.1} className="lg:col-span-5">
             <p className="text-[15px] text-[#525866] leading-relaxed">
-              Core Chartered Accountancy practices covering statutory audits, direct and indirect
-              tax filings, transaction diligence, and MCA/FEMA compliance. Select any area to read
-              the detailed scope and deliverables.
+              Detailed scope across statutory assurance, direct and indirect tax, financial due
+              diligence, management reporting, and corporate or FEMA filings. Select any area to
+              inspect typical outputs and statutory limits.
             </p>
           </FadeUp>
         </div>
@@ -70,10 +70,10 @@ export const PracticeAreasSection: React.FC<PracticeAreasSectionProps> = ({
                   >
                     <div className="flex items-center justify-between gap-4 pb-3 border-b border-[#E2E4E9]">
                       <span className="font-mono-tech text-[#9E7E43]">
-                        PRACTICE {area.index}
+                        {area.index} · {area.code}
                       </span>
                       <span className="font-mono-tech text-[#525866]">
-                        {area.services.length} SERVICE LINES
+                        {area.services.length} Focus Areas
                       </span>
                     </div>
 

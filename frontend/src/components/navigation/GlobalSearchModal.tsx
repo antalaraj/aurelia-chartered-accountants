@@ -58,9 +58,10 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
     const matchedCompliance = complianceItems.filter(
       (item) =>
         !normalized ||
-        item.filingName.toLowerCase().includes(normalized) ||
+        item.title.toLowerCase().includes(normalized) ||
+        item.authority.toLowerCase().includes(normalized) ||
         item.category.toLowerCase().includes(normalized) ||
-        item.applicableEntity.toLowerCase().includes(normalized)
+        item.applicableTaxpayerCategory.toLowerCase().includes(normalized)
     );
 
     const matchedInsights = insights.filter(
@@ -176,16 +177,16 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                         type="button"
                         onClick={() => {
                           onClose();
-                          onJumpToCompliance(item.filingName);
+                          onJumpToCompliance(item.title);
                         }}
                         className="w-full text-left px-3 py-2.5 hover:bg-[#F7F7F5] transition-colors flex items-center justify-between gap-3"
                       >
                         <div>
                           <p className="text-[13.5px] font-medium text-[#090D16]">
-                            {item.filingName}
+                            {item.title}
                           </p>
                           <p className="text-[12px] text-[#525866]">
-                            {item.category} · {item.applicableEntity}
+                            {item.category} · {item.applicableTaxpayerCategory}
                           </p>
                         </div>
                         <span className="font-mono-tech text-[#9E7E43] shrink-0">

@@ -211,28 +211,31 @@ export function calculateTaxEstimateLocally(input: TaxEstimateInput): TaxEstimat
   const diff = Math.abs(newRegime.total_annual_tax - oldRegime.total_annual_tax);
 
   let recommended: 'new' | 'old' | 'equal' = 'equal';
-  let lowerLabel = 'Both regimes result in identical estimated liability';
+  let lowerLabel =
+    'Based on the information entered, both regimes produce the same estimated liability.';
 
   if (newRegime.total_annual_tax < oldRegime.total_annual_tax) {
     recommended = 'new';
-    lowerLabel = 'New Tax Regime yields lower estimated liability';
+    lowerLabel =
+      'Based on the information entered, the estimated liability is lower under the new regime.';
   } else if (oldRegime.total_annual_tax < newRegime.total_annual_tax) {
     recommended = 'old';
-    lowerLabel = 'Old Tax Regime yields lower estimated liability';
+    lowerLabel =
+      'Based on the information entered, the estimated liability is lower under the old regime.';
   }
 
   return {
     financial_year: 'FY 2026–27',
     assessment_year: 'AY 2027–28',
     legal_reference:
-      'Indicative comparison under Income-tax Act, 2025 & Finance Act, 2026 provisions',
+      'Indicative comparison using Income-tax Act, 2025 & Finance Act, 2026 slab rules (pending CA review)',
     new_regime: newRegime,
     old_regime: oldRegime,
     recommended_regime: recommended,
     lower_liability_label: lowerLabel,
     tax_difference: diff,
     disclaimer:
-      'Indicative calculation for general informational purposes only. Special-rate incomes (capital gains, VDA), employer NPS contributions, and entity-specific exemptions are excluded. Consult a Chartered Accountant for formal tax computation.',
+      'Indicative calculation based only on the figures entered. Special-rate incomes (capital gains, VDA, winnings), presumptive tax regimes (44AD/44ADA), employer NPS contributions, and individual factual exemptions are excluded. Confirm actual tax computation with a Chartered Accountant before filing.',
   };
 }
 

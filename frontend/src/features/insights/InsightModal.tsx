@@ -69,15 +69,26 @@ export const InsightModal: React.FC<InsightModalProps> = ({ article, onClose }) 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] text-[#525866] pb-4 border-b border-[#E2E4E9]">
                 <span>{article.author}</span>
                 <span>·</span>
-                <span>{article.publishedAt}</span>
+                <span>Status: {article.publishedAt}</span>
+                <span>·</span>
+                <span>{article.applicablePeriod}</span>
               </div>
 
-              <div className="bg-[#F7F7F5] border border-[#E2E4E9] p-3.5 flex items-start gap-2.5 text-[12px] text-[#525866]">
-                <AlertCircle className="w-4 h-4 text-[#9E7E43] shrink-0 mt-0.5" />
-                <span>
-                  {article.isIllustrative ? <strong>Illustrative Technical Note: </strong> : null}
-                  {article.source}
-                </span>
+              <div className="bg-[#F7F7F5] border border-[#E2E4E9] p-4 space-y-2 text-[12px] text-[#525866]">
+                <div className="flex items-start gap-2.5">
+                  <AlertCircle className="w-4 h-4 text-[#9E7E43] shrink-0 mt-0.5" />
+                  <div className="space-y-1">
+                    <p>
+                      <strong className="text-[#090D16]">Applicable audience:</strong>{' '}
+                      {article.audience}
+                    </p>
+                    <p>
+                      <strong className="text-[#090D16]">Statutory basis:</strong>{' '}
+                      {article.statutoryReference}
+                    </p>
+                    <p>{article.adviceDistinction}</p>
+                  </div>
+                </div>
               </div>
 
               <div className="space-y-4 text-[15px] text-[#090D16]/90 leading-[1.7]">

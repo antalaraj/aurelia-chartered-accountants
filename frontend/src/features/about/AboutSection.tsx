@@ -86,7 +86,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ firmConfig }) => {
         {/* Two-column firm overview */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           <div className="lg:col-span-6 space-y-6">
-            <SectionTransition index="02" label="ABOUT THE FIRM" variant="eyebrow" />
+            <SectionTransition index="02" label="About the Practice" variant="eyebrow" />
 
             <RevealText
               variant="word"
@@ -97,66 +97,50 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ firmConfig }) => {
             <div className="space-y-4 text-[15.5px] text-[#525866] leading-[1.74] max-w-xl">
               <LineReveal delay={0.05}>
                 <p>
-                  Aurelia &amp; Co. is an Indian Chartered Accountancy firm working with corporate
-                  entities, LLPs, partnership firms, and individual taxpayers. Our day-to-day work
-                  covers{' '}
-                  <strong className="font-medium text-[#090D16]">
-                    financial audits, tax return preparation and representation, due diligence, and
-                    regulatory compliance filings
-                  </strong>
-                  .
+                  Aurelia &amp; Co. operates as an Indian Chartered Accountancy practice structured
+                  around direct partner supervision and written working-paper documentation. Our
+                  clients include private and unlisted companies, LLPs, partnership firms, and
+                  individual assessees.
                 </p>
               </LineReveal>
               <LineReveal delay={0.14}>
                 <p>
-                  Rather than treating compliance as an isolated year-end task, we review ledgers,
-                  tax credits, and statutory registers on a structured schedule. Clients work
-                  directly with the engagement team and supervising Chartered Accountant so queries
-                  are addressed clearly.
+                  Rather than treating statutory obligations solely as year-end filing events, our
+                  teams inspect ledgers, tax credits, and corporate registers periodically during the
+                  financial year so reconciliation differences surface early.
                 </p>
               </LineReveal>
               <LineReveal delay={0.22}>
                 <p>
-                  All professional work is conducted in accordance with the auditing standards,
-                  confidentiality rules, and Code of Ethics prescribed by the Institute of
-                  Chartered Accountants of India (ICAI).
+                  Every engagement is undertaken only after conflict screening and a written
+                  engagement letter, under the auditing standards and Code of Ethics issued by the
+                  Institute of Chartered Accountants of India (ICAI).
                 </p>
               </LineReveal>
             </div>
 
             <LineDraw accent="bronze" />
 
-            <FadeUp y={14} delay={0.12}>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-1">
-                {firmConfig.establishedYearConfirmed && firmConfig.establishedYear ? (
-                  <div>
-                    <span className="font-mono-tech text-[#525866] block">ESTABLISHED</span>
-                    <p className="mt-1 font-display text-[20px] font-semibold text-[#090D16]">
-                      {firmConfig.establishedYear}
-                    </p>
-                  </div>
-                ) : (
-                  <div>
-                    <span className="font-mono-tech text-[#525866] block">PROFESSIONAL BODY</span>
-                    <p className="mt-1 text-[14px] font-medium text-[#090D16]">
-                      ICAI Standards &amp; Ethics
-                    </p>
-                  </div>
-                )}
-                <div>
-                  <span className="font-mono-tech text-[#525866] block">
-                    {firmConfig.officesConfirmed ? 'CONFIRMED OFFICES' : 'APPLICABLE LAWS'}
-                  </span>
-                  <p className="mt-1 text-[14px] font-medium text-[#090D16]">{confirmedOffices}</p>
+            {(firmConfig.establishedYearConfirmed || firmConfig.officesConfirmed) && (
+              <FadeUp y={14} delay={0.12}>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-1">
+                  {firmConfig.establishedYearConfirmed && firmConfig.establishedYear ? (
+                    <div>
+                      <span className="font-mono-tech text-[#525866] block">ESTABLISHED</span>
+                      <p className="mt-1 font-display text-[20px] font-semibold text-[#090D16]">
+                        {firmConfig.establishedYear}
+                      </p>
+                    </div>
+                  ) : null}
+                  {firmConfig.officesConfirmed && (
+                    <div>
+                      <span className="font-mono-tech text-[#525866] block">CONFIRMED OFFICES</span>
+                      <p className="mt-1 text-[14px] font-medium text-[#090D16]">{confirmedOffices}</p>
+                    </div>
+                  )}
                 </div>
-                <div>
-                  <span className="font-mono-tech text-[#525866] block">CLIENT PROFILE</span>
-                  <p className="mt-1 text-[14px] font-medium text-[#090D16]">
-                    Companies, LLPs &amp; Individuals
-                  </p>
-                </div>
-              </div>
-            </FadeUp>
+              </FadeUp>
+            )}
           </div>
 
           <div className="lg:col-span-6">

@@ -21,7 +21,7 @@ class ConsultationRequest(BaseModel):
         "15:00 IST",
         "17:00 IST",
     ]
-    office_preference: Literal["Mumbai", "Ahmedabad", "Bengaluru", "Virtual Briefing"] = "Mumbai"
+    office_preference: Literal["Mumbai", "Ahmedabad", "Bengaluru", "Virtual Briefing"] = "Virtual Briefing"
     notes: Optional[str] = Field(default=None, max_length=600)
     website: Optional[str] = Field(default=None, max_length=200, description="Bot honeypot field")
 

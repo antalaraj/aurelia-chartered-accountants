@@ -25,8 +25,7 @@ def get_insights(
         "status": "ok",
         "data": records,
         "meta": {
-            "demo": True,
             "total": len(records),
-            "disclaimer": "Editorial briefings for general informational reference only.",
+            "disclaimer": "General informational notes pending formal CA partner review. Not professional advice.",
         },
     }

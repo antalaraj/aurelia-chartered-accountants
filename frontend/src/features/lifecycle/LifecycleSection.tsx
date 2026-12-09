@@ -116,7 +116,7 @@ export const LifecycleSection: React.FC = () => {
       className="py-20 sm:py-28 bg-white border-b border-[#E2E4E9]"
     >
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <SectionTransition index="08" label="BUSINESS STAGES" variant="eyebrow" />
+        <SectionTransition index="08" label="Business Stages" variant="eyebrow" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-16">
           <div className="lg:col-span-7">

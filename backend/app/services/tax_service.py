@@ -198,26 +198,27 @@ def estimate_tax(req: TaxEstimateRequest) -> TaxEstimateResponse:
     diff = abs(new_res.total_annual_tax - old_res.total_annual_tax)
     if new_res.total_annual_tax < old_res.total_annual_tax:
         recommended = "new"
-        lower_label = "New Tax Regime yields lower estimated liability"
+        lower_label = "Based on the information entered, the estimated liability is lower under the new regime."
     elif old_res.total_annual_tax < new_res.total_annual_tax:
         recommended = "old"
-        lower_label = "Old Tax Regime yields lower estimated liability"
+        lower_label = "Based on the information entered, the estimated liability is lower under the old regime."
     else:
         recommended = "equal"
-        lower_label = "Both regimes result in identical estimated liability"
+        lower_label = "Based on the information entered, both regimes produce the same estimated liability."
 
     return TaxEstimateResponse(
         financial_year="FY 2026–27",
         assessment_year="AY 2027–28",
-        legal_reference="Indicative comparison under Income-tax Act, 2025 & Finance Act, 2026 provisions",
+        legal_reference="Indicative comparison using Income-tax Act, 2025 & Finance Act, 2026 slab rules (pending CA review)",
         new_regime=new_res,
         old_regime=old_res,
         recommended_regime=recommended,
         lower_liability_label=lower_label,
         tax_difference=round(diff, 2),
         disclaimer=(
-            "Indicative calculation for general informational purposes only. Special-rate incomes "
-            "(capital gains, VDA), employer NPS contributions, and entity-specific exemptions are "
-            "excluded. Consult a Chartered Accountant for formal tax computation."
+            "Indicative calculation based only on the figures entered. Special-rate incomes "
+            "(capital gains, VDA, winnings), presumptive tax regimes (44AD/44ADA), employer NPS "
+            "contributions, and individual factual exemptions are excluded. Confirm actual tax "
+            "computation with a Chartered Accountant before filing."
         ),
     )

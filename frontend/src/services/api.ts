@@ -14,9 +14,9 @@ import type {
   WorkspaceTask,
 } from '../types';
 import {
-  DEMO_COMPLIANCE_ITEMS,
   DEMO_INSIGHTS,
   DEMO_PRACTICE_AREAS,
+  DEMO_PROVISIONAL_COMPLIANCE_ITEMS,
   DEMO_WORKSPACE_OVERVIEW,
   DEMO_WORKSPACE_TASKS,
 } from './demoData';
@@ -83,13 +83,16 @@ export async function fetchPracticeAreas(): Promise<WithSource<PracticeArea[]>> 
 
 export async function fetchComplianceItems(params?: {
   category?: string;
-  status?: string;
+  frequency?: string;
   search?: string;
   sort?: 'asc' | 'desc';
+  scope?: 'confirmed' | 'provisional' | 'all';
 }): Promise<WithSource<ComplianceItem[]>> {
+  const scope = params?.scope ?? 'confirmed';
   const qs = new URLSearchParams();
+  qs.set('scope', scope);
   if (params?.category && params.category !== 'All') qs.set('category', params.category);
-  if (params?.status && params.status !== 'All') qs.set('status', params.status);
+  if (params?.frequency && params.frequency !== 'All') qs.set('frequency', params.frequency);
   if (params?.search?.trim()) qs.set('search', params.search.trim());
   if (params?.sort) qs.set('sort', params.sort);
   const query = qs.toString() ? `?${qs.toString()}` : '';
@@ -98,20 +101,26 @@ export async function fetchComplianceItems(params?: {
     const data = await requestJson<ComplianceItem[]>(`/api/compliance${query}`);
     return { data, source: 'api' };
   } catch {
-    let items = [...DEMO_COMPLIANCE_ITEMS];
+    let items =
+      scope === 'confirmed'
+        ? DEMO_PROVISIONAL_COMPLIANCE_ITEMS.filter((i) => i.verificationStatus === 'Verified')
+        : [...DEMO_PROVISIONAL_COMPLIANCE_ITEMS];
+
     if (params?.category && params.category !== 'All') {
       items = items.filter((i) => i.category === params.category);
     }
-    if (params?.status && params.status !== 'All') {
-      items = items.filter((i) => i.status === params.status);
+    if (params?.frequency && params.frequency !== 'All') {
+      items = items.filter((i) => i.frequency === params.frequency);
     }
     if (params?.search?.trim()) {
       const q = params.search.trim().toLowerCase();
       items = items.filter(
         (i) =>
-          i.filingName.toLowerCase().includes(q) ||
+          i.title.toLowerCase().includes(q) ||
+          i.authority.toLowerCase().includes(q) ||
           i.category.toLowerCase().includes(q) ||
-          i.applicableEntity.toLowerCase().includes(q)
+          i.applicableTaxpayerCategory.toLowerCase().includes(q) ||
+          i.reportingPeriod.toLowerCase().includes(q)
       );
     }
     items.sort((a, b) =>

@@ -47,8 +47,8 @@ describe('Aurelia & Co. Corporate Website Interactions', () => {
     expect(screen.queryByText(/Mumbai, Maharashtra/i)).not.toBeInTheDocument();
 
     // Interactive Core Value switch
-    fireEvent.click(screen.getByRole('button', { name: /Technical Competence/i }));
-    expect(screen.getByText(/PRACTICE PRINCIPLE · 02/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Professional Competence/i }));
+    expect(screen.getByText(/PRACTICE PRINCIPLE · 03/i)).toBeInTheDocument();
     expect(screen.queryByText(/Meridian Precision Components/i)).not.toBeInTheDocument();
 
     const auditBtn = await screen.findByRole('button', {
@@ -63,16 +63,27 @@ describe('Aurelia & Co. Corporate Website Interactions', () => {
     expect(within(sheet).getByText(/02\. Scope of Work/i)).toBeInTheDocument();
   });
 
-  it('filters compliance calendar by category', async () => {
+  it('excludes unverified deadlines from confirmed calendar and filters provisional schedule', async () => {
     render(<App />);
+    expect(
+      await screen.findByText(/No Confirmed Deadlines Published Currently/i)
+    ).toBeInTheDocument();
+
+    const provisionalTab = screen.getByRole('tab', {
+      name: /Provisional Schedule — Pending CA Review/i,
+    });
+    fireEvent.click(provisionalTab);
+
     const tdsTab = await screen.findByRole('tab', { name: 'TDS' });
     fireEvent.click(tdsTab);
 
+    const complianceSection = document.getElementById('compliance');
+    expect(complianceSection).not.toBeNull();
     await waitFor(() => {
       expect(
-        screen.getAllByText(/TDS \/ TCS Monthly Challan Payment/i).length
+        within(complianceSection!).getAllByText(/TDS \/ TCS Monthly Tax Deposit/i).length
       ).toBeGreaterThan(0);
-      expect(screen.queryByText(/Form MGT-7/i)).not.toBeInTheDocument();
+      expect(within(complianceSection!).queryByText(/GSTR-1/i)).not.toBeInTheDocument();
     });
   });
 
@@ -149,6 +160,6 @@ describe('Aurelia & Co. Corporate Website Interactions', () => {
     const input = within(dialog).getByPlaceholderText(/Search practice areas/i);
     fireEvent.change(input, { target: { value: 'FEMA' } });
 
-    expect(within(dialog).getByText(/Corporate & FEMA/i)).toBeInTheDocument();
+    expect(within(dialog).getByText(/Corporate Compliance & FEMA/i)).toBeInTheDocument();
   });
 });

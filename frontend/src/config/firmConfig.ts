@@ -19,7 +19,7 @@ export interface PracticeVerticalLead {
 export interface FirmPublicConfig {
   firmName: string;
   designation: string;
-  establishedYear: number;
+  establishedYear: number | null;
   establishedYearConfirmed: boolean;
   officesConfirmed: boolean;
   offices: FirmOfficeConfig[];
@@ -32,7 +32,7 @@ export interface FirmPublicConfig {
 export const DEFAULT_FIRM_CONFIG: FirmPublicConfig = {
   firmName: 'Aurelia & Co.',
   designation: 'Chartered Accountants',
-  establishedYear: 2004,
+  establishedYear: null,
   establishedYearConfirmed: false,
   officesConfirmed: false,
   offices: [
@@ -40,7 +40,7 @@ export const DEFAULT_FIRM_CONFIG: FirmPublicConfig = {
       id: 'mumbai',
       city: 'Mumbai',
       state: 'Maharashtra',
-      deskFocus: 'Audit, Assurance & Governance Desk',
+      deskFocus: 'Audit, Assurance & Governance',
       verifiedAddress: null,
       verifiedTelephone: null,
       verifiedEmail: null,
@@ -49,7 +49,7 @@ export const DEFAULT_FIRM_CONFIG: FirmPublicConfig = {
       id: 'ahmedabad',
       city: 'Ahmedabad',
       state: 'Gujarat',
-      deskFocus: 'Direct Tax, GST & Corporate Advisory Desk',
+      deskFocus: 'Direct Tax, GST & Corporate Filings',
       verifiedAddress: null,
       verifiedTelephone: null,
       verifiedEmail: null,
@@ -58,7 +58,7 @@ export const DEFAULT_FIRM_CONFIG: FirmPublicConfig = {
       id: 'bengaluru',
       city: 'Bengaluru',
       state: 'Karnataka',
-      deskFocus: 'Transaction, Valuation & FEMA Advisory Desk',
+      deskFocus: 'Transaction Diligence, Valuation & FEMA',
       verifiedAddress: null,
       verifiedTelephone: null,
       verifiedEmail: null,
@@ -66,34 +66,34 @@ export const DEFAULT_FIRM_CONFIG: FirmPublicConfig = {
   ],
   leadershipPublished: false,
   leadershipGovernanceNote:
-    'Partner profiles, ICAI membership particulars, and photographs will be published once formally authorised by the firm. Active assignments are supervised directly by the firm’s engagement partners.',
+    'Partner names, ICAI membership details, and photographs will be published only after formal authorisation by the firm. Professional assignments are supervised by qualified engagement partners in accordance with ICAI standards.',
   practiceVerticalLeads: [
     {
       id: 'lead-assurance',
       vertical: 'Audit & Assurance Practice',
-      office: 'India Practice Desk',
+      office: 'Partner Supervision',
       responsibilities:
-        'Statutory Audit, Internal Financial Controls (IFCoFR), Internal Audit, Tax Audit & Ind AS Advisory',
+        'Statutory Audit, Internal Financial Controls (IFCoFR), Internal Audit, Tax Audit, and Accounting Standard Review',
       governanceNote:
-        'Assurance engagements are conducted under the supervision of qualified Chartered Accountants in accordance with ICAI Standards on Auditing.',
+        'Audit reports and assurance engagements are signed strictly by qualified Chartered Accountants under ICAI Standards on Auditing.',
     },
     {
       id: 'lead-tax-fema',
       vertical: 'Direct Tax, GST & Corporate Compliance',
-      office: 'India Practice Desk',
+      office: 'Partner Supervision',
       responsibilities:
-        'Corporate & Direct Taxation, Cross-Border Withholding Tax & DTAA, GST Compliance & Assessment Support, MCA & RBI FEMA Reporting',
+        'Corporate and Individual Income-tax Filings, Cross-Border Withholding Tax (15CA/15CB), GST Reconciliations, and MCA / RBI FEMA Filings',
       governanceNote:
-        'Tax representations and regulatory filings are undertaken strictly under formal engagement mandates.',
+        'Tax filings, notice replies, and statutory representations are handled only under a signed engagement mandate.',
     },
     {
       id: 'lead-valuation',
       vertical: 'Financial Diligence & Advisory Practice',
-      office: 'India Practice Desk',
+      office: 'Partner Supervision',
       responsibilities:
-        'Buy-Side & Sell-Side Financial Due Diligence, Management MIS & Cashflow Oversight, and Valuation Advisory',
+        'Buy-Side and Sell-Side Financial Due Diligence, Management Reporting Systems, and Valuation Analysis',
       governanceNote:
-        'Statutory valuations under the Companies Act, 2013 or FEMA are undertaken strictly by eligible Registered Valuers or prescribed intermediaries.',
+        'Where statutory valuations are mandated under the Companies Act, 2013 or FEMA, reports are issued strictly through an eligible Registered Valuer or prescribed intermediary.',
     },
   ],
   enquiryDeliveryConfigured: false,

@@ -88,13 +88,13 @@ export const TaxEstimatorSection: React.FC = () => {
       className="py-20 sm:py-28 bg-white border-b border-[#E2E4E9]"
     >
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <SectionTransition index="10" label="TAXATION UTILITY · FY 2026–27" />
+        <SectionTransition index="10" label="Tax Comparison Utility" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12">
           <div className="lg:col-span-7">
             <RevealText
               variant="word"
-              text="Income Tax Regime Estimator (Indicative)"
+              text="Indicative Income-tax Comparison"
               className="font-display font-semibold text-[32px] sm:text-[42px] text-[#090D16]"
             />
           </div>
@@ -102,8 +102,7 @@ export const TaxEstimatorSection: React.FC = () => {
             <div className="bg-[#F7F7F5] border border-[#E2E4E9] p-3.5 text-[12px] text-[#525866] flex items-start gap-2.5">
               <Info className="w-4 h-4 text-[#9E7E43] shrink-0 mt-0.5" />
               <span>
-                {result.legal_reference}. Indicative calculation only — subject to formal
-                professional verification.
+                {result.financial_year} ({result.assessment_year}) · {result.legal_reference}.
               </span>
             </div>
           </FadeUp>
@@ -302,9 +301,9 @@ export const TaxEstimatorSection: React.FC = () => {
 
               <div className="relative">
                 <span className="font-mono-tech text-[#10B981] flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5" /> ILLUSTRATIVE OUTCOME ({result.financial_year})
+                  <CheckCircle2 className="w-3.5 h-3.5" /> ESTIMATED TAX BASED ON THE INFORMATION ENTERED ({result.financial_year})
                 </span>
-                <p className="mt-1.5 font-display text-[20px] sm:text-[22px] font-medium">
+                <p className="mt-1.5 font-display text-[19px] sm:text-[21px] font-medium">
                   {result.lower_liability_label}
                 </p>
               </div>
@@ -357,7 +356,7 @@ export const TaxEstimatorSection: React.FC = () => {
                           </span>
                           {result.recommended_regime === reg.regime && (
                             <span className="font-mono-tech text-[10px] text-[#047857] bg-[#10B981]/15 px-2 py-0.5">
-                              LOWER
+                              LOWER ESTIMATE
                             </span>
                           )}
                         </div>
@@ -443,6 +442,16 @@ export const TaxEstimatorSection: React.FC = () => {
                 </thead>
                 <tbody className="divide-y divide-[#E2E4E9] tabular-nums">
                   <tr>
+                    <td className="py-2.5 px-4 text-[#525866]">Gross Annual Income Entered</td>
+                    <td className="py-2.5 px-4 text-right">{formatINR(input.gross_income)}</td>
+                    <td className="py-2.5 px-4 text-right">{formatINR(input.gross_income)}</td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 px-4 text-[#525866]">Other Taxable Adjustments</td>
+                    <td className="py-2.5 px-4 text-right">{formatINR(input.other_taxable_adjustments)}</td>
+                    <td className="py-2.5 px-4 text-right">{formatINR(input.other_taxable_adjustments)}</td>
+                  </tr>
+                  <tr>
                     <td className="py-2.5 px-4 text-[#525866]">Adjusted Gross Income</td>
                     <td className="py-2.5 px-4 text-right font-medium">
                       {formatINR(result.new_regime.gross_adjusted_income)}
@@ -527,7 +536,39 @@ export const TaxEstimatorSection: React.FC = () => {
               </table>
             </div>
 
-            <FadeUp y={10} delay={0.08}>
+            <FadeUp y={10} delay={0.08} className="space-y-3">
+              <div className="bg-[#F7F7F5] border border-[#E2E4E9] p-4 sm:p-5 space-y-2.5">
+                <h3 className="font-mono-tech text-[#090D16] text-[11px]">
+                  Calculation assumptions and exclusions
+                </h3>
+                <ul className="space-y-1.5 text-[12px] text-[#525866] leading-relaxed list-disc pl-4">
+                  <li>
+                    <strong>Applicable period &amp; rules:</strong> Modelled for{' '}
+                    {result.financial_year} ({result.assessment_year}) under Income-tax Act, 2025
+                    (Section 202 default regime and Section 156 rebate provisions) and Finance Act,
+                    2026 slab structure, pending independent professional review.
+                  </li>
+                  <li>
+                    <strong>Taxpayer &amp; residential scope:</strong> Applies strictly to
+                    individual taxpayers. Senior and super-senior Old Regime exemption thresholds
+                    apply only when Resident Individual is selected; Non-Resident Individuals do not
+                    qualify for Section 156 / 87A rebate.
+                  </li>
+                  <li>
+                    <strong>Rounding &amp; boundary handling:</strong> Final annual estimated tax is
+                    rounded to the nearest rupee, with marginal relief tested immediately above
+                    ₹12,00,000 normal-rate taxable income for eligible residents under the New
+                    Regime and surcharge marginal relief tested above ₹50,00,000, ₹1 Cr, ₹2 Cr, and
+                    ₹5 Cr thresholds.
+                  </li>
+                  <li>
+                    <strong>Excluded provisions:</strong> Capital gains (Sections 111A, 112, 112A),
+                    virtual digital assets, lottery or gaming income, presumptive business schemes
+                    (Sections 44AD/44ADA), employer NPS contributions (80CCD(2)), agricultural income
+                    rate aggregation, and foreign tax credits are excluded.
+                  </li>
+                </ul>
+              </div>
               <p className="text-[12px] text-[#525866] leading-relaxed">{result.disclaimer}</p>
             </FadeUp>
           </div>

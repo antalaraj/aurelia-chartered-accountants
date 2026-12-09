@@ -55,9 +55,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ firmConfig, onJumpTo }
             transition={{ duration: 0.7, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
             className="mt-5 text-[15.5px] sm:text-[16.5px] text-[#525866] max-w-lg leading-[1.68]"
           >
-            Aurelia &amp; Co. is a Chartered Accountancy practice advising companies, partnerships,
-            and individual taxpayers on statutory and internal audits, direct and indirect
-            taxation, financial due diligence, and corporate filings under Indian law.
+            Aurelia &amp; Co. is an Indian Chartered Accountancy practice working with corporate
+            entities, partnerships, and individual taxpayers on statutory audits, direct tax and
+            GST filings, financial due diligence, and regulatory reporting. Review our practice
+            scope below or submit an initial enquiry to clarify assignment requirements.
           </motion.p>
 
           <motion.div
@@ -71,31 +72,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ firmConfig, onJumpTo }
               onClick={() => onJumpTo('practice-areas')}
               className="inline-flex items-center gap-2.5 bg-[#090D16] text-white px-5 py-3 text-[13.5px] font-medium hover:bg-[#1A2233] transition-colors group"
             >
-              <span>Explore Our Services</span>
+              <span>Explore Practice Areas</span>
               <ArrowRight className="w-4 h-4 text-[#9E7E43] transition-transform duration-300 group-hover:translate-x-0.5" />
             </button>
 
             <button
               type="button"
-              onClick={() => onJumpTo('about')}
+              onClick={() => onJumpTo('contact')}
               className="inline-flex items-center gap-2 border border-[#E2E4E9] bg-white text-[#090D16] px-5 py-3 text-[13.5px] font-medium hover:border-[#090D16] transition-colors"
             >
-              <span>Discover Our Firm</span>
+              <span>Enquire About Scope</span>
               <ArrowDownRight className="w-4 h-4 text-[#525866]" />
             </button>
           </motion.div>
-
-          <FadeUp y={10} delay={0.26} duration={0.65}>
-            <div className="mt-9 pt-5 border-t border-[#E2E4E9] flex flex-wrap items-center gap-x-6 gap-y-2 text-[12.5px] text-[#525866]">
-              <span>Audit &amp; Assurance</span>
-              <span className="text-[#E2E4E9]" aria-hidden="true">/</span>
-              <span>Direct &amp; Indirect Tax</span>
-              <span className="text-[#E2E4E9]" aria-hidden="true">/</span>
-              <span>Transaction &amp; Valuation</span>
-              <span className="text-[#E2E4E9]" aria-hidden="true">/</span>
-              <span>Corporate &amp; FEMA</span>
-            </div>
-          </FadeUp>
         </div>
 
         {/* Right column: Original editorial SVG financial illustration */}

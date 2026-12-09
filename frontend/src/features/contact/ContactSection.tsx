@@ -126,7 +126,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ firmConfig }) =>
   return (
     <section id="contact" className="py-20 sm:py-28 bg-white border-b border-[#E2E4E9]">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <SectionTransition index="14" label="CONTACT AURELIA & CO." variant="eyebrow" />
+        <SectionTransition index="14" label="Enquiries" variant="eyebrow" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left: Heading + Regional Desk Vector Map + Office Presence */}
@@ -139,8 +139,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ firmConfig }) =>
               />
               <FadeUp y={14} delay={0.1}>
                 <p className="mt-4 text-[15px] text-[#525866] leading-relaxed">
-                  Write to Aurelia &amp; Co. with a brief outline of your accounting, audit,
-                  taxation, or compliance requirements.
+                  {firmConfig.enquiryDeliveryConfigured
+                    ? 'Submit high-level scope context to route an initial enquiry to the relevant practice group.'
+                    : 'Online enquiry delivery is currently unavailable while verified firm email or CRM intake channels are being configured.'}
                 </p>
               </FadeUp>
             </div>
@@ -261,18 +262,19 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ firmConfig }) =>
                     Enquiry Form
                   </h3>
                   <p className="text-[13px] text-[#525866] mt-1">
-                    Please share high-level context only; refrain from submitting confidential
-                    documents or tax identifiers.
+                    Do not submit PAN, Aadhaar, bank statements, or confidential tax records via
+                    public web forms.
                   </p>
                 </div>
 
                 {!firmConfig.enquiryDeliveryConfigured && (
-                  <div className="border border-[#9E7E43]/40 bg-white px-4 py-3 text-[12.5px] text-[#525866] flex items-start gap-2.5">
-                    <Info className="w-4 h-4 text-[#9E7E43] shrink-0 mt-0.5" />
+                  <div className="border border-amber-300 bg-amber-50 px-4 py-3 text-[12.5px] text-amber-900 flex items-start gap-2.5">
+                    <Info className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
                     <span>
-                      Automated online delivery is currently awaiting firm transactional email or CRM
-                      configuration. Submitting this form will verify validation only and will not
-                      claim delivery until a backend destination is active.
+                      <strong>Online delivery is not currently available:</strong> Transactional
+                      email and CRM intake have not yet been configured for this environment. Please
+                      do not enter personal contact numbers or sensitive particulars here until an
+                      authorised delivery channel is active.
                     </span>
                   </div>
                 )}
@@ -289,8 +291,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ firmConfig }) =>
                       <span className="font-medium">{error}</span>
                     </div>
                     <p className="text-[12px] text-rose-700 pl-6">
-                      Alternative contact: Please reach out through your designated firm partner
-                      channel or wait until automated intake is enabled.
+                      Online delivery could not be completed. No enquiry was stored or transmitted,
+                      and no follow-up is scheduled from this attempt.
                     </p>
                   </motion.div>
                 )}
@@ -428,7 +430,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ firmConfig }) =>
 
                 <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
                   <span className="text-[12px] text-[#525866]">
-                    Enquiries are accepted only when a verified delivery channel is active.
+                    {firmConfig.enquiryDeliveryConfigured
+                      ? 'Delivered via the configured intake channel without creating an engagement.'
+                      : 'Delivery unavailable until a verified firm email or CRM channel is active.'}
                   </span>
                   <button
                     type="submit"

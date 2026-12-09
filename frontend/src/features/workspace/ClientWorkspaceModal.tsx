@@ -593,11 +593,13 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                           </div>
 
                           {!firmConfig.enquiryDeliveryConfigured && (
-                            <div className="border border-[#9E7E43]/40 bg-[#F7F7F5] px-4 py-3 text-[12.5px] text-[#525866] flex items-start gap-2.5">
-                              <Info className="w-4 h-4 text-[#9E7E43] shrink-0 mt-0.5" />
+                            <div className="border border-amber-300 bg-amber-50 px-4 py-3 text-[12.5px] text-amber-900 flex items-start gap-2.5">
+                              <Info className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
                               <span>
-                                Automated consultation scheduling delivery is awaiting firm email or
-                                CRM configuration. Submitting will not claim a confirmed booking.
+                                <strong>Online consultation delivery is unavailable:</strong> Email
+                                or CRM intake is not yet configured for this environment. Please do
+                                not enter personal details until an active delivery channel is
+                                enabled.
                               </span>
                             </div>
                           )}

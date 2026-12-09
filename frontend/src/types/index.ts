@@ -18,27 +18,27 @@ export interface PracticeArea {
 
 export type ComplianceCategory = 'All' | 'GST' | 'Income Tax' | 'TDS' | 'MCA / ROC';
 
-export type ComplianceStatus =
-  | 'Monthly Return'
-  | 'Quarterly Instalment'
-  | 'Annual Statutory'
-  | 'Needs Verification';
+export type ComplianceFrequency = 'Monthly' | 'Quarterly' | 'Half-Yearly' | 'Annual';
 
-export type VerificationStatus = 'Verified' | 'Pending Verification';
+export type VerificationStatus = 'Verified' | 'Provisional (Pending CA Review)';
 
 export interface ComplianceItem {
   id: string;
+  title: string;
+  authority: string;
+  category: Exclude<ComplianceCategory, 'All'>;
+  applicableTaxpayerCategory: string;
+  financialYear: string;
+  assessmentYear: string | null;
+  reportingPeriod: string;
   dueDate: string;
   displayDate: string;
-  filingName: string;
-  category: Exclude<ComplianceCategory, 'All'>;
-  financialYear: string;
-  filingPeriod: string;
-  status: ComplianceStatus;
-  applicableEntity: string;
+  deadlineBasis: string;
+  frequency: ComplianceFrequency;
+  officialSourceUrl: string | null;
+  notificationReference: string;
   verificationStatus: VerificationStatus;
-  verificationSource: string;
-  verificationDate: string;
+  lastVerifiedDate: string | null;
 }
 
 export interface PartnerProfile {
@@ -68,6 +68,10 @@ export interface InsightArticle {
   title: string;
   summary: string;
   category: Exclude<InsightCategory, 'All'>;
+  audience: string;
+  applicablePeriod: string;
+  statutoryReference: string;
+  adviceDistinction: string;
   publishedAt: string;
   author: string;
   readingTime: string;

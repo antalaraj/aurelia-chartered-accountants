@@ -33,14 +33,14 @@ import {
   type FirmPublicConfig,
 } from './config/firmConfig';
 import {
-  DEMO_COMPLIANCE_ITEMS,
   DEMO_INSIGHTS,
   DEMO_PRACTICE_AREAS,
+  DEMO_PROVISIONAL_COMPLIANCE_ITEMS,
 } from './services/demoData';
 import type {
   ComplianceCategory,
+  ComplianceFrequency,
   ComplianceItem,
-  ComplianceStatus,
   InsightArticle,
   PartnerProfile,
   PracticeArea,
@@ -69,7 +69,10 @@ export const App: React.FC = () => {
   const [practiceAreas, setPracticeAreas] = useState<PracticeArea[]>(DEMO_PRACTICE_AREAS);
   const [practiceLoading, setPracticeLoading] = useState(true);
 
-  const [complianceItems, setComplianceItems] = useState<ComplianceItem[]>(DEMO_COMPLIANCE_ITEMS);
+  const [confirmedCompliance, setConfirmedCompliance] = useState<ComplianceItem[]>([]);
+  const [provisionalCompliance, setProvisionalCompliance] = useState<ComplianceItem[]>(
+    DEMO_PROVISIONAL_COMPLIANCE_ITEMS
+  );
   const [complianceLoading, setComplianceLoading] = useState(true);
   const [complianceError, setComplianceError] = useState<string | null>(null);
 
@@ -81,8 +84,9 @@ export const App: React.FC = () => {
   const [insightsLoading, setInsightsLoading] = useState(true);
 
   // Compliance filters
+  const [compScope, setCompScope] = useState<'confirmed' | 'provisional'>('confirmed');
   const [compCategory, setCompCategory] = useState<ComplianceCategory>('All');
-  const [compStatus, setCompStatus] = useState<'All' | ComplianceStatus>('All');
+  const [compFrequency, setCompFrequency] = useState<'All' | ComplianceFrequency>('All');
   const [compSearch, setCompSearch] = useState('');
   const [compSort, setCompSort] = useState<'asc' | 'desc'>('asc');
 
@@ -99,17 +103,20 @@ export const App: React.FC = () => {
     setInsightsLoading(true);
     setComplianceError(null);
 
-    const [firmCfg, practiceRes, compRes, partnersRes, insightsRes] = await Promise.all([
-      fetchFirmConfig(),
-      fetchPracticeAreas(),
-      fetchComplianceItems(),
-      fetchPartners(),
-      fetchInsights(),
-    ]);
+    const [firmCfg, practiceRes, confirmedCompRes, provisionalCompRes, partnersRes, insightsRes] =
+      await Promise.all([
+        fetchFirmConfig(),
+        fetchPracticeAreas(),
+        fetchComplianceItems({ scope: 'confirmed' }),
+        fetchComplianceItems({ scope: 'provisional' }),
+        fetchPartners(),
+        fetchInsights(),
+      ]);
 
     setFirmConfig(firmCfg);
     setPracticeAreas(practiceRes.data);
-    setComplianceItems(compRes.data);
+    setConfirmedCompliance(confirmedCompRes.data);
+    setProvisionalCompliance(provisionalCompRes.data);
     setPartners(partnersRes.data);
     setInsights(insightsRes.data);
 
@@ -193,13 +200,16 @@ export const App: React.FC = () => {
 
             {/* 10. Compliance Information & Calendar */}
             <ComplianceCalendarSection
-              items={complianceItems}
+              confirmedItems={confirmedCompliance}
+              provisionalItems={provisionalCompliance}
+              scope={compScope}
+              onScopeChange={setCompScope}
               loading={complianceLoading}
               error={complianceError}
               selectedCategory={compCategory}
               onCategoryChange={setCompCategory}
-              selectedStatus={compStatus}
-              onStatusChange={setCompStatus}
+              selectedFrequency={compFrequency}
+              onFrequencyChange={setCompFrequency}
               searchQuery={compSearch}
               onSearchChange={setCompSearch}
               sortOrder={compSort}
@@ -258,11 +268,12 @@ export const App: React.FC = () => {
             open={searchOpen}
             onClose={() => setSearchOpen(false)}
             practiceAreas={practiceAreas}
-            complianceItems={complianceItems}
+            complianceItems={confirmedCompliance}
             insights={insights}
             onSelectPracticeArea={(area) => setSelectedPractice(area)}
             onSelectInsight={(article) => setSelectedInsight(article)}
             onJumpToCompliance={(query) => {
+              setCompScope('confirmed');
               setCompCategory('All');
               setCompSearch(query);
               jumpToSection('compliance');

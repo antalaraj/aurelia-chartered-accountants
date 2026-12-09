@@ -53,7 +53,7 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({
       className="py-20 sm:py-28 bg-[#F7F7F5] border-b border-[#E2E4E9]"
     >
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <SectionTransition index="11" label="PRACTICE GOVERNANCE & LEADERSHIP" variant="eyebrow" />
+        <SectionTransition index="11" label="Practice Governance" variant="eyebrow" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-14">
           <div className="lg:col-span-7">
@@ -137,7 +137,7 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({
                     <div>
                       <span className="inline-flex items-center gap-1.5 font-mono-tech text-[#9E7E43]">
                         <ShieldCheck className="w-3.5 h-3.5" />
-                        PRACTICE VERTICAL
+                        Practice Responsibility
                       </span>
                       <h3 className="mt-1 font-display font-semibold text-[21px] text-[#090D16] leading-snug">
                         {vertical.vertical}
@@ -147,7 +147,7 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({
 
                   <div className="lg:col-span-5">
                     <span className="font-mono-tech text-[#525866] block text-[10px]">
-                      AREAS OF RESPONSIBILITY
+                      Supervised Matters
                     </span>
                     <p className="text-[14px] text-[#090D16] mt-1 leading-relaxed">
                       {vertical.responsibilities}
@@ -156,7 +156,6 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({
 
                   <div className="lg:col-span-3 lg:text-right space-y-2">
                     <span className="inline-flex items-center gap-1.5 font-mono-tech text-[#525866]">
-                      <MapPin className="w-3 h-3 text-[#9E7E43]" />
                       {vertical.office}
                     </span>
                     <p className="text-[12px] text-[#525866] leading-relaxed">

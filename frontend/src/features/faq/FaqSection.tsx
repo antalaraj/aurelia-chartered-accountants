@@ -13,39 +13,45 @@ interface FaqItem {
 const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'faq-services',
-    question: 'Does the firm assist both businesses and individual taxpayers?',
+    question: 'What types of entities and taxpayers does the firm assist?',
     answer:
-      'Yes. Engagements cover companies, LLPs, partnership firms, and individual taxpayers, spanning statutory and internal audits, annual income-tax computations and returns, monthly GST compliance, and corporate or FEMA filings.',
+      'Engagements cover private and unlisted companies, LLPs, partnership firms, and individual assessees. Work typically involves statutory or internal audits, annual income-tax computations and return preparation, GST reconciliations, financial due diligence, and MCA or FEMA compliance.',
   },
   {
     id: 'faq-audit-diff',
     question: 'What is the difference between statutory audit and internal audit?',
     answer:
-      'A statutory audit is required under law (such as the Companies Act, 2013) to report whether financial statements show a true and fair view. An internal audit reviews internal controls, expense approvals, inventory or billing processes, and compliance gaps to help management strengthen operations.',
+      'A statutory audit is mandated under legislation such as the Companies Act, 2013 or income-tax audit thresholds to examine financial statements and issue an independent report. An internal audit evaluates internal controls, procurement and payment approvals, inventory handling, and compliance gaps to assist management.',
   },
   {
     id: 'faq-docs',
-    question: 'What documents are usually needed before starting an audit or tax return?',
+    question: 'What information is generally needed before starting an audit or tax assignment?',
     answer:
-      'Depending on the service, typical records include the trial balance, bank statements and loan confirmations, GST returns (GSTR-1, GSTR-2B, GSTR-3B), purchase and sales registers, Form 26AS/AIS/TIS statements, TDS challans, and prior-year returns or audit reports.',
+      'Depending on the scope, engagements typically begin with the trial balance, bank statements and loan balance confirmations, purchase and sales registers, GST returns (GSTR-1, GSTR-2B, GSTR-3B), Form 26AS/AIS/TIS statements, TDS challans, and prior-year tax returns or audit reports.',
   },
   {
     id: 'faq-gst-support',
-    question: 'How does monthly GST compliance and reconciliation support work?',
+    question: 'How are monthly GST reconciliation and return preparation handled?',
     answer:
-      'Before each monthly due date, sales and purchase registers are checked against auto-drafted GSTR-2B statements so eligible Input Tax Credit, vendor mismatches, and ineligible credits are clearly separated prior to preparing GSTR-1 and GSTR-3B. Annual GSTR-9 and GSTR-9C reconciliations build on those monthly workings.',
+      'Purchase and sales ledgers are checked each month against Form GSTR-2B so eligible matched Input Tax Credit, pending supplier invoices, and restricted credits are identified prior to preparing GSTR-1 and GSTR-3B. Annual GSTR-9 and Form GSTR-9C reconciliations build on those monthly schedules.',
   },
   {
     id: 'faq-fees',
-    question: 'How are professional fees determined for an engagement?',
+    question: 'How are engagement scope and professional fees determined?',
     answer:
-      'Fees are based on the agreed scope of work, volume of accounting entries or returns, regulatory complexity, and statutory reporting timelines. Fee terms and deliverables are documented in an engagement letter before work begins.',
+      'Professional fees reflect the agreed scope of work, volume of accounting transactions or reconciliations, regulatory complexity, and statutory reporting obligations. Written scope, management responsibilities, and fee terms are documented in an engagement letter before work commences.',
+  },
+  {
+    id: 'faq-confidentiality',
+    question: 'How are client financial records and confidentiality handled?',
+    answer:
+      'In accordance with ICAI confidentiality rules, financial records and working papers are restricted to the engagement team and supervising partner. Visitors should not upload PAN, Aadhaar, bank statements, or confidential files to public web forms or the non-authenticated preview workspace.',
   },
   {
     id: 'faq-initiate',
-    question: 'What happens after submitting an online enquiry or consultation request?',
+    question: 'How is an initial enquiry handled, and what happens once an engagement is accepted?',
     answer:
-      'Enquiries are reviewed by the relevant engagement partner once active delivery is enabled, and an introductory call is arranged to confirm the scope, conflict-of-interest checks, and required documentation. Submitting an online form does not create a client-practitioner relationship.',
+      'Where an authorised contact channel is active, an initial enquiry is reviewed for scope and potential conflicts of interest. Formal professional work begins only after conflict screening, a written engagement letter, and agreed document schedules are put in place.',
   },
 ];
 
@@ -59,7 +65,7 @@ export const FaqSection: React.FC = () => {
   return (
     <section id="faqs" className="py-20 sm:py-28 bg-[#F7F7F5] border-b border-[#E2E4E9] overflow-x-clip">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <SectionTransition index="13" label="FREQUENTLY ASKED QUESTIONS" variant="eyebrow" />
+        <SectionTransition index="13" label="Frequently Asked Questions" variant="eyebrow" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
@@ -70,13 +76,11 @@ export const FaqSection: React.FC = () => {
             />
             <FadeUp y={14} delay={0.1}>
               <p className="text-[14.5px] text-[#525866] leading-relaxed">
-                General informational overview regarding assurance, taxation, diligence, and how
-                engagements are structured. Responses below do not constitute personalised legal or
-                tax advice.
+                Practical answers on documentation requirements, fee basis, confidentiality rules, and
+                how assignments proceed from initial scoping to reporting.
               </p>
             </FadeUp>
 
-            {/* Left Column Architectural Reference Diagram */}
             <FadeUp y={16} delay={0.16}>
               <div className="hidden lg:block bg-white border border-[#E2E4E9] p-5">
                 <svg viewBox="0 0 320 110" fill="none" className="w-full h-auto" aria-hidden="true">
@@ -89,7 +93,7 @@ export const FaqSection: React.FC = () => {
                   <path d="M48 24 L156 56 L256 88" stroke="#9E7E43" strokeOpacity="0.6" strokeWidth="1.2" />
                 </svg>
                 <p className="mt-2 font-mono-tech text-[10px] text-[#525866]">
-                  PRACTICE SCOPE · DOCUMENTATION · FEES · ENGAGEMENT STEPS
+                  Scope · Documentation · Confidentiality · Acceptance
                 </p>
               </div>
             </FadeUp>
@@ -124,7 +128,6 @@ export const FaqSection: React.FC = () => {
                           {item.question}
                         </span>
                       </div>
-                      {/* Animated Plus / Minus SVG */}
                       <svg
                         viewBox="0 0 16 16"
                         fill="none"

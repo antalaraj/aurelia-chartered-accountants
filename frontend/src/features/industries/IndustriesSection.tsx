@@ -21,8 +21,8 @@ const INDUSTRIES: IndustryItem[] = [
     shortLabel: 'Manufacturing',
     angleDeg: -90,
     considerations:
-      'Costing and inventory valuation controls, multi-plant GST input tax credit reconciliation, fixed asset capitalisation, and statutory CARO reporting.',
-    frameworks: 'CARO 2020 · Ind AS 2 · GST ITC Reconciliation',
+      'Inventory valuation and physical verification controls, multi-plant GST input tax credit matching against purchase registers, fixed asset capitalisation, and CARO reporting.',
+    frameworks: 'CARO 2020 · Ind AS 2 · GST ITC Controls',
     renderIllustration: () => (
       <svg viewBox="0 0 96 76" fill="none" className="w-24 h-20" aria-hidden="true">
         <path d="M12 64 V30 L34 42 V30 L56 42 V16 H82 V64 Z" stroke="#090D16" strokeWidth="1.4" />
@@ -37,8 +37,8 @@ const INDUSTRIES: IndustryItem[] = [
     shortLabel: 'BFSI',
     angleDeg: -45,
     considerations:
-      'Internal control reviews, Ind AS financial instrument recognition, income recognition and provisioning norms, and regulatory compliance monitoring.',
-    frameworks: 'Ind AS 109 · IFCoFR · Statutory Checks',
+      'Internal financial controls (IFCoFR), Ind AS financial instrument provisioning, payroll and vendor TDS compliance, and periodic regulatory reporting checks.',
+    frameworks: 'Ind AS 109 · IFCoFR · Regulatory Reporting',
     renderIllustration: () => (
       <svg viewBox="0 0 96 76" fill="none" className="w-24 h-20" aria-hidden="true">
         <path d="M14 28 L48 10 L82 28 Z" stroke="#090D16" strokeWidth="1.4" />
@@ -55,7 +55,7 @@ const INDUSTRIES: IndustryItem[] = [
     shortLabel: 'IT & SaaS',
     angleDeg: 0,
     considerations:
-      'Export of services zero-rated GST procedures, cross-border withholding tax and DTAA documentation, transfer pricing support, and revenue recognition.',
+      'Revenue cut-off verification, export of services LUT/GST compliance, payroll TDS and cross-border withholding documentation (Form 15CA/15CB), and receivable reconciliations.',
     frameworks: 'LUT / Exports · DTAA & 15CA/15CB · Ind AS 115',
     renderIllustration: () => (
       <svg viewBox="0 0 96 76" fill="none" className="w-24 h-20" aria-hidden="true">
@@ -91,8 +91,8 @@ const INDUSTRIES: IndustryItem[] = [
     shortLabel: 'Distribution',
     angleDeg: 90,
     considerations:
-      'Working capital cycle reviews, e-way bill and GSTR-2B reconciliation, TDS/TCS compliance on merchandise transactions, and margin variance controls.',
-    frameworks: 'GSTR-2B Tie-Out · E-Way Controls · Working Capital',
+      'Working capital monitoring, vendor and customer balance confirmations, e-way bill and GSTR-2B reconciliation, and TDS/TCS compliance on merchandise turnover.',
+    frameworks: 'GSTR-2B Tie-Out · Balance Confirmations · Working Capital',
     renderIllustration: () => (
       <svg viewBox="0 0 96 76" fill="none" className="w-24 h-20" aria-hidden="true">
         <rect x="14" y="16" width="28" height="28" stroke="#090D16" strokeWidth="1.4" />
@@ -161,7 +161,7 @@ export const IndustriesSection: React.FC = () => {
       className="py-20 sm:py-28 bg-white border-b border-[#E2E4E9]"
     >
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <SectionTransition index="06" label="SECTOR & REGULATORY CONTEXT" variant="eyebrow" />
+        <SectionTransition index="06" label="Sector Considerations" variant="eyebrow" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-14">
           <div className="lg:col-span-7">
@@ -173,9 +173,9 @@ export const IndustriesSection: React.FC = () => {
           </div>
           <FadeUp y={16} delay={0.1} className="lg:col-span-5">
             <p className="text-[14.5px] text-[#525866] leading-relaxed">
-              Statutory, GST, and accounting requirements differ across sectors. Select an industry
-              below for a factual reference summary of common regulatory considerations. This
-              overview does not represent an unverified client list.
+              Accounting, GST, TDS, and control requirements vary by industry structure. Select a
+              sector for a general summary of financial and compliance matters; this section does
+              not represent a client roster or sector endorsement.
             </p>
           </FadeUp>
         </div>

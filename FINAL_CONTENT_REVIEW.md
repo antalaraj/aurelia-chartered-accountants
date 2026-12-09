@@ -1,34 +1,35 @@
 # Final Content Review — Aurelia & Co. Chartered Accountants
 
-## 1. Sections Completely Reviewed & Rewritten
+## 1. Content Upgrade Summary
 
-All 16 website sections, overlay modals, static HTML metadata files, backend JSON datasets, and API response messages were audited and refined:
-- **Rewritten for natural Indian CA firm tone:** `HeroSection`, `AboutSection`, `ValuesSection`, `ApproachSection`, `PracticeAreasSection`, `IndustriesSection`, `MethodologySection`, `LifecycleSection`, `PartnersSection`, `InsightsSection`, `FaqSection`, `ContactSection`, `ComplianceCalendarSection`, `TaxEstimatorSection`, and `Footer`.
-- **Rewritten JSON Data & Metadata:** `practice_areas.json`, `insights.json`, `firm_config.json`, `demoData.ts`, and `index.html`.
-- **Visual Design & Functionality Preserved:** All custom SVG illustrations, GSAP ScrollTrigger sequences, `FadeUp` hierarchy, Recharts tax comparison, Client Workspace preview modal, Global Search modal, and honest backend `503`/`200` delivery reporting remain intact.
-
----
-
-## 2. Information Awaiting Formal Firm Confirmation
-
-Before commercial deployment, a partner or authorised firm officer must confirm in [firm_config.json](file:///d:/Aurelia%20%26%20Co.%20Chartered%20Accountants/backend/app/data/firm_config.json):
-1. **Verified Firm Registration Number (FRN)** and official ICAI constitution details (including whether to enable `establishedYearConfirmed`).
-2. **Confirmed Office Cities, Street Addresses, Telephone Numbers, and Emails** (prior to enabling `officesConfirmed`).
-3. **Authorised Partner Names, Membership Particulars (FCA/ACA), and Portraits** (only if publishing `leadershipPublished: true`).
-4. **Approved Services List:** Final confirmation that all four verticals (`Audit & Assurance`, `Direct & Indirect Tax`, `Transaction & Valuation` including IBBI Registered Valuer capacity, and `Corporate & FEMA`) match the firm's active practice mandate.
-5. **Production Enquiry Channel:** Supply `RESEND_API_KEY` / `CONTACT_TO_EMAIL` or `CRM_WEBHOOK_URL` environment variables so website forms deliver real client enquiries.
+Every section across the frontend components, backend APIs, JSON datasets, and HTML metadata was audited and upgraded for authentic Indian CA practice communication, strict factual honesty, and consistent editorial restraint:
+- **Removed AI-Style Marketing & Sample Data:** Eliminated buzzword triads, vague `"India Practice Desk"` labels, internal `"Verify CBIC / CBDT / MCA"` research notes from public APIs, `"Needs Verification"` statuses, and sample partner identities (`partners.json` cleared to `[]`).
+- **Upgraded Six-Stage Engagement Approach (`ApproachSection.tsx`):** Replaced abstract four-step agency copy with six clear operational steps (`Initial Discussion & Scope Clarification`, `Information & Documentation Requirements`, `Engagement Acceptance & Terms`, `Review, Verification & Execution`, `Communication of Findings & Deliverables`, `Follow-Up & Ongoing Compliance`) distinguishing general enquiries from formal engagement acceptance.
+- **Compliance Calendar Separation (`compliance.json`, `compliance_service.py`, `ComplianceCalendarSection.tsx`):** Upgraded schema (`title`, `authority`, `applicableTaxpayerCategory`, `financialYear`, `assessmentYear`, `reportingPeriod`, `dueDate`, `deadlineBasis`, `frequency`, `officialSourceUrl`, `notificationReference`, `verificationStatus`, `lastVerifiedDate`). Confirmed public calendar defaults to **0 confirmed entries**; unverified recurring entries appear only under the explicitly labelled **Provisional Schedule (Pending CA Review)** tab.
+- **Cautious Tax Estimator Framing (`tax_service.py`, `taxCalculator.ts`, `TaxEstimatorSection.tsx`):** Replaced assertive `"yields lower estimated liability"` wording with conditional `"Based on the information entered, the estimated liability is lower under..."` and added an explicit `"Calculation assumptions and exclusions"` panel covering FY/AY, Income-tax Act, 2025 / Finance Act, 2026 assumptions, rounding, and excluded income categories.
+- **Refined Reference Notes (`insights.json`, `InsightsSection.tsx`, `InsightModal.tsx`):** Trimmed to 4 focused, issue-led general notes (`GST Reconciliation`, `Statutory Audit Readiness`, `TDS Compliance`, `Working Capital Due Diligence`) with `audience`, `applicablePeriod`, `statutoryReference`, `adviceDistinction`, and `Pending CA review` attribution.
 
 ---
 
-## 3. Regulatory Content Requiring Professional CA Sign-Off
+## 2. Records & Articles Excluded Pending Verification
 
-1. **FY 2026–27 Income Tax Estimator (`tax_service.py` / `taxCalculator.ts`):** Technical sign-off by a practicing Chartered Accountant on the Income-tax Act, 2025 transition mapping (Section 202 regime / Section 156 rebate & marginal relief) and disclaimer completeness.
-2. **Compliance Reference Calendar (`compliance.json`):** Partner review of the 10 reference dates (`GSTR-1`, `GSTR-3B`, `GSTR-9/9C`, `Advance Tax`, `TDS Challan / 24Q-26Q-27Q`, `MGT-7`, `MSME-1`, `DPT-3`) before changing any entry's `verificationStatus` from `"Pending Verification"` to `"Verified"`.
-3. **ICAI Website & Conduct Compliance:** Final compliance review of the public page copy and footer ICAI Informational Notice under prevailing ICAI Council guidelines.
+- **Compliance Records Excluded from All Views:**
+  - `comp-2026-11-mgt7` (Form MGT-7 / MGT-7A — annual return due 60 days post-AGM; omitted because fixed date `Nov 29` assumed an illustrative `Sep 30` AGM).
+  - `comp-2026-12-gstr9` (GSTR-9 / GSTR-9C — excluded from recurring calendar pending verification of annual optionality threshold and prevailing CBIC extension notifications).
+- **Compliance Records Excluded from Confirmed Calendar (Shown Only in Provisional Tab):**
+  - All 8 recurring entries (`comp-2026-12-gstr1`, `comp-2026-12-advtax`, `comp-2026-12-gstr3b`, `comp-2026-12-belated-itr`, `comp-2027-01-tds-deposit`, `comp-2027-01-tds-q3`, `comp-2027-04-msme`, `comp-2027-06-dpt3`) remain excluded from the default Confirmed Calendar until a qualified CA confirms dates, notification references, and official source URLs.
+- **Technical Notes Excluded Pending CA Sign-Off:**
+  - `insight-ita-2025-transition` (Direct tax section renumbering commentary under Income-tax Act, 2025 — pending CA verification).
+  - `insight-fema-firms-governance` (Inbound share allotment FIRMS FC-GPR sequencing note — pending current RBI Master Direction review).
+  - `insight-regulatory-checklist-q3` (Pre-closing MSME/audit-trail checklist — pending circular verification).
 
 ---
 
-## 4. Remaining Content Risks
+## 3. Items Requiring Partner or Qualified CA Confirmation
 
-- **Illustrative Reference Notes (`insights.json`):** Although rewritten plainly and marked `"Illustrative Reference Note"`, a firm launching publicly should either populate authored partner briefings with verified dates or keep this section unpublished until approved publications are ready.
-- **Interactive Client Workspace Preview:** Remains an unauthenticated checklist preview; must not be marketed or used as a client document upload portal without proper authentication and encrypted storage.
+1. **Firm Registration & Constitution Details ([firm_config.json](file:///d:/Aurelia%20%26%20Co.%20Chartered%20Accountants/backend/app/data/firm_config.json)):** Firm Registration Number (FRN), verified establishment year (`establishedYearConfirmed`), verified office addresses/telephones/emails (`officesConfirmed`), and authorised partner names/ICAI memberships (`partners.json` + `leadershipPublished`).
+2. **Authorised Practice Scope:** Final sign-off on all described services, particularly confirming Registered Valuer eligibility prior to offering statutory Companies Act or FEMA valuations.
+3. **Compliance Calendar Verification:** Sign-off against current CBDT, CBIC, and MCA notifications before setting `verificationStatus: "Verified"`, `lastVerifiedDate`, and `officialSourceUrl` on any record.
+4. **FY 2026–27 Tax Estimator Rules:** Qualified CA legal review of slab, Section 156 / 202 transition assumptions, surcharge relief, and boundary rules in `tax_service.py` / `taxCalculator.ts`.
+5. **Technical Notes Publication Sign-Off:** Partner approval for attribution (e.g., `"Aurelia & Co. — Technical Note"`) and technical accuracy review dates in `insights.json`.
+6. **Verified Online Contact Delivery:** Configuration of `RESEND_API_KEY` + `CONTACT_RECIPIENT_EMAIL` or `CRM_WEBHOOK_URL` environment variables on Vercel before public enquiries are enabled.

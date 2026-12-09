@@ -4,17 +4,17 @@
 
 - **Command:** `.\.venv\Scripts\python.exe -m pytest -v` (in `backend/`)
 - **Environment:** Python 3.13.14, FastAPI 0.115.6, Pydantic 2.10.4, Pytest 8.3.4
-- **Result:** **20 passed in 0.82s** (0 failed, 1 warning)
+- **Result:** **20 passed in 0.61s** (0 failed, 1 AnyIO deprecation warning)
 
 ### Covered Test Cases
 - `tests/test_api.py` (15 tests):
-  - `GET /api/health` returns `200 OK`, `effective_environment`, `enquiryDeliveryConfigured`, `rateLimitingScope`, and `apiDocsExposed`
-  - `GET /api/firm-config` returns centralized firm identity without unresolved placeholder addresses or emails
+  - `GET /api/health` returns `200 OK`, `enquiryDeliveryConfigured`, `rateLimitingScope`, and `apiDocsExposed`
+  - `GET /api/firm-config` returns centralized firm identity without unverified public claims
   - `GET /api/practice-areas` returns 4 practice verticals
-  - `GET /api/compliance?category=GST&sort=asc` filters and sorts compliance items
-  - `GET /api/partners` hides unverified/unauthorised profiles when `leadershipPublished` is `false`
-  - `GET /api/insights?category=Taxation` filters insights
-  - `POST /api/tax/estimate` computes FY 2026–27 New vs Old regime totals
+  - `GET /api/compliance`: default `confirmed` scope returns `[]` (`confirmedTotal: 0`, `provisionalTotal: 8`), excluding unverified deadlines; `scope=provisional&category=GST` returns 2 provisional GST entries marked unverified
+  - `GET /api/partners` hides profiles when `leadershipPublished` is `false` (`partners.json` cleared to `[]`)
+  - `GET /api/insights?category=Taxation` returns the unattributed taxation reference note
+  - `POST /api/tax/estimate` computes FY 2026–27 New vs Old regime totals with conditional comparison wording
   - `GET /api/workspace/overview`, `GET /api/workspace/tasks`, `PATCH /api/workspace/tasks/{task_id}` toggles and restores task state
   - `POST /api/contact` returns `503 delivery_not_configured` when no email/CRM/durable store is configured
   - `POST /api/consultations` returns `503 delivery_not_configured` when unconfigured
@@ -34,21 +34,22 @@
 
 - **TypeScript Strict Check (`tsc -b`):** **Passed (0 errors)**
 - **ESLint (`eslint .`):** **Passed (0 errors, 0 warnings)**
-- **Vitest Suite (`vitest.mjs run`):** **2 test files, 10 passed (0 failed)** in 38.78s
+- **Vitest Suite (`vitest.mjs run`):** **2 test files, 10 passed (0 failed)** in 13.42s
   - `src/test/taxCalculator.test.ts` (4 tests): verified local FY 2026–27 slab logic, marginal relief, non-resident rules, and Old vs New comparison
-  - `src/test/App.test.tsx` (6 tests): verified custom SVG compositions, hidden unverified partner names and unconfirmed office cities (`Mumbai, Maharashtra`), interactive Values switcher (`Technical Competence`), `About Aurelia & Co.` heading, Practice Area slide-over sheet, Compliance filtering, FAQ accordion, honest Contact & Consultation errors when unavailable, Engagement Readiness Preview checklist, and Global Search
-- **Production Build (`vite.js build`):** **Passed in 17.73s**
-  - Output: `dist/index.html` (2.08 kB), `dist/assets/index-COtH-wos.css` (49.56 kB), `dist/assets/icons-B3lU07Nk.js` (12.98 kB), `dist/assets/motion-BSNCze2e.js` (254.32 kB), `dist/assets/charts-Dvgwrpmy.js` (387.88 kB), `dist/assets/index-Cw70B_hz.js` (435.21 kB)
+  - `src/test/App.test.tsx` (6 tests): verified custom SVG compositions, hidden unverified partner names and unconfirmed office cities, interactive Values switcher (`Professional Competence`), `About Aurelia & Co.` heading, Practice Area slide-over sheet, Confirmed Compliance Calendar empty state + Provisional Schedule filtering, FAQ accordion, honest Contact & Consultation unavailability alerts without claiming delivery, Engagement Readiness Preview checklist, and Global Search (`Corporate Compliance & FEMA`)
+- **Production Build (`vite.js build`):** **Passed in 5.64s**
+  - Output: `dist/index.html` (2.04 kB), `dist/assets/index-C8JB347A.css` (50.12 kB), `dist/assets/icons-B3lU07Nk.js` (12.98 kB), `dist/assets/motion-BSNCze2e.js` (254.32 kB), `dist/assets/charts-Dvgwrpmy.js` (387.88 kB), `dist/assets/index-To_8BhG2.js` (446.81 kB)
 
 ### Content & Authenticity Verification Summary
-- Placeholder copy / fake testimonials: None present (verified across JSON datasets & UI components)
-- Unverified partner profiles / unconfirmed office cities / establishment year claims: Withheld / gated (`leadershipPublished: false`, `officesConfirmed: false`, `establishedYearConfirmed: false`)
-- Regulatory & Tax references: **Income-tax Act, 2025** Sec. 202 / Sec. 156 (mapped from 87A) & Finance Act, 2026 disclaimers verified; all sample compliance due dates flagged `Pending Verification`
-- Honest contact & consultation submission states: Confirmed via unit/integration tests (`503 delivery_not_configured` prevents false success)
+- Sample partner names (`partners.json`, article authors, search/structured data): Removed completely (`partners.json = []`, `leadershipPublished: false`)
+- AI clichés & vague labels (`India Practice Desk`, buzzword triads, internal `"Verify CBIC..."` notes): Removed across source code and datasets (verified via repo-wide regex scan)
+- Compliance calendar separation: Confirmed public view excludes all unverified deadlines (`confirmedTotal: 0`); Provisional tab marks all 8 recurring rules as unverified
+- Tax estimator conditional framing: Conditional result wording + explicit `"Calculation assumptions and exclusions"` panel verified
+- Honest contact & consultation submission states: Confirmed via unit/integration tests (`503 delivery_not_configured`)
 
 ## 3. Unverified / Pending External Checks
 
 - **Interactive Chrome Browser QA:** Not completed (`DevToolsActivePort` unavailable on host Chrome).
 - **Live Transactional Email / CRM Delivery:** Not tested against a live provider (`RESEND_API_KEY` / `CRM_WEBHOOK_URL` not configured in production; tested via unit-test mocks only).
-- **Independent Statutory Verification:** Compliance calendar entries marked `Pending Verification` and FY 2026–27 tax calculator outputs have not been signed off by a qualified Chartered Accountant.
-- **Latest Production Redeploy Verification:** Recorded after GitHub push in final verification output.
+- **Independent Statutory Verification:** Confirmed calendar contains 0 entries until a qualified CA verifies dates and records `lastVerifiedDate` and `officialSourceUrl`. FY 2026–27 tax computation rules have not been signed off by a practising Chartered Accountant.
+- **Technical Notes Formal Sign-Off:** All 4 remaining reference notes in `insights.json` remain flagged `Pending CA review` until authorised partner attribution and review dates are supplied.

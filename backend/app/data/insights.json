@@ -1,96 +1,86 @@
 [
   {
-    "id": "insight-ita-2025-transition",
-    "title": "FY 2026–27 Direct Tax Overview Under the Income-tax Act, 2025",
-    "summary": "Overview of New Tax Regime slabs, ₹75,000 standard deduction for salaried individuals, and Sec. 156 rebate continuity (mapped from erstwhile Sec. 87A).",
-    "category": "Taxation",
-    "publishedAt": "Reference · FY 2026–27",
-    "author": "Illustrative Reference Note",
-    "readingTime": "4 min read",
-    "source": "Reference: Income-tax Act, 2025 (effective 1 April 2026) & Finance Act, 2026. Always verify official CBDT circulars.",
-    "isIllustrative": true,
-    "content": [
-      "Effective 1 April 2026, the Income-tax Act, 2025 replaces the Income-tax Act, 1961 for Tax Year 2026–27 alongside updates under the Finance Act, 2026. Section numbers have been reorganised—for instance, default tax regime provisions move to Section 202 and tax rebate rules to Section 156 (formerly Section 87A).",
-      "Under the New Tax Regime, resident individuals qualify for progressive tax rates up to ₹24,00,000, a ₹75,000 standard deduction on salary income, and a rebate of up to ₹60,000 where net normal-rate taxable income does not exceed ₹12,00,000 (excluding special-rate incomes such as capital gains), with marginal relief just above that limit.",
-      "Note: General informational summary only. Applicable exemptions, surcharges, and notification updates should be checked directly with official CBDT publications before filing."
-    ]
-  },
-  {
     "id": "insight-gst-2b-reconciliation",
-    "title": "Monthly GSTR-2B Reconciliation Against Purchase Registers",
-    "summary": "Practical separation of matched input tax credits, vendor mismatches, and ineligible credits before filing monthly GSTR-3B and annual GSTR-9.",
+    "title": "GST Reconciliation: Common Differences Between GSTR-2B and Purchase Records",
+    "summary": "Why monthly input tax credit registers diverge from portal statements and how separating timing gaps from ineligible credits prevents GSTR-3B errors.",
     "category": "GST",
-    "publishedAt": "Reference · FY 2026–27",
-    "author": "Illustrative Reference Note",
-    "readingTime": "4 min read",
-    "source": "Reference: CGST Act, 2017 & CGST Rules. Verify current CBIC circulars.",
+    "audience": "GST-registered businesses and finance teams claiming Input Tax Credit (ITC)",
+    "applicablePeriod": "FY 2026–27 (Monthly GSTR-2B / GSTR-3B cycle)",
+    "statutoryReference": "Central Goods and Services Tax Act, 2017 and CGST Rules",
+    "adviceDistinction": "General informational note only. Specific credit eligibility depends on invoice validity, vendor compliance, and current CBIC circulars.",
+    "publishedAt": "Pending CA review",
+    "author": "Editorial Information (Unattributed — Pending Partner Sign-Off)",
+    "readingTime": "3 min read",
+    "source": "General GST workflow reference based on CGST Act, 2017 and CGST Rules.",
     "isIllustrative": true,
     "content": [
-      "Input Tax Credit (ITC) mismatches between supplier GSTR-1 filings appearing in Form GSTR-2B and a business's purchase register frequently lead to GST scrutiny notices.",
-      "Reviewing purchase invoices before submitting Form GSTR-3B helps separate eligible matched invoices from invoices where the supplier has not yet filed or where credit is restricted under statute.",
-      "Keeping monthly reconciliation sheets on file reduces year-end effort when preparing Form GSTR-9 and Form GSTR-9C."
+      "Discrepancies between a company's purchase register and auto-drafted Form GSTR-2B remain one of the most frequent triggers for GST reconciliation notices. A mismatch does not always indicate a disputed expense; it often stems from timing differences when a supplier uploads invoices in GSTR-1 after the monthly cut-off.",
+      "Before filing Form GSTR-3B each month, finance teams benefit from grouping purchase invoices into three clear buckets: matched eligible credits, deferred credits awaiting supplier filing, and blocked or ineligible credits under statute.",
+      "Maintaining signed monthly reconciliation sheets alongside vendor follow-up records reduces manual rework during annual GSTR-9 and Form GSTR-9C preparation.",
+      "Note: This summary describes general accounting workflow considerations and does not substitute for transaction-specific advice under prevailing CBIC notifications."
     ]
   },
   {
-    "id": "insight-ifcofr-readiness",
-    "title": "Internal Financial Controls (IFCoFR) Evidence for Company Audits",
-    "summary": "Common documentation gaps in manual journal approvals, user access controls, and period-end cut-off checks during statutory audits.",
+    "id": "insight-statutory-audit-readiness",
+    "title": "Preparing for a Statutory Audit: Records and Internal Controls to Review",
+    "summary": "Core trial balance schedules, third-party confirmations, and approval logs finance teams should organise before statutory audit fieldwork starts.",
     "category": "Audit & Assurance",
-    "publishedAt": "Reference · FY 2026–27",
-    "author": "Illustrative Reference Note",
+    "audience": "Companies, audit committees, and controllers preparing annual financial statements",
+    "applicablePeriod": "FY 2026–27 Annual Audit Cycle",
+    "statutoryReference": "Companies Act, 2013 and ICAI Standards on Auditing",
+    "adviceDistinction": "General audit readiness summary. Audit scope and reporting obligations depend on entity size, CARO applicability, and IFCoFR requirements.",
+    "publishedAt": "Pending CA review",
+    "author": "Editorial Information (Unattributed — Pending Partner Sign-Off)",
     "readingTime": "4 min read",
-    "source": "Reference: Companies Act, 2013 & ICAI Standards on Auditing / IFCoFR Guidance.",
+    "source": "General audit planning summary under Companies Act, 2013 and ICAI Auditing Standards.",
     "isIllustrative": true,
     "content": [
-      "For companies covered under Internal Financial Controls over Financial Reporting (IFCoFR), auditors must see evidence that controls operated throughout the year rather than only at year-end.",
-      "Common audit queries stem from manual journal entries posted without documented review, overly broad accounting software access permissions, and missing physical inventory or cut-off records.",
-      "Retaining periodic sign-off records makes year-end substantive verification smoother for both finance staff and auditors."
+      "Audit delays usually occur when supporting sub-ledgers—such as aged receivables, fixed asset additions, or bank reconciliations—are compiled only after fieldwork begins. Preparing reconciled schedules against the final trial balance keeps verification focused and predictable.",
+      "For companies subject to Internal Financial Controls over Financial Reporting (IFCoFR), auditors look for evidence that approval and review controls operated throughout the year, not solely at March 31. Common gaps involve manual journal entries without documented review or unmonitored user permissions in accounting software.",
+      "Checking related-party transaction approvals, vendor ageing, and physical inventory counts prior to year-end allows management to resolve missing records early.",
+      "Note: General informational overview. Actual audit procedures are governed by applicable ICAI Standards on Auditing and a signed engagement letter."
     ]
   },
   {
-    "id": "insight-fema-firms-governance",
-    "title": "Companies Act and RBI FIRMS Steps for Inbound Share Allotments",
-    "summary": "Order of valuation certificates, bank remittance advices (FIRC), board allotments, and Form FC-GPR submission under FEMA rules.",
-    "category": "Corporate Law",
-    "publishedAt": "Reference · FY 2026–27",
-    "author": "Illustrative Reference Note",
-    "readingTime": "4 min read",
-    "source": "Reference: Companies Act, 2013 & FEMA (Non-Debt Instruments) Rules. Verify RBI Master Directions.",
+    "id": "insight-tds-deposits-quarterly",
+    "title": "TDS Compliance: Monthly Deposits and Quarterly Reporting",
+    "summary": "Key checks for matching challan payments, section classifications, and quarterly statements against general ledger expense heads.",
+    "category": "Taxation",
+    "audience": "Companies, LLPs, partnership firms, and deductors obligated to deduct tax at source",
+    "applicablePeriod": "FY 2026–27 (Monthly challans & quarterly TRACES filings)",
+    "statutoryReference": "Income-tax direct tax withholding rules & TRACES reporting procedures",
+    "adviceDistinction": "General procedural overview only. Exact deduction rates, thresholds, and lower-deduction certificates must be verified against prevailing law.",
+    "publishedAt": "Pending CA review",
+    "author": "Editorial Information (Unattributed — Pending Partner Sign-Off)",
+    "readingTime": "3 min read",
+    "source": "General procedural reference based on TRACES TDS challan and statement workflows.",
     "isIllustrative": true,
     "content": [
-      "When an Indian company allots equity or convertible instruments to a non-resident investor, procedures under both the Companies Act, 2013 and RBI Foreign Exchange Management (Non-Debt Instruments) Rules must be sequenced accurately.",
-      "Valuation reports from an eligible Registered Valuer or prescribed intermediary, inward remittance FIRC/KYC bank documents, and board allotment resolutions must match before filing Form FC-GPR on the RBI FIRMS portal.",
-      "Early coordination with the Authorised Dealer (AD) Bank helps avoid late submission fees or portal queries."
+      "Tax Deducted at Source (TDS) errors often come to light months after payment when expense ledgers are tallied against quarterly Form 24Q, 26Q, or 27Q statements. Misclassified sections, invalid PAN entries, or short challan allocations can trigger interest or default demands on TRACES.",
+      "Reconciling monthly vendor and payroll expense accounts directly against challan ITNS 281 deposits before closing each month helps confirm that deductions match statutory section thresholds and due dates.",
+      "For cross-border payments, checking vendor tax residency documents and applicable Double Taxation Avoidance Agreement provisions before remittance avoids retrospective withholding disputes.",
+      "Note: This overview provides general compliance context and is not a substitute for transaction-level tax advice or formal representation."
     ]
   },
   {
-    "id": "insight-qoe-working-capital",
-    "title": "Normalised Earnings and Working Capital in Financial Due Diligence",
-    "summary": "Examining one-off items, related-party transactions, and seasonal working capital swings before a transaction closes.",
+    "id": "insight-working-capital-diligence",
+    "title": "Working Capital Due Diligence: Areas Buyers Should Examine",
+    "summary": "Why single-date balance sheet snapshots distort recurring funding needs and which ageing, accrual, and GST items warrant closer inspection.",
     "category": "Financial Advisory",
-    "publishedAt": "Reference · FY 2026–27",
-    "author": "Illustrative Reference Note",
-    "readingTime": "4 min read",
-    "source": "Reference: ICAI Valuation Standards (2018) & general due diligence considerations.",
+    "audience": "Business buyers, investors, promoters, and CFOs evaluating M&A or financing",
+    "applicablePeriod": "Transaction & Financial Diligence Engagements",
+    "statutoryReference": "ICAI Valuation Standards (2018) and general financial due diligence practices",
+    "adviceDistinction": "General commercial diligence summary. Transaction adjustments depend on specific share purchase agreements and audited accounts.",
+    "publishedAt": "Pending CA review",
+    "author": "Editorial Information (Unattributed — Pending Partner Sign-Off)",
+    "readingTime": "3 min read",
+    "source": "General due diligence reference aligned with ICAI Valuation Standards (2018) concepts.",
     "isIllustrative": true,
     "content": [
-      "Headline profit figures rarely reflect recurring operating cashflows without checking for one-off income, personal expenses booked in the business, or unrecorded year-end accruals.",
-      "Similarly, reviewing average monthly working capital rather than a single balance sheet date helps buyers and sellers account fairly for seasonal receivables or inventory spikes."
-    ]
-  },
-  {
-    "id": "insight-regulatory-checklist-q3",
-    "title": "Year-End Accounting & Compliance Checks Before March Closing",
-    "summary": "Pre-closing review points covering related-party disclosures, 45-day MSME payable ageing, and accounting software audit trails.",
-    "category": "Regulatory Developments",
-    "publishedAt": "Reference · FY 2026–27",
-    "author": "Illustrative Reference Note",
-    "readingTime": "4 min read",
-    "source": "Reference: Companies Act, 2013 & Income-tax / MCA rules. Verify current circulars.",
-    "isIllustrative": true,
-    "content": [
-      "Before closing the books on March 31, finance teams typically review related-party approval limits, check Micro and Small Enterprise supplier balances unpaid beyond 45 days, and verify accounting software audit-trail logs.",
-      "Completing these reviews ahead of year-end gives management time to resolve missing documentation before statutory audit fieldwork starts."
+      "Headline profitability rarely captures the cash required to keep operations running after a transaction closes. Reviewing monthly working capital movements across 12 to 24 months helps distinguish seasonal inventory peaks from temporary year-end collection pushes.",
+      "Key items examined during financial diligence include long-overdue receivables without expected credit loss provisions, unrecorded statutory bonus or gratuity accruals, advances to related parties, and disputed indirect tax credits sitting on the balance sheet.",
+      "Agreeing on a clear definition of normalised working capital early in transaction discussions helps avoid closing adjustment disputes.",
+      "Note: General informational summary only. Statutory valuations or transaction opinions require a formally scoped engagement."
     ]
   }
 ]

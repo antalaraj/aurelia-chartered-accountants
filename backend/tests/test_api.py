@@ -32,11 +32,23 @@ def test_practice_areas_endpoint():
 
 
 def test_compliance_filter_and_search():
-    response = client.get("/api/compliance", params={"category": "GST", "sort": "asc"})
+    # Default confirmed scope must exclude provisional/unverified deadlines
+    confirmed_res = client.get("/api/compliance")
+    assert confirmed_res.status_code == 200
+    assert confirmed_res.json()["data"] == []
+    assert confirmed_res.json()["meta"]["confirmedTotal"] == 0
+    assert confirmed_res.json()["meta"]["provisionalTotal"] == 8
+
+    # Provisional scope returns categorised recurring statutory rules pending CA verification
+    response = client.get(
+        "/api/compliance",
+        params={"scope": "provisional", "category": "GST", "sort": "asc"},
+    )
     assert response.status_code == 200
     items = response.json()["data"]
-    assert len(items) >= 2
+    assert len(items) == 2
     assert all(item["category"] == "GST" for item in items)
+    assert all(item["verificationStatus"] != "Verified" for item in items)
 
 
 def test_partners_endpoint_hides_unverified_profiles():
@@ -121,7 +133,7 @@ def test_consultation_returns_503_when_no_delivery_configured():
             "consultation_type": "Audit & Assurance Briefing",
             "preferred_date": "2026-12-22",
             "preferred_time": "10:30 IST",
-            "office_preference": "Mumbai",
+            "office_preference": "Virtual Briefing",
         },
     )
     assert res.status_code == 503

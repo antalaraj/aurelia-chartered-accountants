@@ -12,16 +12,6 @@ interface InsightsSectionProps {
   onSelectArticle: (article: InsightArticle) => void;
 }
 
-const INSIGHT_CATEGORIES: InsightCategory[] = [
-  'All',
-  'Taxation',
-  'GST',
-  'Audit & Assurance',
-  'Corporate Law',
-  'Financial Advisory',
-  'Regulatory Developments',
-];
-
 const EditorialMarginSvg: React.FC = () => (
   <svg viewBox="0 0 360 190" fill="none" className="w-full h-auto" aria-hidden="true">
     <rect x="4" y="4" width="352" height="182" fill="#F7F7F5" stroke="#E2E4E9" />
@@ -40,7 +30,7 @@ const EditorialMarginSvg: React.FC = () => (
       letterSpacing="1.6"
       fontFamily="Geist Mono, monospace"
     >
-      ILLUSTRATIVE REFERENCE NOTE · AURELIA &amp; CO.
+      TECHNICAL REFERENCE · PENDING PARTNER REVIEW
     </text>
   </svg>
 );
@@ -51,6 +41,11 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({
   onSelectArticle,
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<InsightCategory>('All');
+
+  const categories = useMemo<InsightCategory[]>(() => {
+    const present = Array.from(new Set(insights.map((i) => i.category)));
+    return ['All', ...present];
+  }, [insights]);
 
   const visible = useMemo(
     () =>
@@ -66,45 +61,46 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({
   return (
     <section id="insights" className="py-20 sm:py-28 bg-white border-b border-[#E2E4E9]">
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-        <SectionTransition index="12" label="REFERENCE NOTES & COMMENTARY" />
+        <SectionTransition index="12" label="Technical Reference Notes" />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10">
           <div className="lg:col-span-7">
             <RevealText
               variant="word"
-              text="Reference Notes & Statutory Updates"
+              text="Technical Notes & Compliance Guides"
               className="font-display font-semibold text-[32px] sm:text-[42px] text-[#090D16]"
             />
           </div>
           <FadeUp y={16} delay={0.1} className="lg:col-span-5">
             <p className="text-[14px] text-[#525866] leading-relaxed">
-              Illustrative summaries covering Indian income-tax changes, GST reconciliations,
-              company audit controls, and ROC/FEMA compliance. Always refer to official statutory
-              notifications before relying on general notes.
+              Practical issue notes explaining recurring GST, audit, TDS, and working-capital
+              checks. All notes are unattributed general information awaiting formal partner review.
             </p>
           </FadeUp>
         </div>
 
         {/* Category Filter Tabs */}
-        <div className="flex flex-wrap gap-1.5 mb-8">
-          {INSIGHT_CATEGORIES.map((category) => {
-            const active = selectedCategory === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                onClick={() => setSelectedCategory(category)}
-                className={`px-3.5 py-2 text-[12.5px] font-medium border transition-colors ${
-                  active
-                    ? 'bg-[#090D16] text-white border-[#090D16]'
-                    : 'bg-[#F7F7F5] text-[#525866] border-[#E2E4E9] hover:text-[#090D16]'
-                }`}
-              >
-                {category}
-              </button>
-            );
-          })}
-        </div>
+        {categories.length > 2 && (
+          <div className="flex flex-wrap gap-1.5 mb-8">
+            {categories.map((category) => {
+              const active = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setSelectedCategory(category)}
+                  className={`px-3.5 py-2 text-[12.5px] font-medium border transition-colors ${
+                    active
+                      ? 'bg-[#090D16] text-white border-[#090D16]'
+                      : 'bg-[#F7F7F5] text-[#525866] border-[#E2E4E9] hover:text-[#090D16]'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -114,11 +110,11 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({
           </div>
         ) : visible.length === 0 ? (
           <div className="border border-[#E2E4E9] p-8 text-center text-[14px] text-[#525866]">
-            No articles match the selected category.
+            No technical notes match the selected category.
           </div>
         ) : (
           <div className="space-y-6">
-            {/* Editorial Magazine Lead Feature Brief */}
+            {/* Lead Note */}
             {leadArticle && (
               <motion.article
                 key={leadArticle.id}
@@ -129,9 +125,9 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({
               >
                 <div className="lg:col-span-7 p-7 sm:p-9 flex flex-col justify-between gap-6">
                   <div>
-                    <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#E2E4E9]">
+                    <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E2E4E9]">
                       <span className="font-mono-tech text-[#9E7E43]">
-                        FEATURE BRIEF · {leadArticle.category}
+                        {leadArticle.category} · {leadArticle.applicablePeriod}
                       </span>
                       <span className="font-mono-tech text-[#525866]">
                         {leadArticle.readingTime}
@@ -144,12 +140,16 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({
                     <p className="mt-3 text-[15px] text-[#525866] leading-relaxed max-w-2xl">
                       {leadArticle.summary}
                     </p>
+                    <p className="mt-3 text-[12.5px] text-[#525866]">
+                      <strong className="font-medium text-[#090D16]">Audience:</strong>{' '}
+                      {leadArticle.audience}
+                    </p>
                   </div>
 
                   <div className="pt-4 border-t border-[#E2E4E9] flex flex-wrap items-center justify-between gap-4">
-                    <div className="text-[12.5px] text-[#525866]">
+                    <div className="text-[12px] text-[#525866]">
                       <strong className="font-medium text-[#090D16]">{leadArticle.author}</strong>{' '}
-                      · {leadArticle.publishedAt} · {leadArticle.source}
+                      · Review status: {leadArticle.publishedAt}
                     </div>
                     <button
                       type="button"
@@ -157,7 +157,7 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({
                       className="inline-flex items-center gap-2 bg-[#090D16] text-white px-4 py-2 text-[13px] font-medium hover:bg-[#192134] transition-colors"
                     >
                       <BookOpen className="w-3.5 h-3.5 text-[#9E7E43]" />
-                      <span>Read Article</span>
+                      <span>Read Note</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
@@ -169,9 +169,17 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({
               </motion.article>
             )}
 
-            {/* Secondary Editorial Grid — Varied Publication Weights */}
+            {/* Secondary Notes Grid (balanced 3-column or 2-column row) */}
             {secondaryArticles.length > 0 && (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6">
+              <div
+                className={`grid grid-cols-1 gap-6 ${
+                  secondaryArticles.length === 1
+                    ? 'md:grid-cols-1'
+                    : secondaryArticles.length === 2
+                      ? 'md:grid-cols-2'
+                      : 'md:grid-cols-3'
+                }`}
+              >
                 {secondaryArticles.map((article, idx) => (
                   <motion.article
                     key={article.id}
@@ -182,13 +190,7 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({
                       delay: Math.min(idx * 0.05, 0.25),
                       ease: [0.16, 1, 0.3, 1],
                     }}
-                    className={`group relative border border-[#E2E4E9] bg-[#F7F7F5]/45 hover:bg-white hover:border-[#9E7E43] transition-colors p-6 sm:p-7 flex flex-col justify-between gap-6 ${
-                      idx === 0 && secondaryArticles.length >= 3
-                        ? 'md:col-span-2 lg:col-span-6'
-                        : secondaryArticles.length >= 3
-                          ? 'lg:col-span-3'
-                          : 'lg:col-span-6'
-                    }`}
+                    className="group relative border border-[#E2E4E9] bg-[#F7F7F5]/45 hover:bg-white hover:border-[#9E7E43] transition-colors p-6 sm:p-7 flex flex-col justify-between gap-6"
                   >
                     <span
                       aria-hidden="true"
@@ -206,16 +208,19 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({
                       <p className="mt-2.5 text-[13.5px] text-[#525866] leading-relaxed">
                         {article.summary}
                       </p>
+                      <p className="mt-3 text-[12px] text-[#525866]">
+                        <strong className="font-medium text-[#090D16]">Audience:</strong>{' '}
+                        {article.audience}
+                      </p>
                     </div>
 
                     <div className="pt-4 border-t border-[#E2E4E9] space-y-3">
-                      <div className="flex items-center justify-between text-[12px] text-[#525866]">
-                        <span>{article.author}</span>
-                        <span>{article.publishedAt}</span>
+                      <div className="text-[11.5px] text-[#525866]">
+                        {article.statutoryReference} · Review: {article.publishedAt}
                       </div>
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[11px] text-[#525866] truncate max-w-[60%]">
-                          {article.source}
+                          {article.applicablePeriod}
                         </span>
                         <button
                           type="button"
@@ -223,7 +228,7 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({
                           className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#090D16] hover:text-[#9E7E43] transition-colors shrink-0"
                         >
                           <BookOpen className="w-3.5 h-3.5" />
-                          <span>Read Article</span>
+                          <span>Read Note</span>
                           <ArrowUpRight className="w-3.5 h-3.5" />
                         </button>
                       </div>

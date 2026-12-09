@@ -169,7 +169,7 @@ export const MethodologySection: React.FC = () => {
       </div>
 
       <div className="relative max-w-[1320px] mx-auto px-5 sm:px-8">
-        <SectionTransition index="07" label="ASSURANCE & ADVISORY FRAMEWORK" dark />
+        <SectionTransition index="07" label="Assurance Framework" dark />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           {/* Sticky left overview */}

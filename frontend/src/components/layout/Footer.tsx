@@ -51,8 +51,8 @@ export const Footer: React.FC<FooterProps> = ({ firmConfig }) => {
               {firmConfig.establishedYearConfirmed && firmConfig.establishedYear
                 ? `Established in ${firmConfig.establishedYear}. `
                 : ''}
-              Chartered Accountancy, Statutory &amp; Internal Audit, Direct &amp; Indirect Taxation,
-              Valuation, and Corporate Compliance.
+              Informational practice portal governed by applicable ICAI ethical and reporting
+              standards.
             </p>
           </FadeUp>
           <FadeUp y={12} delay={0.12} className="flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-white/75">
@@ -135,19 +135,19 @@ export const Footer: React.FC<FooterProps> = ({ firmConfig }) => {
           <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10 border-b border-white/15">
             <FadeUp y={14} delay={0.06} className="py-8 md:pr-6 space-y-2">
               <span className="font-mono-tech text-[#9E7E43] text-[10px] block">
-                PRACTICE STRUCTURE
+                Engagement Governance
               </span>
               <h3 className="font-display text-[19px] font-medium text-white">
-                Chartered Accountancy Desks
+                Partner-Supervised Mandates
               </h3>
               <p className="text-[12.5px] text-white/65 leading-relaxed">
-                Audit &amp; Assurance, Direct &amp; Indirect Tax, Financial Diligence, and Corporate
-                Regulatory Compliance.
+                Formal assignments commence only after conflict screening and written engagement
+                acceptance.
               </p>
             </FadeUp>
             <FadeUp y={14} delay={0.12} className="py-8 md:px-6 space-y-2">
               <span className="font-mono-tech text-[#9E7E43] text-[10px] block">
-                STATUTORY JURISDICTION
+                Jurisdiction
               </span>
               <h3 className="font-display text-[19px] font-medium text-white">
                 Indian Regulatory Frameworks
@@ -159,14 +159,14 @@ export const Footer: React.FC<FooterProps> = ({ firmConfig }) => {
             </FadeUp>
             <FadeUp y={14} delay={0.18} className="py-8 md:pl-6 space-y-2">
               <span className="font-mono-tech text-[#9E7E43] text-[10px] block">
-                OFFICE VERIFICATION STATUS
+                Registration &amp; Offices
               </span>
               <h3 className="font-display text-[19px] font-medium text-white">
                 Pending Firm Confirmation
               </h3>
               <p className="text-[12.5px] text-white/65 leading-relaxed">
-                Specific city locations, street addresses, and partner particulars are published only
-                upon formal firm approval.
+                Firm Registration Number (FRN), verified street addresses, and partner profiles are
+                published only after formal firm approval.
               </p>
             </FadeUp>
           </div>
@@ -175,19 +175,17 @@ export const Footer: React.FC<FooterProps> = ({ firmConfig }) => {
         {/* ICAI Informational Disclaimer */}
         <FadeUp y={12} delay={0.12} className="pt-8 space-y-4">
           <div className="bg-white/[0.04] border border-white/10 p-4 sm:p-5 text-[12px] text-white/65 leading-relaxed">
-            <strong className="text-white/90 font-medium">ICAI Informational Notice:</strong> In
-            accordance with the guidelines of the Institute of Chartered Accountants of India (ICAI),
-            Chartered Accountancy firms are not permitted to solicit work or advertise through
-            public communications. This website is strictly informational in nature and provides
-            general practice overviews, indicative tax calculations, and reference statutory
-            calendars without constituting professional advice, solicitation, or a
-            client-practitioner relationship. Firm registration particulars and partner profiles are
-            published only upon formal partner confirmation.
+            <strong className="text-white/90 font-medium">ICAI Informational Notice:</strong> Under
+            guidelines issued by the Institute of Chartered Accountants of India (ICAI), Chartered
+            Accountancy firms may not solicit work or advertise via public websites. Content on this
+            site—including practice summaries, tax comparisons, and provisional compliance dates—is
+            strictly informational and does not constitute professional advice or a client
+            relationship.
           </div>
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11.5px] text-white/50 font-mono-tech">
             <span>© 2026 AURELIA &amp; CO. CHARTERED ACCOUNTANTS</span>
-            <span>LAST UPDATED: DECEMBER 2026</span>
+            <span>INFORMATIONAL PORTAL · ICAI REVIEW REQUIRED</span>
           </div>
         </FadeUp>
       </div>
