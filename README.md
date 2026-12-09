@@ -1,15 +1,12 @@
-# Aurelia & Co. — Chartered Accountants (Demonstration Platform)
+# Aurelia & Co. — Chartered Accountants
 
-A flagship demonstration web application for **Aurelia & Co. — Chartered Accountants** (Established 2004 · Mumbai, Ahmedabad, Bengaluru), built with a Swiss editorial aesthetic, React 19 + TypeScript + Tailwind CSS 4 frontend, and a lightweight FastAPI + JSON backend.
+Official web application for **Aurelia & Co. — Chartered Accountants** (Established 2004 · Mumbai, Ahmedabad, Bengaluru), covering Statutory & Internal Audit, Direct & Indirect Taxation, Transaction & Valuation Advisory, Corporate & FEMA Compliance, regulatory reference tools, and client enquiry intake.
 
-> **Important Demonstration Notice:**  
-> This application is a technical demonstration prototype. All partner profiles, statutory due dates, compliance trackers, sample documents, and tax estimates are illustrative demonstration data only. Do not upload real confidential client documents or rely on sample figures as verified statutory advice.
+## Architecture & Technology Stack
 
-## Technology Stack
-
-- **Frontend:** React 19, TypeScript (strict), Vite, Tailwind CSS 4, Motion (`motion/react`), GSAP + ScrollTrigger, Lucide React, Recharts, Vitest + React Testing Library.
-- **Backend:** Python 3.12+, FastAPI, Pydantic v2, Uvicorn, local JSON demonstration datasets, Pytest.
-- **Deployment Targets:** Vercel (Frontend) & Render (Backend), with GitHub source control.
+- **Frontend (`frontend/`):** React 19, TypeScript (strict), Vite, Tailwind CSS 4, Motion (`motion/react`), GSAP + ScrollTrigger, Lucide React, Recharts, Vitest + React Testing Library.
+- **Backend (`backend/`):** Python 3.12+, FastAPI, Pydantic v2, Uvicorn, JSON-backed reference datasets, Pytest.
+- **Deployment (`vercel.json`):** Unified Vercel Services configuration serving `frontend/` at `/` and `backend/` (`aurelia-co-api`) at `/api/*`.
 
 ## Repository Structure
 
@@ -18,32 +15,33 @@ A flagship demonstration web application for **Aurelia & Co. — Chartered Accou
 ├── backend/
 │   ├── app/
 │   │   ├── api/            # FastAPI routers (/api/*)
-│   │   ├── data/           # Local JSON demonstration datasets
-│   │   ├── schemas/        # Pydantic request & response schemas
-│   │   ├── services/       # Service layer (JSON loader, tax engine, workspace demo)
+│   │   ├── data/           # Firm config, practice areas, compliance, insights, workflow data
+│   │   ├── schemas/        # Pydantic request & response validation schemas
+│   │   ├── services/       # Business logic, tax calculation, delivery & rate-limit guards
 │   │   ├── config.py       # Environment configuration
-│   │   └── main.py         # FastAPI app, CORS, rate limiting, error handlers
+│   │   └── main.py         # FastAPI application, CORS, middleware & error handlers
 │   ├── tests/              # Pytest unit & API integration tests
+│   ├── main.py             # Vercel Services FastAPI entrypoint
 │   ├── requirements.txt
 │   └── .env.example
 ├── frontend/
-│   ├── public/             # robots.txt, sitemap.xml
+│   ├── public/             # Editorial office photography, robots.txt, sitemap.xml
 │   ├── src/
+│   │   ├── config/         # Centralized public firm configuration defaults
 │   │   ├── components/     # Wordmark, Header, GlobalSearchModal, Footer, animations
-│   │   ├── features/       # Hero, Metrics, Practice Areas, Methodology, Compliance, Tax, Partners, Workspace, Insights
-│   │   ├── services/       # Typed API client & demo fallback data
-│   │   ├── styles/         # Tailwind CSS 4 + design tokens
-│   │   ├── test/           # Vitest setup & tests
+│   │   ├── features/       # Hero, About, Values, Approach, Practice Areas, Industries, Framework, Lifecycle, Compliance, Tax Estimator, Leadership, Insights, FAQ, Contact, Engagement Readiness Preview
+│   │   ├── services/       # Typed API client
+│   │   ├── styles/         # Tailwind CSS 4 & design tokens
+│   │   ├── test/           # Vitest setup & test suites
 │   │   └── types/          # Strict TypeScript interfaces
-│   ├── vercel.json
 │   └── .env.example
-├── render.yaml
+├── vercel.json             # Unified Vercel Services configuration
 ├── ARCHITECTURE.md
 ├── DEPLOYMENT_GUIDE.md
 └── TESTING_REPORT.md
 ```
 
-## Quick Local Run
+## Local Development
 
 ### 1. Backend (FastAPI)
 
@@ -55,7 +53,7 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 ```
 
-Swagger API documentation is available at `http://127.0.0.1:8000/docs` and health check at `http://127.0.0.1:8000/api/health`.
+Health endpoint: `http://127.0.0.1:8000/api/health` (Swagger UI is enabled in local development at `http://127.0.0.1:8000/api/docs` and disabled by default in production).
 
 ### 2. Frontend (React + Vite)
 
@@ -65,11 +63,12 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`. Vite proxies `/api/*` requests to `http://127.0.0.1:8000` automatically when `VITE_API_BASE_URL` is omitted, or uses `VITE_API_BASE_URL` when configured.
+Open `http://localhost:5173`. Vite proxies `/api/*` requests to `http://127.0.0.1:8000` automatically when `VITE_API_BASE_URL` is unset.
 
-## Key API Endpoints
+## API Endpoints
 
 - `GET /api/health`
+- `GET /api/firm-config`
 - `GET /api/practice-areas`
 - `GET /api/compliance`
 - `GET /api/partners`
@@ -78,4 +77,13 @@ Open `http://localhost:5173`. Vite proxies `/api/*` requests to `http://127.0.0.
 - `GET /api/workspace/overview`
 - `GET /api/workspace/tasks`
 - `PATCH /api/workspace/tasks/{task_id}`
+- `GET /api/contact/status`
+- `POST /api/contact`
 - `POST /api/consultations`
+
+## Technical & Configuration Notes
+
+- **Firm Details & Leadership Verification:** Partner profiles (`backend/app/data/partners.json`) and office street/telephone/email fields (`backend/app/data/firm_config.json`) remain unpublished until verified and explicitly enabled (`leadershipPublished: true` with authorised profile flags).
+- **Enquiry Delivery:** `/api/contact` and `/api/consultations` require an active configured destination (`RESEND_API_KEY` + `CONTACT_RECIPIENT_EMAIL`, `CRM_WEBHOOK_URL`, or non-serverless `ENABLE_LOCAL_FILE_STORAGE`) and return `503` otherwise rather than claiming delivery.
+- **Engagement Readiness Preview:** The workspace modal is a non-authenticated browser-session checklist preview; it does not accept file uploads or persist client records.
+- **Compliance & Tax Reference:** Compliance calendar entries marked `Pending Verification` and FY 2026–27 tax calculations are indicative reference materials; verify prevailing CBIC, CBDT, MCA, and ICAI notifications prior to reliance.

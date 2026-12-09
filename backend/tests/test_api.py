@@ -205,3 +205,51 @@ def test_contact_returns_502_when_external_provider_fails(monkeypatch):
         monkeypatch.delenv("CRM_WEBHOOK_URL", raising=False)
         get_settings.cache_clear()
         reset_submission_guards()
+
+
+def test_durable_file_store_reports_storage_not_email_delivery(monkeypatch, tmp_path):
+    reset_submission_guards()
+    store_file = tmp_path / "enquiries.jsonl"
+    monkeypatch.setenv("ENABLE_LOCAL_FILE_STORAGE", "true")
+    monkeypatch.setenv("SUBMISSION_STORE_PATH", str(store_file))
+    get_settings.cache_clear()
+
+    try:
+        res = client.post(
+            "/api/contact",
+            json={
+                "name": "Aditi Kulkarni",
+                "email": "aditi@company.in",
+                "contact_number": "+91 98200 33333",
+                "service_of_interest": "Corporate & FEMA",
+                "message": "Requesting secretarial compliance checklist information.",
+            },
+        )
+        assert res.status_code == 200
+        data = res.json()["data"]
+        assert data["status"] == "stored"
+        assert data["delivery_channel"] == "durable_file_store"
+        assert "intake store" in data["message"].lower()
+        assert "delivered" not in data["message"].lower()
+        assert store_file.exists()
+    finally:
+        monkeypatch.delenv("ENABLE_LOCAL_FILE_STORAGE", raising=False)
+        monkeypatch.delenv("SUBMISSION_STORE_PATH", raising=False)
+        get_settings.cache_clear()
+        reset_submission_guards()
+
+
+def test_production_settings_hide_docs_and_exclude_localhost_cors(monkeypatch):
+    monkeypatch.setenv("VERCEL", "1")
+    monkeypatch.setenv("VERCEL_ENV", "production")
+    get_settings.cache_clear()
+    try:
+        s = get_settings()
+        assert s.is_production is True
+        assert s.expose_api_docs is False
+        assert "https://aurelia-chartered-accountants.vercel.app" in s.allowed_origins
+        assert not any("localhost" in origin for origin in s.allowed_origins)
+    finally:
+        monkeypatch.delenv("VERCEL", raising=False)
+        monkeypatch.delenv("VERCEL_ENV", raising=False)
+        get_settings.cache_clear()

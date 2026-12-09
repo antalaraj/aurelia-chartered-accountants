@@ -95,7 +95,8 @@ export const ComplianceCalendarSection: React.FC<ComplianceCalendarSectionProps>
             <div className="bg-white border border-[#E2E4E9] p-3.5 flex items-start gap-2.5 text-[12px] text-[#525866]">
               <AlertTriangle className="w-4 h-4 text-[#9E7E43] shrink-0 mt-0.5" />
               <span>
-                Indicative statutory calendar for general reference. Verify applicable CBIC,
+                Entries marked <strong>Pending Verification</strong> are indicative reference dates
+                and are not published as confirmed statutory deadlines. Verify prevailing CBIC,
                 CBDT, and MCA notifications prior to statutory filing.
               </span>
             </div>
@@ -253,8 +254,20 @@ export const ComplianceCalendarSection: React.FC<ComplianceCalendarSectionProps>
                           {item.status}
                         </span>
                       </td>
-                      <td className="py-4 px-5 text-[11.5px] text-[#525866]">
-                        {item.verificationSource}
+                      <td className="py-4 px-5 text-[11.5px] text-[#525866] space-y-1">
+                        <span
+                          className={`inline-flex items-center px-2 py-0.5 text-[10.5px] font-medium border ${
+                            item.verificationStatus === 'Verified'
+                              ? 'bg-[#10B981]/10 text-[#047857] border-[#10B981]/30'
+                              : 'bg-amber-50 text-amber-800 border-amber-200'
+                          }`}
+                        >
+                          {item.verificationStatus}
+                        </span>
+                        <div className="text-[#090D16]">{item.verificationSource}</div>
+                        <div className="text-[11px] text-[#525866]">
+                          Verified on: {item.verificationDate}
+                        </div>
                       </td>
                     </tr>
                   ))}
@@ -288,9 +301,20 @@ export const ComplianceCalendarSection: React.FC<ComplianceCalendarSectionProps>
                       <strong className="text-[#090D16]">Applicability:</strong>{' '}
                       {item.applicableEntity}
                     </p>
-                    <p className="text-[11.5px] text-[#525866]/85 pt-1 border-t border-[#E2E4E9]">
-                      {item.verificationSource}
-                    </p>
+                    <div className="text-[11.5px] text-[#525866]/85 pt-2 border-t border-[#E2E4E9] space-y-1">
+                      <span
+                        className={`inline-flex items-center px-2 py-0.5 text-[10.5px] font-medium border ${
+                          item.verificationStatus === 'Verified'
+                            ? 'bg-[#10B981]/10 text-[#047857] border-[#10B981]/30'
+                            : 'bg-amber-50 text-amber-800 border-amber-200'
+                        }`}
+                      >
+                        {item.verificationStatus}
+                      </span>
+                      <p>
+                        {item.verificationSource} · {item.verificationDate}
+                      </p>
+                    </div>
                   </div>
                 </article>
               ))}

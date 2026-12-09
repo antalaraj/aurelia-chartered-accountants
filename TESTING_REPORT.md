@@ -4,23 +4,25 @@
 
 - **Command:** `.\.venv\Scripts\python.exe -m pytest -v` (in `backend/`)
 - **Environment:** Python 3.13.14, FastAPI 0.115.6, Pydantic 2.10.4, Pytest 8.3.4
-- **Result:** **18 passed in 0.66s** (0 failed)
+- **Result:** **20 passed in 0.61s** (0 failed)
 
 ### Covered Test Cases
-- `tests/test_api.py` (13 tests):
-  - `GET /api/health` returns `200 OK` and `enquiryDeliveryConfigured` state
+- `tests/test_api.py` (15 tests):
+  - `GET /api/health` returns `200 OK`, `effective_environment`, `enquiryDeliveryConfigured`, `rateLimitingScope`, and `apiDocsExposed`
   - `GET /api/firm-config` returns centralized firm identity without unresolved placeholder addresses or emails
   - `GET /api/practice-areas` returns 4 practice verticals
   - `GET /api/compliance?category=GST&sort=asc` filters and sorts compliance items
-  - `GET /api/partners` hides unverified partner profiles when `leadershipPublished` is `false`
+  - `GET /api/partners` hides unverified/unauthorised profiles when `leadershipPublished` is `false`
   - `GET /api/insights?category=Taxation` filters insights
   - `POST /api/tax/estimate` computes FY 2026–27 New vs Old regime totals
   - `GET /api/workspace/overview`, `GET /api/workspace/tasks`, `PATCH /api/workspace/tasks/{task_id}` toggles and restores task state
   - `POST /api/contact` returns `503 delivery_not_configured` when no email/CRM/durable store is configured
   - `POST /api/consultations` returns `503 delivery_not_configured` when unconfigured
   - `POST /api/contact` rejects bot honeypot field (`422`)
-  - `POST /api/contact` delivers via mocked Resend email (`200`, `AUR-CNT-*`, zero real emails sent) and rejects duplicates (`409 duplicate_submission`)
-  - `POST /api/contact` returns `502 delivery_failed` when external CRM webhook fails
+  - `POST /api/contact` delivers via mocked `httpx.post` Resend mock (`200`, `AUR-CNT-*`; no real emails sent) and rejects duplicates (`409 duplicate_submission`)
+  - `POST /api/contact` returns `502 delivery_failed` when mocked CRM webhook fails
+  - `POST /api/contact` with `ENABLE_LOCAL_FILE_STORAGE=true` persists to `SUBMISSION_STORE_PATH`, returns `status: "stored"`, and explicitly avoids email delivery claims
+  - Production settings (`VERCEL=1`, `VERCEL_ENV=production`) disable `/api/docs` exposure (`expose_api_docs: False`) and exclude `localhost` from CORS `allowed_origins`
 - `tests/test_tax_service.py` (5 tests):
   - Resident salaried ₹12,75,000 yields `₹0` tax under New Regime (`₹75,000` std. deduction + `₹60,000` Sec 87A rebate)
   - Marginal relief just above `₹12,00,000` taxable income caps base tax to excess income
@@ -28,14 +30,19 @@
   - Resident super-senior (80+) exemption up to `₹5,00,000` under Old Regime
   - New Regime surcharge capped at `25%` vs Old Regime `37%` above `₹5 Cr`
 
-## 2. Automated Frontend Suite (TypeScript + Vitest + Vite Build)
+## 2. Automated Frontend Checks (TypeScript, ESLint, Vitest & Vite Build)
 
-- **TypeScript Strict Check:** `node ./node_modules/typescript/bin/tsc -b` — **Passed (0 errors)**
-- **Vitest Suite:** `node ./node_modules/vitest/vitest.mjs run` — **2 test files, 10 passed (0 failed)**
+- **TypeScript Strict Check (`tsc -b`):** **Passed (0 errors)**
+- **ESLint (`eslint .`):** **Passed (0 errors, 0 warnings)**
+- **Vitest Suite (`vitest.mjs run`):** **2 test files, 10 passed (0 failed)** in 11.72s
   - `src/test/taxCalculator.test.ts` (4 tests): verified local FY 2026–27 slab logic, marginal relief, non-resident rules, and Old vs New comparison
-  - `src/test/App.test.tsx` (6 tests): verified redesigned Editorial Hero, About Us, Vision/Mission/Values, Industries, hidden unverified partner names, Practice Area slide-over sheet, Compliance filtering, FAQ accordion, honest Contact & Consultation errors when unconfigured, Engagement Readiness Preview checklist, and Global Search
-- **Production Build:** `node ./node_modules/vite/bin/vite.js build` — **Passed in ~6s**
+  - `src/test/App.test.tsx` (6 tests): verified Editorial Hero, About Us, Vision/Mission/Values, Industries, hidden unverified partner names, Practice Area slide-over sheet, Compliance filtering, FAQ accordion, honest Contact & Consultation errors when unavailable, Engagement Readiness Preview checklist, and Global Search
+- **Production Build (`vite.js build`):** **Passed in 4.90s**
+  - Output: `dist/index.html` (2.10 kB), `dist/assets/index-*.css` (41.43 kB), `dist/assets/icons-*.js` (12.69 kB), `dist/assets/motion-*.js` (254.32 kB), `dist/assets/index-*.js` (365.27 kB), `dist/assets/charts-*.js` (387.88 kB)
 
-## 3. Live Production Deployment Verification (`https://aurelia-chartered-accountants.vercel.app`)
+## 3. Unverified / Pending External Checks
 
-- Verified live routes returning `200 OK`: `/`, `/images/hero-office.jpg`, `/images/about-practice.jpg`, `/api/health`, `/api/practice-areas`, `/api/compliance`, `/api/partners`, `/api/insights`, `/api/firm-config`, and honest `503 delivery_not_configured` on unconfigured `/api/contact`.
+- **Interactive Chrome Browser QA:** Not completed (`DevToolsActivePort` unavailable on host Chrome).
+- **Live Transactional Email / CRM Delivery:** Not tested against a live provider (`RESEND_API_KEY` / `CRM_WEBHOOK_URL` not configured in production; tested via unit-test mocks only).
+- **Independent Statutory Verification:** Compliance calendar entries marked `Pending Verification` and FY 2026–27 tax calculator outputs have not been signed off by a qualified Chartered Accountant.
+- **Latest Production Redeploy Verification:** Recorded after GitHub push in final verification output.

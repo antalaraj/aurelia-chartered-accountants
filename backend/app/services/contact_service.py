@@ -29,14 +29,27 @@ def record_contact_enquiry(
         },
     )
 
+    if channel == "durable_file_store":
+        msg = (
+            f"Your enquiry regarding {payload.service_of_interest} has been recorded in the "
+            f"configured intake store under reference {ref_code}. External email was not dispatched."
+        )
+    elif channel == "crm_webhook":
+        msg = (
+            f"Thank you. Your enquiry regarding {payload.service_of_interest} has been delivered "
+            f"to the firm's intake CRM under reference {ref_code}."
+        )
+    else:
+        msg = (
+            f"Thank you. Your enquiry regarding {payload.service_of_interest} has been delivered "
+            f"to the firm's enquiry inbox under reference {ref_code}."
+        )
+
     return ContactEnquiryConfirmation(
         reference_id=ref_code,
         submitted_at=submitted_at,
         service_of_interest=payload.service_of_interest,
         status=status,  # type: ignore[arg-type]
         delivery_channel=channel,
-        message=(
-            f"Thank you. Your enquiry regarding {payload.service_of_interest} has been "
-            f"received under reference {ref_code}."
-        ),
+        message=msg,
     )

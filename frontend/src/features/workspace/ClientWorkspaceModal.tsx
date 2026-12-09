@@ -176,11 +176,16 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
         full_name: form.full_name.trim(),
         email: form.email.trim(),
       });
+      const isStoredOnly = res.delivery_channel === 'durable_file_store';
       setConfirmation(res);
       pushToast({
         tone: 'success',
-        title: `Consultation Request Delivered (${res.reference_id})`,
-        description: `Dispatched via ${res.delivery_channel}.`,
+        title: isStoredOnly
+          ? `Consultation Request Stored (${res.reference_id})`
+          : `Consultation Request Delivered (${res.reference_id})`,
+        description: isStoredOnly
+          ? 'Saved to the configured intake store.'
+          : `Delivered via ${res.delivery_channel === 'email' ? 'transactional email' : 'CRM intake'}.`,
       });
     } catch (err) {
       const msg =
@@ -516,14 +521,18 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                         <div className="border border-[#10B981] bg-[#10B981]/[0.04] p-6 space-y-4">
                           <div className="flex items-center justify-between gap-3">
                             <span className="font-mono-tech text-[#047857]">
-                              REQUEST DELIVERED
+                              {confirmation.delivery_channel === 'durable_file_store'
+                                ? 'REQUEST STORED'
+                                : 'REQUEST DELIVERED'}
                             </span>
                             <span className="font-mono-tech text-[#090D16] border border-[#E2E4E9] bg-white px-2.5 py-1">
                               {confirmation.reference_id}
                             </span>
                           </div>
                           <h3 className="font-display text-[22px] font-semibold text-[#090D16]">
-                            Consultation Request Delivered
+                            {confirmation.delivery_channel === 'durable_file_store'
+                              ? 'Consultation Request Saved'
+                              : 'Consultation Request Delivered'}
                           </h3>
                           <p className="text-[14px] text-[#090D16] leading-relaxed">
                             {confirmation.message}
@@ -548,9 +557,17 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                               </dd>
                             </div>
                             <div>
-                              <dt className="font-mono-tech text-[#525866]">DELIVERY CHANNEL</dt>
-                              <dd className="font-medium mt-0.5 font-mono">
-                                {confirmation.delivery_channel}
+                              <dt className="font-mono-tech text-[#525866]">
+                                {confirmation.delivery_channel === 'durable_file_store'
+                                  ? 'STORAGE CHANNEL'
+                                  : 'DELIVERY CHANNEL'}
+                              </dt>
+                              <dd className="font-medium mt-0.5">
+                                {confirmation.delivery_channel === 'durable_file_store'
+                                  ? 'Local intake store (no email sent)'
+                                  : confirmation.delivery_channel === 'email'
+                                    ? 'Transactional email'
+                                    : 'CRM intake webhook'}
                               </dd>
                             </div>
                           </dl>

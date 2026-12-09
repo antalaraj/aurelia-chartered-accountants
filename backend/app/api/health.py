@@ -13,8 +13,14 @@ def health_check() -> dict:
         "data": {
             "service": settings.app_name,
             "version": settings.app_version,
-            "environment": settings.environment,
+            "environment": settings.effective_environment,
             "timestamp": datetime.now(timezone.utc).isoformat(),
             "enquiryDeliveryConfigured": settings.enquiry_delivery_configured,
+            "rateLimitingScope": (
+                "per-instance-in-memory (serverless)"
+                if settings.is_serverless
+                else "in-memory"
+            ),
+            "apiDocsExposed": settings.expose_api_docs,
         },
     }

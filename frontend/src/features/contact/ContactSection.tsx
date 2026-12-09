@@ -56,11 +56,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ firmConfig }) =>
         contact_number: form.contact_number.trim(),
         message: form.message.trim(),
       });
+      const isStoredOnly = response.delivery_channel === 'durable_file_store';
       setConfirmation(response);
       pushToast({
         tone: 'success',
-        title: `Enquiry Delivered (${response.reference_id})`,
-        description: `Dispatched via ${response.delivery_channel}.`,
+        title: isStoredOnly
+          ? `Enquiry Stored (${response.reference_id})`
+          : `Enquiry Delivered (${response.reference_id})`,
+        description: isStoredOnly
+          ? 'Saved to the configured intake store.'
+          : `Delivered via ${response.delivery_channel === 'email' ? 'transactional email' : 'CRM intake'}.`,
       });
     } catch (err) {
       const msg =
@@ -138,20 +143,31 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ firmConfig }) =>
             <div className="bg-white border border-[#10B981] p-6 sm:p-8 space-y-4">
               <div className="flex items-center justify-between gap-3">
                 <span className="font-mono-tech text-[#047857] inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4" /> ENQUIRY DELIVERED
+                  <CheckCircle2 className="w-4 h-4" />{' '}
+                  {confirmation.delivery_channel === 'durable_file_store'
+                    ? 'ENQUIRY STORED'
+                    : 'ENQUIRY DELIVERED'}
                 </span>
                 <span className="font-mono-tech text-[#090D16] border border-[#E2E4E9] px-2.5 py-1">
                   {confirmation.reference_id}
                 </span>
               </div>
               <h3 className="font-display text-[22px] font-semibold text-[#090D16]">
-                Thank You for Reaching Out
+                {confirmation.delivery_channel === 'durable_file_store'
+                  ? 'Enquiry Saved to Intake Store'
+                  : 'Thank You for Reaching Out'}
               </h3>
               <p className="text-[14.5px] text-[#525866] leading-relaxed">{confirmation.message}</p>
               <p className="text-[12px] text-[#525866]">
                 Service of interest:{' '}
-                <strong className="text-[#090D16]">{confirmation.service_of_interest}</strong> ·
-                Channel: <span className="font-mono">{confirmation.delivery_channel}</span>.
+                <strong className="text-[#090D16]">{confirmation.service_of_interest}</strong> ·{' '}
+                {confirmation.delivery_channel === 'durable_file_store'
+                  ? 'Storage channel: durable intake store (no email sent).'
+                  : `Delivery channel: ${
+                      confirmation.delivery_channel === 'email'
+                        ? 'transactional email'
+                        : 'CRM webhook'
+                    }.`}{' '}
                 Submitting an enquiry does not establish a client-practitioner relationship.
               </p>
               <button

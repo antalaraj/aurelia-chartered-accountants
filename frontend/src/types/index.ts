@@ -24,6 +24,8 @@ export type ComplianceStatus =
   | 'Annual Statutory'
   | 'Needs Verification';
 
+export type VerificationStatus = 'Verified' | 'Pending Verification';
+
 export interface ComplianceItem {
   id: string;
   dueDate: string;
@@ -34,7 +36,9 @@ export interface ComplianceItem {
   filingPeriod: string;
   status: ComplianceStatus;
   applicableEntity: string;
+  verificationStatus: VerificationStatus;
   verificationSource: string;
+  verificationDate: string;
 }
 
 export interface PartnerProfile {

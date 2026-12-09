@@ -33,8 +33,9 @@ app = FastAPI(
     title=settings.app_name,
     version=settings.app_version,
     description="API service for Aurelia & Co. — Chartered Accountants.",
-    docs_url="/docs",
-    redoc_url="/redoc",
+    docs_url="/api/docs" if settings.expose_api_docs else None,
+    redoc_url="/api/redoc" if settings.expose_api_docs else None,
+    openapi_url="/api/openapi.json" if settings.expose_api_docs else None,
 )
 
 app.add_middleware(
@@ -50,7 +51,9 @@ _request_log: Dict[str, Deque[float]] = defaultdict(deque)
 
 @app.middleware("http")
 async def rate_limit_middleware(request: Request, call_next):
-    if request.url.path in ("/api/health", "/docs", "/openapi.json"):
+    # Note: In-memory sliding-window throttling protects individual warm instances.
+    # Under multi-instance serverless execution, pair with edge/WAF rate limiting.
+    if request.url.path in ("/api/health", "/api/docs", "/api/openapi.json"):
         return await call_next(request)
 
     client_ip = request.client.host if request.client else "unknown"

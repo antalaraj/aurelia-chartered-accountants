@@ -20,9 +20,10 @@ This project follows a **clean, lightweight two-tier demonstration architecture*
 
 - **Configuration (`app/config.py`)**: `pydantic-settings` reads `FRONTEND_ORIGIN`, `ENVIRONMENT`, and rate-limit settings from environment variables.
 - **Middleware (`app/main.py`)**:
-  - `CORSMiddleware` restricted to configured `FRONTEND_ORIGIN` values.
-  - Lightweight in-memory sliding-window rate limiter per client IP.
-  - Structured JSON error handlers for `422` validation errors and `500` server errors without exposing internal tracebacks.
+  - `CORSMiddleware` restricted to configured `FRONTEND_ORIGIN` values and Vercel deployment origins (excluding `localhost` in production).
+  - Sliding-window rate limiter and duplicate-submission SHA-256 fingerprint guard per client IP. Under Vercel Serverless execution, in-memory rate limits apply per warm container instance and are not shared across concurrent instances; pair with edge/WAF controls for multi-instance production enforcement.
+  - Swagger/OpenAPI documentation (`/api/docs`) is enabled in local development and disabled by default in production (`ENABLE_API_DOCS=false`).
+  - Structured JSON error handlers for `422`, `409`, `429`, `502`, `503`, and `500` responses without exposing internal tracebacks or PII.
 - **In-Memory Workspace State**: `workspace_service.py` seeds from `app/data/workspace.json` into memory so checklist toggles update ITR/GST/Audit tracker percentages during a session without claiming persistent database storage.
 
 ## 4. Omitted Production Functionality (By Design)

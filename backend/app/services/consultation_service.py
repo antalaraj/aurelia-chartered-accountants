@@ -32,6 +32,17 @@ def submit_consultation_request(
         },
     )
 
+    if channel == "durable_file_store":
+        msg = (
+            f"Your consultation request ({ref_code}) has been saved in the configured intake store "
+            "for partner office review. External email was not dispatched."
+        )
+    else:
+        msg = (
+            f"Your consultation request ({ref_code}) has been delivered. "
+            "Formal scheduling confirmation will follow upon partner office review."
+        )
+
     return ConsultationConfirmation(
         reference_id=ref_code,
         submitted_at=submitted_at,
@@ -41,10 +52,7 @@ def submit_consultation_request(
         office_preference=payload.office_preference,
         status=status,  # type: ignore[arg-type]
         delivery_channel=channel,
-        message=(
-            f"Your consultation request ({ref_code}) has been received. "
-            "Formal scheduling confirmation will follow upon partner office review."
-        ),
+        message=msg,
         disclaimer=(
             "Submitting an online consultation request does not establish a "
             "client-practitioner engagement or professional mandate."

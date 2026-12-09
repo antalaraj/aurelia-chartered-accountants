@@ -170,7 +170,9 @@ export const DEMO_COMPLIANCE_ITEMS: ComplianceItem[] = [
     filingPeriod: 'Nov 2026',
     status: 'Monthly Return',
     applicableEntity: 'Regular Monthly GST Taxpayers',
-    verificationSource: 'Verify CBIC Notification',
+    verificationStatus: 'Pending Verification',
+    verificationSource: 'CBIC / CGST Rules Reference',
+    verificationDate: 'Unverified (Pending Review)',
   },
   {
     id: 'comp-2026-12-advtax',
@@ -182,7 +184,9 @@ export const DEMO_COMPLIANCE_ITEMS: ComplianceItem[] = [
     filingPeriod: 'Q3 (Oct–Dec 2026)',
     status: 'Quarterly Instalment',
     applicableEntity: 'Corporate & Non-Corporate Assessees (Tax > ₹10,000)',
-    verificationSource: 'Verify Income-tax Act, 2025',
+    verificationStatus: 'Pending Verification',
+    verificationSource: 'Income-tax Act, 2025 / CBDT Reference',
+    verificationDate: 'Unverified (Pending Review)',
   },
   {
     id: 'comp-2026-12-gstr3b',
@@ -194,7 +198,9 @@ export const DEMO_COMPLIANCE_ITEMS: ComplianceItem[] = [
     filingPeriod: 'Nov 2026',
     status: 'Monthly Return',
     applicableEntity: 'Regular Monthly GST Taxpayers',
-    verificationSource: 'Verify CBIC Notification',
+    verificationStatus: 'Pending Verification',
+    verificationSource: 'CBIC / CGST Notification Reference',
+    verificationDate: 'Unverified (Pending Review)',
   },
   {
     id: 'comp-2026-12-gstr9',
@@ -206,7 +212,9 @@ export const DEMO_COMPLIANCE_ITEMS: ComplianceItem[] = [
     filingPeriod: 'Annual (FY 2025-26)',
     status: 'Needs Verification',
     applicableEntity: 'Taxpayers exceeding statutory turnover thresholds',
-    verificationSource: 'Verify CBIC Extension Circulars',
+    verificationStatus: 'Pending Verification',
+    verificationSource: 'CBIC Extension Circulars Reference',
+    verificationDate: 'Unverified (Pending Review)',
   },
   {
     id: 'comp-2026-12-belated-itr',
@@ -218,7 +226,9 @@ export const DEMO_COMPLIANCE_ITEMS: ComplianceItem[] = [
     filingPeriod: 'AY 2026-27',
     status: 'Annual Statutory',
     applicableEntity: 'Eligible Assessees (Belated / Revised Filing)',
-    verificationSource: 'Verify CBDT Notifications',
+    verificationStatus: 'Pending Verification',
+    verificationSource: 'CBDT Statutory Due Date Reference',
+    verificationDate: 'Unverified (Pending Review)',
   },
   {
     id: 'comp-2027-01-tds-deposit',
@@ -230,7 +240,9 @@ export const DEMO_COMPLIANCE_ITEMS: ComplianceItem[] = [
     filingPeriod: 'Dec 2026',
     status: 'Monthly Return',
     applicableEntity: 'All Tax Deductors & Collectors',
-    verificationSource: 'Verify CBDT Due Dates',
+    verificationStatus: 'Pending Verification',
+    verificationSource: 'CBDT / TRACES Deposit Schedule',
+    verificationDate: 'Unverified (Pending Review)',
   },
   {
     id: 'comp-2027-01-tds-q3',
@@ -242,7 +254,9 @@ export const DEMO_COMPLIANCE_ITEMS: ComplianceItem[] = [
     filingPeriod: 'Q3 (Oct–Dec 2026)',
     status: 'Quarterly Instalment',
     applicableEntity: 'Employers & Corporate Deductors',
-    verificationSource: 'Verify TRACES / CBDT',
+    verificationStatus: 'Pending Verification',
+    verificationSource: 'TRACES / CBDT Quarterly Reference',
+    verificationDate: 'Unverified (Pending Review)',
   },
   {
     id: 'comp-2026-11-mgt7',
@@ -254,7 +268,9 @@ export const DEMO_COMPLIANCE_ITEMS: ComplianceItem[] = [
     filingPeriod: 'Annual (Post-AGM)',
     status: 'Annual Statutory',
     applicableEntity: 'Private & Public Limited Companies',
-    verificationSource: 'Verify MCA V3 Portal',
+    verificationStatus: 'Pending Verification',
+    verificationSource: 'MCA V3 / Companies Act, 2013 Reference',
+    verificationDate: 'Unverified (Pending Review)',
   },
 ];
 
