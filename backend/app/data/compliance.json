@@ -1,0 +1,122 @@
+[
+  {
+    "id": "comp-2026-12-gstr1",
+    "dueDate": "2026-12-11",
+    "displayDate": "Dec 11, 2026",
+    "filingName": "GSTR-1 (Outward Supplies)",
+    "category": "GST",
+    "financialYear": "FY 2026-27",
+    "filingPeriod": "Nov 2026",
+    "status": "Upcoming",
+    "applicableEntity": "Regular Monthly GST Taxpayers",
+    "verificationSource": "Illustrative Demo Schedule (Verify CBIC Notification)"
+  },
+  {
+    "id": "comp-2026-12-advtax",
+    "dueDate": "2026-12-15",
+    "displayDate": "Dec 15, 2026",
+    "filingName": "Advance Tax — Q3 Instalment (75% Cumulative)",
+    "category": "Income Tax",
+    "financialYear": "FY 2026-27",
+    "filingPeriod": "Q3 (Oct–Dec 2026)",
+    "status": "In Progress",
+    "applicableEntity": "Corporate & Non-Corporate Assessees (Tax > ₹10,000)",
+    "verificationSource": "Illustrative Demo Schedule (Verify Income-tax Act, 2025)"
+  },
+  {
+    "id": "comp-2026-12-gstr3b",
+    "dueDate": "2026-12-20",
+    "displayDate": "Dec 20, 2026",
+    "filingName": "GSTR-3B (Monthly Summary & Tax Payment)",
+    "category": "GST",
+    "financialYear": "FY 2026-27",
+    "filingPeriod": "Nov 2026",
+    "status": "Awaiting Information",
+    "applicableEntity": "Regular Monthly GST Taxpayers",
+    "verificationSource": "Illustrative Demo Schedule (Verify CBIC Notification)"
+  },
+  {
+    "id": "comp-2026-12-gstr9",
+    "dueDate": "2026-12-31",
+    "displayDate": "Dec 31, 2026",
+    "filingName": "GSTR-9 & GSTR-9C (Annual Return & Reconciliation)",
+    "category": "GST",
+    "financialYear": "FY 2025-26",
+    "filingPeriod": "Annual (FY 2025-26)",
+    "status": "Needs Verification",
+    "applicableEntity": "Taxpayers exceeding statutory turnover thresholds",
+    "verificationSource": "Illustrative Demo Schedule (Verify CBIC Extension Circulars)"
+  },
+  {
+    "id": "comp-2026-12-belated-itr",
+    "dueDate": "2026-12-31",
+    "displayDate": "Dec 31, 2026",
+    "filingName": "Belated / Revised Income Tax Return",
+    "category": "Income Tax",
+    "financialYear": "FY 2025-26",
+    "filingPeriod": "AY 2026-27",
+    "status": "Upcoming",
+    "applicableEntity": "Eligible Assessees (Belated / Revised Filing)",
+    "verificationSource": "Illustrative Demo Schedule (Verify CBDT Notifications)"
+  },
+  {
+    "id": "comp-2027-01-tds-deposit",
+    "dueDate": "2027-01-07",
+    "displayDate": "Jan 07, 2027",
+    "filingName": "TDS / TCS Monthly Challan Deposit",
+    "category": "TDS",
+    "financialYear": "FY 2026-27",
+    "filingPeriod": "Dec 2026",
+    "status": "Upcoming",
+    "applicableEntity": "All Tax Deductors & Collectors",
+    "verificationSource": "Illustrative Demo Schedule (Verify CBDT Due Dates)"
+  },
+  {
+    "id": "comp-2027-01-tds-q3",
+    "dueDate": "2027-01-31",
+    "displayDate": "Jan 31, 2027",
+    "filingName": "Form 24Q / 26Q / 27Q — Q3 TDS Statements",
+    "category": "TDS",
+    "financialYear": "FY 2026-27",
+    "filingPeriod": "Q3 (Oct–Dec 2026)",
+    "status": "Needs Verification",
+    "applicableEntity": "Employers & Corporate Deductors",
+    "verificationSource": "Illustrative Demo Schedule (Verify TRACES / CBDT)"
+  },
+  {
+    "id": "comp-2026-11-mgt7",
+    "dueDate": "2026-11-29",
+    "displayDate": "Nov 29, 2026",
+    "filingName": "Form MGT-7 / MGT-7A (Annual Return)",
+    "category": "MCA / ROC",
+    "financialYear": "FY 2025-26",
+    "filingPeriod": "Annual (Post-AGM)",
+    "status": "Completed",
+    "applicableEntity": "Private & Public Limited Companies",
+    "verificationSource": "Illustrative Demo Schedule (Verify MCA V3 Portal)"
+  },
+  {
+    "id": "comp-2027-04-msme",
+    "dueDate": "2027-04-30",
+    "displayDate": "Apr 30, 2027",
+    "filingName": "Form MSME-1 (Half-Yearly Return)",
+    "category": "MCA / ROC",
+    "financialYear": "FY 2026-27",
+    "filingPeriod": "Oct 2026 – Mar 2027",
+    "status": "Upcoming",
+    "applicableEntity": "Companies with MSME payables > 45 days",
+    "verificationSource": "Illustrative Demo Schedule (Verify MCA Circulars)"
+  },
+  {
+    "id": "comp-2027-06-dpt3",
+    "dueDate": "2027-06-30",
+    "displayDate": "Jun 30, 2027",
+    "filingName": "Form DPT-3 (Return of Deposits / Exempted Borrowings)",
+    "category": "MCA / ROC",
+    "financialYear": "FY 2026-27",
+    "filingPeriod": "As on Mar 31, 2027",
+    "status": "Needs Verification",
+    "applicableEntity": "Companies (Other than Government Companies)",
+    "verificationSource": "Illustrative Demo Schedule (Verify MCA V3 Portal)"
+  }
+]

@@ -1,0 +1,134 @@
+{
+  "overview": {
+    "clientName": "Meridian Precision Components Pvt. Ltd.",
+    "clientCode": "DEMO-CORP-2026",
+    "financialYear": "FY 2026–27",
+    "engagementPartner": "CA Ananya Deshpande (Sample Partner)",
+    "engagementStatus": "Active Demonstration Workspace",
+    "notice": "Demonstration Portal Only — Illustrative sample client data. State resets on server restart; do not upload or enter real confidential financial information.",
+    "trackers": [
+      {
+        "id": "itr",
+        "label": "Income Tax Return (ITR-6)",
+        "period": "FY 2026–27",
+        "baseProgress": 62
+      },
+      {
+        "id": "gst",
+        "label": "GST Monthly & Annual Compliance",
+        "period": "FY 2026–27",
+        "baseProgress": 78
+      },
+      {
+        "id": "audit",
+        "label": "Statutory Audit & IFCoFR",
+        "period": "FY 2026–27",
+        "baseProgress": 54
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "doc-fin-stmt",
+      "title": "Financial Statements (Draft Trial Balance & Schedules)",
+      "category": "Statutory Audit",
+      "trackerKey": "audit",
+      "completed": true,
+      "status": "Verified (Demo)",
+      "owner": "Client Finance Controller",
+      "dueDate": "Dec 18, 2026",
+      "documentMeta": {
+        "fileName": "Sample_Trial_Balance_Q3_FY27.xlsx",
+        "format": "XLSX (Sample Metadata)",
+        "size": "1.8 MB",
+        "lastUpdated": "Dec 04, 2026"
+      },
+      "notes": "Includes draft Balance Sheet, P&L groupings, and fixed asset register summary for illustrative audit walkthrough."
+    },
+    {
+      "id": "doc-bank-stmt",
+      "title": "Bank Statements & Reconciliation Summaries",
+      "category": "Statutory Audit",
+      "trackerKey": "audit",
+      "completed": false,
+      "status": "Pending Upload (Demo)",
+      "owner": "Treasury Desk",
+      "dueDate": "Dec 22, 2026",
+      "documentMeta": {
+        "fileName": "Awaiting_Bank_Reconciliation_Nov26.pdf",
+        "format": "PDF (Sample Metadata)",
+        "size": "—",
+        "lastUpdated": "Pending"
+      },
+      "notes": "Requires April–November 2026 current account statements and CC/OD balance confirmations (demo placeholder)."
+    },
+    {
+      "id": "doc-gst-returns",
+      "title": "GST Returns (GSTR-1, GSTR-2B & GSTR-3B Pack)",
+      "category": "GST Compliance",
+      "trackerKey": "gst",
+      "completed": true,
+      "status": "Reconciled (Demo)",
+      "owner": "Indirect Tax Desk",
+      "dueDate": "Dec 15, 2026",
+      "documentMeta": {
+        "fileName": "GST_2B_Reco_Apr_Nov_2026.csv",
+        "format": "CSV (Sample Metadata)",
+        "size": "940 KB",
+        "lastUpdated": "Dec 06, 2026"
+      },
+      "notes": "Monthly outward/inward tax credit reconciliation matched up to October 2026 (illustrative record)."
+    },
+    {
+      "id": "doc-tds-cert",
+      "title": "TDS Certificates & Form 26AS / AIS Extract",
+      "category": "Direct Tax",
+      "trackerKey": "itr",
+      "completed": false,
+      "status": "In Review (Demo)",
+      "owner": "Tax Compliance Team",
+      "dueDate": "Dec 24, 2026",
+      "documentMeta": {
+        "fileName": "TRACES_26AS_Q1_Q2_Extract.pdf",
+        "format": "PDF (Sample Metadata)",
+        "size": "620 KB",
+        "lastUpdated": "Dec 02, 2026"
+      },
+      "notes": "Cross-checking customer TDS deductions against revenue ledger for Q3 advance tax calibration."
+    },
+    {
+      "id": "doc-purchase-sales",
+      "title": "Purchase and Sales Registers (HSN Summary)",
+      "category": "GST Compliance",
+      "trackerKey": "gst",
+      "completed": false,
+      "status": "Pending Verification (Demo)",
+      "owner": "ERP Operations",
+      "dueDate": "Dec 20, 2026",
+      "documentMeta": {
+        "fileName": "ERP_Sales_Purchase_Nov26.xlsx",
+        "format": "XLSX (Sample Metadata)",
+        "size": "2.4 MB",
+        "lastUpdated": "Dec 07, 2026"
+      },
+      "notes": "Verify credit/debit notes and HSN-wise outward summary prior to November GSTR-3B sign-off."
+    },
+    {
+      "id": "doc-supporting-sched",
+      "title": "Supporting Schedules (Related Party & Advance Tax)",
+      "category": "Direct Tax",
+      "trackerKey": "itr",
+      "completed": true,
+      "status": "Prepared (Demo)",
+      "owner": "Aurelia Advisory Team",
+      "dueDate": "Dec 14, 2026",
+      "documentMeta": {
+        "fileName": "RPT_AdvanceTax_Workpaper_FY27.pdf",
+        "format": "PDF (Sample Metadata)",
+        "size": "1.1 MB",
+        "lastUpdated": "Dec 05, 2026"
+      },
+      "notes": "Illustrative schedule covering Q3 advance tax calculation and director remuneration thresholds."
+    }
+  ]
+}

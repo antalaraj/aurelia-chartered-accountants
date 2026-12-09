@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ananya-deshpande",
+    "name": "CA Ananya Deshpande",
+    "credentials": "FCA · DISA",
+    "role": "Managing Partner (Illustrative Profile)",
+    "domain": "Audit & Assurance, Governance",
+    "office": "Mumbai",
+    "initials": "AD",
+    "experience": "Illustrative Senior Practice Lead",
+    "bio": "Leads statutory assurance, Ind AS financial reporting diagnostics, and Audit Committee governance engagements for manufacturing, SaaS, and financial services groups across western India.",
+    "isSampleProfile": true
+  },
+  {
+    "id": "vikramaditya-rao",
+    "name": "CA Vikramaditya Rao",
+    "credentials": "FCA · Registered Valuer",
+    "role": "Partner — Advisory (Illustrative Profile)",
+    "domain": "Valuation, Transactions, Financial Advisory",
+    "office": "Bengaluru",
+    "initials": "VR",
+    "experience": "Illustrative Advisory Lead",
+    "bio": "Advises growth-stage enterprises and institutional investors on buy-side financial due diligence, regulatory business valuations, working capital structuring, and Virtual CFO frameworks.",
+    "isSampleProfile": true
+  },
+  {
+    "id": "rohan-kulkarni",
+    "name": "CA Rohan Kulkarni",
+    "credentials": "ACA · LL.B",
+    "role": "Partner — Tax & Regulatory (Illustrative Profile)",
+    "domain": "Corporate Law, Direct Taxation, FEMA",
+    "office": "Ahmedabad",
+    "initials": "RK",
+    "experience": "Illustrative Tax & FEMA Lead",
+    "bio": "Focuses on corporate direct tax structuring under the Income-tax Act, 2025, cross-border treaty analysis, MCA secretarial governance, and RBI FEMA foreign investment compliance.",
+    "isSampleProfile": true
+  }
+]
