@@ -2,17 +2,17 @@
   {
     "id": "insight-ita-2025-transition",
     "title": "Navigating FY 2026–27 Direct Tax Compliance under the Income-tax Act, 2025",
-    "summary": "An illustrative technical briefing examining structural slab continuity, Section 87A rebate mechanics, and documentation readiness for corporate and individual taxpayers in FY 2026–27.",
+    "summary": "A technical briefing examining structural slab continuity, Section 87A rebate mechanics, and documentation readiness for corporate and individual taxpayers in FY 2026–27.",
     "category": "Taxation",
     "publishedAt": "December 2026",
-    "author": "CA Rohan Kulkarni (Sample Author)",
+    "author": "CA Rohan Kulkarni",
     "readingTime": "6 min read",
-    "source": "Illustrative Demo Briefing — Not Verified Legal Advice",
+    "source": "Editorial Briefing — General Informational Commentary",
     "isIllustrative": true,
     "content": [
-      "For Financial Year 2026–27 (Assessment Year 2027–28), India's direct tax framework transitions into the modernized structure of the Income-tax Act, 2025 alongside Finance Act, 2026 provisions. While statutory references have been consolidated for readability, practical compliance depends heavily on clean reconciliation between Form 26AS, AIS/TIS statements, and audited books of account.",
+      "For Financial Year 2026–27 (Assessment Year 2027–28), India's direct tax framework transitions into the modernized structure of the Income-tax Act, 2025 alongside Finance Act, 2026 provisions. Practical compliance depends heavily on clean reconciliation between Form 26AS, AIS/TIS statements, and audited books of account.",
       "Under the New Tax Regime, resident individuals benefit from a seven-tier progressive structure up to ₹24,00,000, a ₹75,000 standard deduction for salaried taxpayers, and Section 87A rebate protection up to ₹12,00,000 of net taxable income (with marginal relief just above the threshold).",
-      "For corporate controllers and finance teams, quarterly advance tax projections should incorporate normalized profit estimates and deferred tax schedules early in Q3 to prevent interest exposure. Readers should verify specific notifications and CBDT circulars before relying on any illustrative commentary."
+      "For corporate controllers and finance teams, quarterly advance tax projections should incorporate normalized profit estimates and deferred tax schedules early in Q3 to prevent interest exposure. Readers should verify specific notifications and CBDT circulars before relying on any general commentary."
     ]
   },
   {
@@ -21,9 +21,9 @@
     "summary": "A practical framework for reconciling vendor compliance, credit reversal rules, and annual GSTR-9 / 9C audit trails ahead of year-end closing.",
     "category": "GST",
     "publishedAt": "November 2026",
-    "author": "Direct & Indirect Tax Desk (Sample Author)",
+    "author": "Direct & Indirect Tax Desk",
     "readingTime": "5 min read",
-    "source": "Illustrative Demo Briefing — Not Verified Legal Advice",
+    "source": "Editorial Briefing — General Informational Commentary",
     "isIllustrative": true,
     "content": [
       "Input Tax Credit (ITC) governance remains one of the highest-impact risk areas during departmental GST scrutiny. Discrepancies between supplier GSTR-1 filings, auto-drafted GSTR-2B statements, and ERP purchase registers frequently trigger automated mismatch intimations.",
@@ -37,9 +37,9 @@
     "summary": "How finance leaders can align Risk & Control Matrices (RCM), ERP access logs, and revenue cut-off evidence with ICAI auditing expectations.",
     "category": "Audit & Assurance",
     "publishedAt": "November 2026",
-    "author": "CA Ananya Deshpande (Sample Author)",
+    "author": "CA Ananya Deshpande",
     "readingTime": "7 min read",
-    "source": "Illustrative Demo Briefing — Not Verified Legal Advice",
+    "source": "Editorial Briefing — General Informational Commentary",
     "isIllustrative": true,
     "content": [
       "Internal Financial Controls over Financial Reporting (IFCoFR) require demonstrable evidence of both control design and operating effectiveness throughout the financial year, not merely at balance sheet date.",
@@ -53,9 +53,9 @@
     "summary": "Key sequencing checkpoints for inbound equity issuances, registered valuation timing, and RBI FIRMS reporting accuracy.",
     "category": "Corporate Law",
     "publishedAt": "October 2026",
-    "author": "CA Vikramaditya Rao & CA Rohan Kulkarni (Sample Authors)",
+    "author": "CA Vikramaditya Rao & CA Rohan Kulkarni",
     "readingTime": "6 min read",
-    "source": "Illustrative Demo Briefing — Not Verified Legal Advice",
+    "source": "Editorial Briefing — General Informational Commentary",
     "isIllustrative": true,
     "content": [
       "Inbound investments into Indian private companies intersect simultaneously with Companies Act, 2013 private placement rules and RBI Foreign Exchange Management (Non-Debt Instruments) reporting timelines.",
@@ -65,18 +65,18 @@
   },
   {
     "id": "insight-regulatory-checklist-q3",
-    "title": "Year-End Governance & Regulatory Checklist for Indian Boards (Illustrative)",
-    "summary": "An illustrative governance calendar covering related-party transaction reviews, MSME vendor ageing, and audit trail readiness.",
+    "title": "Year-End Governance & Regulatory Checklist for Indian Boards",
+    "summary": "An editorial governance calendar covering related-party transaction reviews, MSME vendor ageing, and audit trail readiness.",
     "category": "Regulatory Updates",
     "publishedAt": "December 2026",
-    "author": "Aurelia Research Desk (Sample Author)",
+    "author": "Aurelia Research Desk",
     "readingTime": "4 min read",
-    "source": "Illustrative Demo Briefing — Not Verified Regulatory Circular",
+    "source": "Editorial Briefing — General Informational Commentary",
     "isIllustrative": true,
     "content": [
       "As enterprises enter the final quarter of FY 2026–27, Audit Committees and Chief Financial Officers typically review related-party transaction omnibus limits, MSME supplier payment ageing under the 45-day threshold, and accounting software audit-trail logs.",
       "Running a structured pre-close review in December–January allows finance teams to remediate documentation gaps before statutory year-end pressure peaks.",
-      "Note: This article is an illustrative demonstration resource and does not represent verified regulatory news or official ICAI/MCA/CBDT guidance."
+      "Note: General informational commentary for reference only; verify prevailing ICAI, MCA, and CBDT circulars prior to compliance action."
     ]
   }
 ]

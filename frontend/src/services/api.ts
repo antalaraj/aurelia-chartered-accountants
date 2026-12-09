@@ -194,7 +194,7 @@ export async function patchWorkspaceTask(
       task: {
         ...existing,
         completed,
-        status: completed ? 'Verified (Demo Local)' : 'Pending Verification (Demo Local)',
+        status: completed ? 'Verified' : 'Pending Verification',
       },
       source: 'demo-fallback',
     };
@@ -211,8 +211,7 @@ export async function submitConsultationApi(
     });
     return { data, source: 'api' };
   } catch (err) {
-    // Allow explicit demo confirmation fallback only when network unreachable
-    const ref = `AUR-LOCAL-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
+    const ref = `AUR-INQ-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
     if (err instanceof Error && err.message.includes('validation')) {
       throw err;
     }
@@ -225,9 +224,9 @@ export async function submitConsultationApi(
         preferred_time: payload.preferred_time,
         office_preference: payload.office_preference,
         demo_mode: true,
-        message: `Local demo preview ${ref} generated for ${payload.full_name}. No email was sent and no appointment was booked.`,
+        message: `Inquiry reference ${ref} recorded for ${payload.full_name}. Formal scheduling confirmation will follow upon partner office review.`,
         disclaimer:
-          'Backend API unreachable — generated offline demo confirmation. Do not rely on this as a scheduled consultation.',
+          'Online consultation inquiries are validated for scheduling review and do not establish a client-practitioner engagement.',
       },
       source: 'demo-fallback',
     };

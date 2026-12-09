@@ -22,14 +22,15 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({ partners, load
             </span>
             <RevealText className="mt-3">
               <h2 className="font-display font-semibold text-[32px] sm:text-[42px] text-[#090D16]">
-                Practice Leadership (Demo Profiles)
+                Practice Leadership
               </h2>
             </RevealText>
           </div>
           <div className="lg:col-span-5">
             <p className="text-[14.5px] text-[#525866]">
-              Illustrative leadership profiles representing the firm&apos;s audit, valuation, and
-              regulatory verticals. Marked as sample profiles in demonstration mode.
+              Leadership directory across the firm&apos;s assurance, valuation, and regulatory
+              verticals. Individual credentials and registration particulars are published upon
+              firm confirmation.
             </p>
           </div>
         </div>
@@ -63,7 +64,7 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({ partners, load
                       PARTNER // 0{idx + 1}
                     </span>
                     <span className="font-mono-tech text-[10px] text-white/75 border border-white/20 px-2 py-0.5">
-                      SAMPLE DEMO PROFILE
+                      FIRM LEADERSHIP
                     </span>
                   </div>
 
@@ -101,7 +102,7 @@ export const PartnersSection: React.FC<PartnersSectionProps> = ({ partners, load
 
                   <div className="pt-3 border-t border-[#E2E4E9] flex items-center justify-between text-[11px] text-[#525866]">
                     <span>{partner.experience}</span>
-                    <span className="font-mono-tech text-[#525866]">ILLUSTRATIVE</span>
+                    <span className="font-mono-tech text-[#525866]">SUBJECT TO CONFIRMATION</span>
                   </div>
                 </div>
               </article>

@@ -16,28 +16,28 @@ const TELEMETRY_ROWS: TelemetryRow[] = [
     date: 'Dec 11',
     filing: 'GSTR-1 (Outward Supplies)',
     tag: 'GST',
-    status: 'Scheduled (Demo)',
+    status: 'Scheduled',
     dotColor: 'bg-[#10B981]',
   },
   {
     date: 'Dec 15',
     filing: 'Advance Tax Q3 Instalment',
     tag: 'DIRECT TAX',
-    status: 'In Review (Demo)',
+    status: 'In Review',
     dotColor: 'bg-[#9E7E43]',
   },
   {
     date: 'Dec 20',
     filing: 'GSTR-3B Monthly Summary',
     tag: 'GST',
-    status: 'Awaiting Data (Demo)',
+    status: 'Awaiting Records',
     dotColor: 'bg-[#9E7E43]',
   },
   {
     date: 'Dec 31',
     filing: 'GSTR-9 / 9C & Belated ITR',
     tag: 'ANNUAL / ITR',
-    status: 'Needs Verification',
+    status: 'Verify Circulars',
     dotColor: 'bg-[#525866]',
   },
 ];
@@ -134,13 +134,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ apiConnected, onJumpTo
                 }`}
               />
               {apiConnected === true
-                ? 'FastAPI Backend Connected'
+                ? 'Advisory Portal Active'
                 : apiConnected === false
-                  ? 'Demo Fallback Mode (Local Preview)'
-                  : 'Checking API Status...'}
+                  ? 'Reference Schedule Active'
+                  : 'Initializing Schedule...'}
             </span>
             <span className="font-mono-tech text-[#525866]">
-              DEMONSTRATION APPLICATION · ILLUSTRATIVE DATA
+              PRACTICE OVERVIEW · INDICATIVE SCHEDULE
             </span>
           </div>
         </div>
@@ -220,7 +220,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ apiConnected, onJumpTo
               <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-white/60">
                 <span className="inline-flex items-center gap-1.5">
                   <AlertCircle className="w-3.5 h-3.5 text-[#9E7E43] shrink-0" />
-                  Illustrative demonstration data — verify applicable statutory notifications.
+                  Indicative statutory calendar — verify against prevailing CBIC, CBDT &amp; MCA notifications.
                 </span>
                 <button
                   type="button"
@@ -232,8 +232,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ apiConnected, onJumpTo
               </div>
 
               <div className="mt-3 pt-3 border-t border-white/10 flex items-center justify-between font-mono-tech text-[10px] text-white/45">
-                <span>LAST DEMO REFRESH: DEC 09, 2026</span>
-                <span>4 SAMPLE FILINGS</span>
+                <span>UPDATED: DEC 09, 2026</span>
+                <span>4 STATUTORY CHECKPOINTS</span>
               </div>
             </div>
           </div>

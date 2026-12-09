@@ -13,7 +13,7 @@ def get_practice_areas() -> dict:
         "meta": {
             "demo": True,
             "total": len(records),
-            "disclaimer": "Illustrative practice descriptions for demonstration only.",
+            "disclaimer": "General practice descriptions for informational reference.",
         },
     }
 

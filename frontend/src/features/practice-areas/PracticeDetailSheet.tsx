@@ -182,7 +182,7 @@ export const PracticeDetailSheet: React.FC<PracticeDetailSheetProps> = ({
 
             <div className="sticky bottom-0 bg-white border-t border-[#E2E4E9] px-6 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
               <span className="text-[12px] text-[#525866]">
-                Explore sample scoping &amp; schedules in the demo portal
+                Access engagement tracking and consultation scheduling
               </span>
               <button
                 type="button"
@@ -192,7 +192,7 @@ export const PracticeDetailSheet: React.FC<PracticeDetailSheetProps> = ({
                 }}
                 className="bg-[#090D16] text-white px-4 py-2.5 text-[13px] font-medium hover:bg-[#192134] transition-colors"
               >
-                Open Client Workspace Demo
+                Open Client Workspace
               </button>
             </div>
           </motion.aside>

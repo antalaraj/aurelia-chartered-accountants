@@ -11,11 +11,11 @@
       "Tax Audit",
       "Ind AS Advisory"
     ],
-    "overview": "Our Audit & Assurance practice delivers independent financial statement examinations, risk-focused internal control reviews, and Indian Accounting Standards (Ind AS) transition advisory for mid-market enterprises, regulated entities, and multi-location groups across India. (Illustrative demonstration overview.)",
+    "overview": "Our Audit & Assurance practice delivers independent financial statement examinations, risk-focused internal control reviews, and Indian Accounting Standards (Ind AS) transition advisory for mid-market enterprises, regulated entities, and multi-location groups across India.",
     "scopeOfWork": [
       "Statutory audit under the Companies Act, 2013 including CARO 2020 reporting and Internal Financial Controls over Financial Reporting (IFCoFR).",
       "Risk-based internal audit reviews covering procure-to-pay, order-to-cash, treasury, and inventory control cycles.",
-      "Tax audit under applicable provisions of the Income-tax Act, 2025 / legacy reporting schedules and clause-level verification.",
+      "Tax audit under applicable provisions of the Income-tax Act, 2025 and related reporting schedules with clause-level verification.",
       "Ind AS technical accounting opinions on revenue recognition, lease accounting, financial instruments, and consolidation."
     ],
     "applicableLawsAndStandards": [
@@ -27,20 +27,20 @@
     "typicalDeliverables": [
       "Independent Auditor's Report & IFCoFR Memorandum",
       "Management Letter on Control Observations & Remediation Matrix",
-      "Audit Committee Presentation Deck (Illustrative Pack)",
+      "Audit Committee Presentation Pack",
       "Ind AS Technical Accounting Position Papers"
     ],
     "engagementProcess": [
       "Scoping, materiality assessment, and entity-level risk mapping",
       "Walkthroughs and design effectiveness testing of key controls",
-      "Substantive analytical procedures and year-end sample verification",
+      "Substantive analytical procedures and year-end verification",
       "Partner-level quality review and governance sign-off"
     ],
     "relatedPracticeIds": [
       "direct-indirect-tax",
       "corporate-fema"
     ],
-    "disclaimer": "Illustrative service scope for demonstration only. Engagements are governed strictly by formal engagement letters and applicable ICAI standards."
+    "disclaimer": "General practice overview for informational reference. Engagements are governed strictly by formal engagement letters and applicable ICAI standards."
   },
   {
     "id": "direct-indirect-tax",
@@ -54,7 +54,7 @@
       "GST Compliance",
       "GST Assessments"
     ],
-    "overview": "We advise domestic corporations, promoter groups, and inbound subsidiaries on direct taxation under the Income-tax Act, 2025 and indirect tax administration under the Goods and Services Tax (GST) framework. (Illustrative demonstration overview.)",
+    "overview": "We advise domestic corporations, promoter groups, and inbound subsidiaries on direct taxation under the Income-tax Act, 2025 and indirect tax administration under the Goods and Services Tax (GST) framework.",
     "scopeOfWork": [
       "Corporate income tax computation, deferred tax provisioning, MAT/AMT evaluations, and annual return filings.",
       "Cross-border withholding tax opinions, DTAA applicability reviews, Form 15CA/15CB certifications, and transfer pricing documentation support.",
@@ -83,7 +83,7 @@
       "audit-assurance",
       "transaction-valuation"
     ],
-    "disclaimer": "Illustrative tax practice summary for demonstration only. Tax positions depend on specific facts and prevailing statutory notifications."
+    "disclaimer": "General tax practice summary for informational reference. Tax positions depend on specific facts and prevailing statutory notifications."
   },
   {
     "id": "transaction-valuation",
@@ -95,7 +95,7 @@
       "Registered Valuations",
       "Virtual CFO"
     ],
-    "overview": "Our Transaction & Valuation vertical supports founders, institutional investors, and corporate boards through capital raises, acquisitions, restructurings, and financial governance scaling. (Illustrative demonstration overview.)",
+    "overview": "Our Transaction & Valuation vertical supports founders, institutional investors, and corporate boards through capital raises, acquisitions, restructurings, and financial governance scaling.",
     "scopeOfWork": [
       "Quality of Earnings (QoE), normalized EBITDA bridges, net working capital peg analysis, and debt-like item identification.",
       "Business and equity valuations under Discounted Cash Flow (DCF) and market multiple methodologies for statutory and transaction purposes.",
@@ -105,7 +105,7 @@
       "ICAI Valuation Standards (2018)",
       "Companies (Registered Valuers and Valuation) Rules, 2017",
       "FEMA Non-Debt Instruments Valuation Norms",
-      "Income-tax Valuation Rules (Rule 11UA / successor rules)"
+      "Income-tax Valuation Rules"
     ],
     "typicalDeliverables": [
       "Financial Due Diligence (FDD) Red-Flag & Full Diligence Report",
@@ -123,7 +123,7 @@
       "corporate-fema",
       "direct-indirect-tax"
     ],
-    "disclaimer": "Illustrative advisory description for demonstration only. Valuation assignments are subject to specific regulatory eligibility and mandate terms."
+    "disclaimer": "General advisory description for informational reference. Valuation assignments are subject to specific regulatory eligibility and mandate terms."
   },
   {
     "id": "corporate-fema",
@@ -135,7 +135,7 @@
       "Entity Structuring",
       "RBI / FEMA Reporting"
     ],
-    "overview": "We assist Indian businesses and foreign subsidiaries in maintaining clean corporate secretarial records with the Ministry of Corporate Affairs (MCA) and adhering to Reserve Bank of India (RBI) FEMA reporting mandates. (Illustrative demonstration overview.)",
+    "overview": "We assist Indian businesses and foreign subsidiaries in maintaining clean corporate secretarial records with the Ministry of Corporate Affairs (MCA) and adhering to Reserve Bank of India (RBI) FEMA reporting mandates.",
     "scopeOfWork": [
       "Annual MCA / ROC filings (AOC-4, MGT-7/7A), director KYC, charge registrations, and event-based board/shareholder resolutions.",
       "India entry structuring, wholly-owned subsidiary vs LLP evaluations, and capital table governance.",
@@ -163,6 +163,6 @@
       "transaction-valuation",
       "audit-assurance"
     ],
-    "disclaimer": "Illustrative corporate & FEMA overview for demonstration only. Verify specific RBI Master Directions and MCA circulars prior to execution."
+    "disclaimer": "General corporate & FEMA overview for informational reference. Verify specific RBI Master Directions and MCA circulars prior to execution."
   }
 ]

@@ -38,8 +38,8 @@ const METRICS: MetricItem[] = [
     id: 'standards',
     index: '04',
     displayText: 'Audit Quality',
-    label: 'Peer-Reviewed Audit Standards',
-    sublabel: 'Configurable demo benchmark — verify firm credentials',
+    label: 'Standards-Aligned Audit Practice',
+    sublabel: 'Quality control aligned with ICAI Auditing Standards (subject to credential confirmation)',
   },
 ];
 

@@ -232,7 +232,7 @@ export function calculateTaxEstimateLocally(input: TaxEstimateInput): TaxEstimat
     lower_liability_label: lowerLabel,
     tax_difference: diff,
     disclaimer:
-      'Indicative demonstration estimate only. Special-rate incomes, employer NPS contributions, and entity-specific exemptions are excluded. Consult a qualified Chartered Accountant.',
+      'Indicative calculation for general informational purposes only. Special-rate incomes (capital gains, VDA), employer NPS contributions, and entity-specific exemptions are excluded. Consult a Chartered Accountant for formal tax computation.',
   };
 }
 

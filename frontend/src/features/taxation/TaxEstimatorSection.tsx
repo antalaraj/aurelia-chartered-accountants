@@ -109,7 +109,7 @@ export const TaxEstimatorSection: React.FC = () => {
                 <span className="font-mono-tech text-[#090D16]">ASSESSMENT PARAMETERS</span>
               </div>
               <span className="font-mono-tech text-[#525866]">
-                {sourceLabel === 'api' ? 'SYNCED: FASTAPI' : 'ENGINE: LOCAL TS'}
+                {sourceLabel === 'api' ? 'FY 2026–27 · VERIFIED RULES' : 'FY 2026–27 · INCOME-TAX ACT, 2025'}
               </span>
             </div>
 

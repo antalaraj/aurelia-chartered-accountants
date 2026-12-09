@@ -49,8 +49,9 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({
           </div>
           <div className="lg:col-span-5">
             <p className="text-[14px] text-[#525866]">
-              Illustrative sample articles prepared for this demonstration platform. Distinct from
-              verified statutory notifications or official regulatory circulars.
+              Technical briefings and regulatory commentary across direct tax, GST, audit, and
+              corporate law. General informational commentary; not a substitute for formal
+              statutory advice.
             </p>
           </div>
         </div>
@@ -114,7 +115,7 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({
                   </div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono-tech text-[10px] text-[#525866]">
-                      ILLUSTRATIVE SAMPLE
+                      TECHNICAL BRIEFING
                     </span>
                     <button
                       type="button"

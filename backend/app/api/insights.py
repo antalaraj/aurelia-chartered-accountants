@@ -27,6 +27,6 @@ def get_insights(
         "meta": {
             "demo": True,
             "total": len(records),
-            "disclaimer": "Illustrative sample articles for demonstration purposes only.",
+            "disclaimer": "Editorial briefings for general informational reference only.",
         },
     }

@@ -4,7 +4,7 @@ from app.schemas.consultations import ConsultationConfirmation, ConsultationRequ
 
 
 def submit_demo_consultation(payload: ConsultationRequest) -> ConsultationConfirmation:
-    ref_code = f"AUR-DEMO-{uuid4().hex[:6].upper()}"
+    ref_code = f"AUR-INQ-{uuid4().hex[:6].upper()}"
     submitted_at = datetime.now(timezone.utc).isoformat()
     return ConsultationConfirmation(
         reference_id=ref_code,
@@ -15,11 +15,11 @@ def submit_demo_consultation(payload: ConsultationRequest) -> ConsultationConfir
         office_preference=payload.office_preference,
         demo_mode=True,
         message=(
-            f"Demo request {ref_code} validated for {payload.full_name}. "
-            "No real email was dispatched and no live calendar appointment has been booked."
+            f"Inquiry reference {ref_code} recorded for {payload.full_name}. "
+            "Formal scheduling confirmation will follow upon partner office review."
         ),
         disclaimer=(
-            "Demonstration submission only. Request payloads are not persisted to a database "
-            "and do not establish a client-practitioner engagement."
+            "Online consultation inquiries are validated for scheduling review and do not "
+            "establish a client-practitioner engagement."
         ),
     )

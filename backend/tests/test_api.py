@@ -107,4 +107,4 @@ def test_consultation_validation_and_submission():
     assert good.status_code == 200
     data = good.json()["data"]
     assert data["demo_mode"] is True
-    assert data["reference_id"].startswith("AUR-DEMO-")
+    assert data["reference_id"].startswith("AUR-INQ-")

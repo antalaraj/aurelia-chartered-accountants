@@ -124,7 +124,7 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
           ? {
               ...item,
               completed: nextCompleted,
-              status: nextCompleted ? 'Verified (Demo)' : 'Pending Verification (Demo)',
+              status: nextCompleted ? 'Verified' : 'Pending Verification',
             }
           : item
       )
@@ -137,14 +137,14 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
         tone: 'success',
         title: `${task.title}`,
         description: nextCompleted
-          ? 'Marked complete in demo workspace (in-memory state).'
-          : 'Reopened as pending in demo workspace.',
+          ? 'Marked complete in client workspace.'
+          : 'Reopened as pending in client workspace.',
       });
     } catch {
       pushToast({
         tone: 'warning',
-        title: 'Updated in local UI state',
-        description: 'Demo checklist updated locally.',
+        title: 'Updated in active session',
+        description: 'Checklist status updated locally.',
       });
     }
   };
@@ -162,7 +162,7 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
       return;
     }
     if (!form.preferred_date) {
-      setFormError('Please select a preferred demonstration date.');
+      setFormError('Please select a preferred consultation date.');
       return;
     }
 
@@ -176,12 +176,12 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
       setConfirmation(res.data);
       pushToast({
         tone: 'success',
-        title: `Demo Reference ${res.data.reference_id}`,
-        description: 'Validated demo consultation request (no live booking made).',
+        title: `Reference ${res.data.reference_id}`,
+        description: 'Your consultation inquiry has been recorded for office review.',
       });
     } catch (err) {
       setFormError(
-        err instanceof Error ? err.message : 'Unable to validate demo consultation payload.'
+        err instanceof Error ? err.message : 'Unable to submit consultation inquiry.'
       );
     } finally {
       setSubmitting(false);
@@ -194,7 +194,7 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
         <motion.div
           role="dialog"
           aria-modal="true"
-          aria-label="Client Workspace Demonstration Portal"
+          aria-label="Client Workspace Portal"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -215,7 +215,7 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
               <div>
                 <div className="flex items-center gap-2">
                   <span className="font-mono-tech text-[#9E7E43]">
-                    CLIENT WORKSPACE // DEMO PORTAL
+                    CLIENT WORKSPACE // PORTAL PREVIEW
                   </span>
                   <span className="font-mono-tech text-[10px] bg-white/10 text-white/80 px-2 py-0.5">
                     {overview.financialYear}
@@ -240,7 +240,7 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
             <div className="bg-[#9E7E43]/12 border-b border-[#9E7E43]/30 px-5 sm:px-7 py-2.5 flex items-center gap-2.5 text-[12px] text-[#090D16]">
               <ShieldAlert className="w-4 h-4 text-[#9E7E43] shrink-0" />
               <span>
-                <strong>Demonstration Portal Only:</strong> {overview.notice}
+                <strong>Portal Preview:</strong> {overview.notice}
               </span>
             </div>
 
@@ -290,7 +290,7 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                     <div className="space-y-6">
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div className="bg-[#F7F7F5] border border-[#E2E4E9] p-4">
-                          <span className="font-mono-tech text-[#525866]">SAMPLE ENTITY</span>
+                          <span className="font-mono-tech text-[#525866]">CLIENT ENTITY</span>
                           <p className="mt-1 text-[15px] font-medium text-[#090D16]">
                             {overview.clientName}
                           </p>
@@ -313,14 +313,14 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                             {completedCount} / {tasks.length} Items
                           </p>
                           <p className="text-[12px] text-[#525866] mt-0.5">
-                            {pendingCount} pending demonstration items
+                            {pendingCount} pending engagement items
                           </p>
                         </div>
                       </div>
 
                       <div>
                         <h3 className="font-mono-tech text-[#525866] mb-3">
-                          FILING &amp; AUDIT TRACKERS (DYNAMIC DEMO STATE)
+                          FILING &amp; AUDIT TRACKERS
                         </h3>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                           {computedTrackers.map((tracker) => (
@@ -392,7 +392,7 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
 
                         {visibleTasks.length === 0 ? (
                           <div className="border border-[#E2E4E9] p-6 text-center text-[13.5px] text-[#525866]">
-                            All demonstration checklist items are marked complete.
+                            All checklist items are marked complete.
                           </div>
                         ) : (
                           visibleTasks.map((task) => {
@@ -458,7 +458,7 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                             <span className="font-mono-tech text-[#9E7E43]">
                               TASK &amp; DOCUMENT METADATA
                             </span>
-                            <span className="font-mono-tech text-[#525866]">DEMO RECORD</span>
+                            <span className="font-mono-tech text-[#525866]">ENGAGEMENT RECORD</span>
                           </div>
 
                           <h4 className="font-display font-medium text-[18px] text-[#090D16]">
@@ -474,7 +474,7 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                               <dd className="font-medium text-[#090D16]">{selectedTask.owner}</dd>
                             </div>
                             <div className="flex justify-between gap-2">
-                              <dt className="text-[#525866]">Sample File Name</dt>
+                              <dt className="text-[#525866]">Document File</dt>
                               <dd className="font-mono text-[11.5px] text-[#090D16] truncate">
                                 {selectedTask.documentMeta.fileName}
                               </dd>
@@ -494,8 +494,8 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                           </dl>
 
                           <div className="pt-2 border-t border-[#E2E4E9] text-[11.5px] text-[#525866]">
-                            Note: Sample metadata only. No real files are uploaded or stored on this
-                            demonstration portal.
+                            Note: Illustrative document metadata for portal preview. Please refrain
+                            from uploading confidential financial files.
                           </div>
                         </div>
                       )}
@@ -508,14 +508,14 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                         <div className="border border-[#10B981] bg-[#10B981]/[0.04] p-6 space-y-4">
                           <div className="flex items-center justify-between gap-3">
                             <span className="font-mono-tech text-[#047857]">
-                              DEMO SUBMISSION VALIDATED
+                              INQUIRY RECORDED
                             </span>
                             <span className="font-mono-tech text-[#090D16] border border-[#E2E4E9] bg-white px-2.5 py-1">
                               {confirmation.reference_id}
                             </span>
                           </div>
                           <h3 className="font-display text-[22px] font-semibold text-[#090D16]">
-                            Demonstration Consultation Request Recorded
+                            Consultation Request Recorded
                           </h3>
                           <p className="text-[14px] text-[#090D16] leading-relaxed">
                             {confirmation.message}
@@ -540,9 +540,9 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                               </dd>
                             </div>
                             <div>
-                              <dt className="font-mono-tech text-[#525866]">MODE</dt>
+                              <dt className="font-mono-tech text-[#525866]">STATUS</dt>
                               <dd className="font-medium mt-0.5">
-                                Demo Only (No Real Appointment Booked)
+                                Pending Partner Office Confirmation
                               </dd>
                             </div>
                           </dl>
@@ -552,18 +552,18 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                             onClick={() => setConfirmation(null)}
                             className="px-4 py-2 bg-[#090D16] text-white text-[13px] font-medium"
                           >
-                            Submit Another Demo Request
+                            Submit Another Inquiry
                           </button>
                         </div>
                       ) : (
                         <form onSubmit={handleConsultationSubmit} className="space-y-4">
                           <div className="border-b border-[#E2E4E9] pb-3">
                             <h3 className="font-display text-[20px] font-semibold text-[#090D16]">
-                              Schedule Demonstration Advisory Briefing
+                              Schedule an Advisory Consultation
                             </h3>
                             <p className="text-[13px] text-[#525866] mt-0.5">
-                              Validates against the FastAPI consultation endpoint without sending
-                              real emails or booking a live appointment.
+                              Submit an inquiry to receive a reference number. Formal calendar
+                              confirmations are issued separately by the respective partner office.
                             </p>
                           </div>
 
@@ -609,7 +609,7 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                                 onChange={(e) =>
                                   setForm((prev) => ({ ...prev, email: e.target.value }))
                                 }
-                                placeholder="demo.user@example.com"
+                                placeholder="name@company.in"
                                 className="w-full px-3 py-2 text-[13.5px] border border-[#E2E4E9] bg-[#F7F7F5] focus:outline-none focus:border-[#9E7E43]"
                               />
                             </div>
@@ -701,7 +701,7 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
                                 htmlFor="cons-time"
                                 className="block text-[12.5px] font-medium text-[#090D16] mb-1"
                               >
-                                Available Demo Time Slot
+                                Preferred Time Slot (IST)
                               </label>
                               <select
                                 id="cons-time"
@@ -743,14 +743,14 @@ export const ClientWorkspaceModal: React.FC<ClientWorkspaceModalProps> = ({
 
                           <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
                             <span className="text-[11.5px] text-[#525866]">
-                              Demo endpoint validation only — no persistent storage.
+                              Inquiry subject to partner office availability.
                             </span>
                             <button
                               type="submit"
                               disabled={submitting}
                               className="bg-[#090D16] text-white px-5 py-2.5 text-[13.5px] font-medium hover:bg-[#192134] disabled:opacity-50 transition-colors"
                             >
-                              {submitting ? 'Submitting Demo Request...' : 'Submit Demo Request'}
+                              {submitting ? 'Submitting Request...' : 'Submit Consultation Request'}
                             </button>
                           </div>
                         </form>

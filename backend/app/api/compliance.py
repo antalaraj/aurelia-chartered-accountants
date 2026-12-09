@@ -24,6 +24,6 @@ def get_compliance_calendar(
         "meta": {
             "demo": True,
             "total": len(records),
-            "disclaimer": "Illustrative demonstration dates — verify applicable statutory notifications.",
+            "disclaimer": "Indicative statutory calendar — verify applicable statutory notifications.",
         },
     }

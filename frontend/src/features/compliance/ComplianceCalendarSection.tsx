@@ -98,8 +98,8 @@ export const ComplianceCalendarSection: React.FC<ComplianceCalendarSectionProps>
             <div className="bg-white border border-[#E2E4E9] p-3.5 flex items-start gap-2.5 text-[12px] text-[#525866]">
               <AlertTriangle className="w-4 h-4 text-[#9E7E43] shrink-0 mt-0.5" />
               <span>
-                Illustrative demonstration dates sourced from backend JSON. Verify applicable CBIC,
-                CBDT, and MCA notifications before acting on any filing date.
+                Indicative statutory calendar for general reference. Verify applicable CBIC,
+                CBDT, and MCA notifications prior to statutory filing.
               </span>
             </div>
           </div>

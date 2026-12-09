@@ -45,7 +45,7 @@ describe('Aurelia & Co. Application Interactions', () => {
     fireEvent.click(workspaceBtn);
 
     expect(
-      await screen.findByRole('dialog', { name: /Client Workspace Demonstration Portal/i })
+      await screen.findByRole('dialog', { name: /Client Workspace Portal/i })
     ).toBeInTheDocument();
 
     const checklistTab = screen.getByRole('tab', { name: /Document Checklist/i });
@@ -65,10 +65,10 @@ describe('Aurelia & Co. Application Interactions', () => {
     fireEvent.change(screen.getByLabelText(/Email Address/i), {
       target: { value: 'arjun@example.com' },
     });
-    fireEvent.click(screen.getByRole('button', { name: /Submit Demo Request/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Submit Consultation Request/i }));
 
     expect(
-      await screen.findByText(/Demonstration Consultation Request Recorded/i)
+      await screen.findByText(/Consultation Request Recorded/i)
     ).toBeInTheDocument();
   });
 

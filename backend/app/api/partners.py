@@ -13,6 +13,6 @@ def get_partners() -> dict:
         "meta": {
             "demo": True,
             "total": len(records),
-            "disclaimer": "Sample demonstration leadership profiles — not independently verified credentials.",
+            "disclaimer": "Firm leadership profiles — particulars subject to official confirmation.",
         },
     }

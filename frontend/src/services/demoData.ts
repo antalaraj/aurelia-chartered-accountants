@@ -17,12 +17,12 @@ export const DEMO_PRACTICE_AREAS: PracticeArea[] = [
       'Independent statutory assurance, internal control evaluation, and financial reporting alignment.',
     services: ['Statutory Audit', 'Internal Audit', 'Tax Audit', 'Ind AS Advisory'],
     overview:
-      'Our Audit & Assurance practice delivers independent financial statement examinations, risk-focused internal control reviews, and Indian Accounting Standards (Ind AS) transition advisory for mid-market enterprises, regulated entities, and multi-location groups across India. (Illustrative demonstration overview.)',
+      'Our Audit & Assurance practice delivers independent financial statement examinations, risk-focused internal control reviews, and Indian Accounting Standards (Ind AS) transition advisory for mid-market enterprises, regulated entities, and multi-location groups across India.',
     scopeOfWork: [
-      'Statutory audit under the Companies Act, 2013 including CARO 2020 reporting and IFCoFR.',
-      'Risk-based internal audit reviews covering procure-to-pay, order-to-cash, treasury, and inventory cycles.',
-      'Tax audit under applicable provisions of the Income-tax Act, 2025 / legacy reporting schedules.',
-      'Ind AS technical accounting opinions on revenue recognition, leases, financial instruments, and consolidation.',
+      'Statutory audit under the Companies Act, 2013 including CARO 2020 reporting and Internal Financial Controls over Financial Reporting (IFCoFR).',
+      'Risk-based internal audit reviews covering procure-to-pay, order-to-cash, treasury, and inventory control cycles.',
+      'Tax audit under applicable provisions of the Income-tax Act, 2025 and related reporting schedules with clause-level verification.',
+      'Ind AS technical accounting opinions on revenue recognition, lease accounting, financial instruments, and consolidation.',
     ],
     applicableLawsAndStandards: [
       'Companies Act, 2013 & CARO 2020',
@@ -33,18 +33,18 @@ export const DEMO_PRACTICE_AREAS: PracticeArea[] = [
     typicalDeliverables: [
       "Independent Auditor's Report & IFCoFR Memorandum",
       'Management Letter on Control Observations & Remediation Matrix',
-      'Audit Committee Presentation Deck (Illustrative Pack)',
+      'Audit Committee Presentation Pack',
       'Ind AS Technical Accounting Position Papers',
     ],
     engagementProcess: [
       'Scoping, materiality assessment, and entity-level risk mapping',
       'Walkthroughs and design effectiveness testing of key controls',
-      'Substantive analytical procedures and year-end sample verification',
+      'Substantive analytical procedures and year-end verification',
       'Partner-level quality review and governance sign-off',
     ],
     relatedPracticeIds: ['direct-indirect-tax', 'corporate-fema'],
     disclaimer:
-      'Illustrative service scope for demonstration only. Engagements are governed strictly by formal engagement letters and applicable ICAI standards.',
+      'General practice overview for informational reference. Engagements are governed strictly by formal engagement letters and applicable ICAI standards.',
   },
   {
     id: 'direct-indirect-tax',
@@ -55,7 +55,7 @@ export const DEMO_PRACTICE_AREAS: PracticeArea[] = [
       'Structured direct tax advisory, cross-border structuring, and GST compliance & representation.',
     services: ['Corporate Tax', 'International Taxation', 'GST Compliance', 'GST Assessments'],
     overview:
-      'We advise domestic corporations, promoter groups, and inbound subsidiaries on direct taxation under the Income-tax Act, 2025 and indirect tax administration under the Goods and Services Tax (GST) framework. (Illustrative demonstration overview.)',
+      'We advise domestic corporations, promoter groups, and inbound subsidiaries on direct taxation under the Income-tax Act, 2025 and indirect tax administration under the Goods and Services Tax (GST) framework.',
     scopeOfWork: [
       'Corporate income tax computation, deferred tax provisioning, MAT/AMT evaluations, and annual return filings.',
       'Cross-border withholding tax opinions, DTAA applicability reviews, Form 15CA/15CB certifications, and transfer pricing support.',
@@ -82,7 +82,7 @@ export const DEMO_PRACTICE_AREAS: PracticeArea[] = [
     ],
     relatedPracticeIds: ['audit-assurance', 'transaction-valuation'],
     disclaimer:
-      'Illustrative tax practice summary for demonstration only. Tax positions depend on specific facts and prevailing statutory notifications.',
+      'General tax practice summary for informational reference. Tax positions depend on specific facts and prevailing statutory notifications.',
   },
   {
     id: 'transaction-valuation',
@@ -93,11 +93,11 @@ export const DEMO_PRACTICE_AREAS: PracticeArea[] = [
       'Buy-side and sell-side financial diligence, regulatory valuations, and institutional CFO support.',
     services: ['Financial Due Diligence', 'Registered Valuations', 'Virtual CFO'],
     overview:
-      'Our Transaction & Valuation vertical supports founders, institutional investors, and corporate boards through capital raises, acquisitions, restructurings, and financial governance scaling. (Illustrative demonstration overview.)',
+      'Our Transaction & Valuation vertical supports founders, institutional investors, and corporate boards through capital raises, acquisitions, restructurings, and financial governance scaling.',
     scopeOfWork: [
       'Quality of Earnings (QoE), normalized EBITDA bridges, net working capital peg analysis, and debt-like item identification.',
       'Business and equity valuations under DCF and market multiple methodologies for statutory and transaction purposes.',
-      'Virtual CFO engagement covering board reporting packs, 13-week cashflow forecasts, unit economics, and covenant tracking.',
+      'Virtual CFO engagement covering board reporting packs, 13-week rolling cashflow forecasts, unit economics, and covenant tracking.',
     ],
     applicableLawsAndStandards: [
       'ICAI Valuation Standards (2018)',
@@ -119,7 +119,7 @@ export const DEMO_PRACTICE_AREAS: PracticeArea[] = [
     ],
     relatedPracticeIds: ['corporate-fema', 'direct-indirect-tax'],
     disclaimer:
-      'Illustrative advisory description for demonstration only. Valuation assignments are subject to specific regulatory eligibility and mandate terms.',
+      'General advisory description for informational reference. Valuation assignments are subject to specific regulatory eligibility and mandate terms.',
   },
   {
     id: 'corporate-fema',
@@ -130,7 +130,7 @@ export const DEMO_PRACTICE_AREAS: PracticeArea[] = [
       'Secretarial governance, cross-border foreign exchange compliance, and entity structuring.',
     services: ['MCA / ROC Filings', 'Entity Structuring', 'RBI / FEMA Reporting'],
     overview:
-      'We assist Indian businesses and foreign subsidiaries in maintaining clean corporate secretarial records with the Ministry of Corporate Affairs (MCA) and adhering to Reserve Bank of India (RBI) FEMA reporting mandates. (Illustrative demonstration overview.)',
+      'We assist Indian businesses and foreign subsidiaries in maintaining clean corporate secretarial records with the Ministry of Corporate Affairs (MCA) and adhering to Reserve Bank of India (RBI) FEMA reporting mandates.',
     scopeOfWork: [
       'Annual MCA / ROC filings (AOC-4, MGT-7/7A), director KYC, charge registrations, and event-based board resolutions.',
       'India entry structuring, wholly-owned subsidiary vs LLP evaluations, and capital table governance.',
@@ -156,7 +156,7 @@ export const DEMO_PRACTICE_AREAS: PracticeArea[] = [
     ],
     relatedPracticeIds: ['transaction-valuation', 'audit-assurance'],
     disclaimer:
-      'Illustrative corporate & FEMA overview for demonstration only. Verify specific RBI Master Directions and MCA circulars prior to execution.',
+      'General corporate & FEMA overview for informational reference. Verify specific RBI Master Directions and MCA circulars prior to execution.',
   },
 ];
 
@@ -171,7 +171,7 @@ export const DEMO_COMPLIANCE_ITEMS: ComplianceItem[] = [
     filingPeriod: 'Nov 2026',
     status: 'Upcoming',
     applicableEntity: 'Regular Monthly GST Taxpayers',
-    verificationSource: 'Illustrative Demo Schedule (Verify CBIC Notification)',
+    verificationSource: 'Verify CBIC Notification',
   },
   {
     id: 'comp-2026-12-advtax',
@@ -183,7 +183,7 @@ export const DEMO_COMPLIANCE_ITEMS: ComplianceItem[] = [
     filingPeriod: 'Q3 (Oct–Dec 2026)',
     status: 'In Progress',
     applicableEntity: 'Corporate & Non-Corporate Assessees (Tax > ₹10,000)',
-    verificationSource: 'Illustrative Demo Schedule (Verify Income-tax Act, 2025)',
+    verificationSource: 'Verify Income-tax Act, 2025',
   },
   {
     id: 'comp-2026-12-gstr3b',
@@ -195,7 +195,7 @@ export const DEMO_COMPLIANCE_ITEMS: ComplianceItem[] = [
     filingPeriod: 'Nov 2026',
     status: 'Awaiting Information',
     applicableEntity: 'Regular Monthly GST Taxpayers',
-    verificationSource: 'Illustrative Demo Schedule (Verify CBIC Notification)',
+    verificationSource: 'Verify CBIC Notification',
   },
   {
     id: 'comp-2026-12-gstr9',
@@ -207,7 +207,7 @@ export const DEMO_COMPLIANCE_ITEMS: ComplianceItem[] = [
     filingPeriod: 'Annual (FY 2025-26)',
     status: 'Needs Verification',
     applicableEntity: 'Taxpayers exceeding statutory turnover thresholds',
-    verificationSource: 'Illustrative Demo Schedule (Verify CBIC Extension Circulars)',
+    verificationSource: 'Verify CBIC Extension Circulars',
   },
   {
     id: 'comp-2026-12-belated-itr',
@@ -219,7 +219,7 @@ export const DEMO_COMPLIANCE_ITEMS: ComplianceItem[] = [
     filingPeriod: 'AY 2026-27',
     status: 'Upcoming',
     applicableEntity: 'Eligible Assessees (Belated / Revised Filing)',
-    verificationSource: 'Illustrative Demo Schedule (Verify CBDT Notifications)',
+    verificationSource: 'Verify CBDT Notifications',
   },
   {
     id: 'comp-2027-01-tds-deposit',
@@ -231,7 +231,7 @@ export const DEMO_COMPLIANCE_ITEMS: ComplianceItem[] = [
     filingPeriod: 'Dec 2026',
     status: 'Upcoming',
     applicableEntity: 'All Tax Deductors & Collectors',
-    verificationSource: 'Illustrative Demo Schedule (Verify CBDT Due Dates)',
+    verificationSource: 'Verify CBDT Due Dates',
   },
   {
     id: 'comp-2027-01-tds-q3',
@@ -243,7 +243,7 @@ export const DEMO_COMPLIANCE_ITEMS: ComplianceItem[] = [
     filingPeriod: 'Q3 (Oct–Dec 2026)',
     status: 'Needs Verification',
     applicableEntity: 'Employers & Corporate Deductors',
-    verificationSource: 'Illustrative Demo Schedule (Verify TRACES / CBDT)',
+    verificationSource: 'Verify TRACES / CBDT',
   },
   {
     id: 'comp-2026-11-mgt7',
@@ -255,7 +255,7 @@ export const DEMO_COMPLIANCE_ITEMS: ComplianceItem[] = [
     filingPeriod: 'Annual (Post-AGM)',
     status: 'Completed',
     applicableEntity: 'Private & Public Limited Companies',
-    verificationSource: 'Illustrative Demo Schedule (Verify MCA V3 Portal)',
+    verificationSource: 'Verify MCA V3 Portal',
   },
 ];
 
@@ -264,23 +264,23 @@ export const DEMO_PARTNERS: PartnerProfile[] = [
     id: 'ananya-deshpande',
     name: 'CA Ananya Deshpande',
     credentials: 'FCA · DISA',
-    role: 'Managing Partner (Illustrative Profile)',
+    role: 'Managing Partner',
     domain: 'Audit & Assurance, Governance',
     office: 'Mumbai',
     initials: 'AD',
-    experience: 'Illustrative Senior Practice Lead',
-    bio: 'Leads statutory assurance, Ind AS financial reporting diagnostics, and Audit Committee governance engagements for manufacturing, SaaS, and financial services groups across western India.',
+    experience: 'Practice Lead — Mumbai',
+    bio: 'Leads statutory assurance, Ind AS financial reporting diagnostics, and Audit Committee governance engagements for manufacturing, enterprise technology, and financial services groups across western India.',
     isSampleProfile: true,
   },
   {
     id: 'vikramaditya-rao',
     name: 'CA Vikramaditya Rao',
     credentials: 'FCA · Registered Valuer',
-    role: 'Partner — Advisory (Illustrative Profile)',
+    role: 'Partner — Transaction & Valuation',
     domain: 'Valuation, Transactions, Financial Advisory',
     office: 'Bengaluru',
     initials: 'VR',
-    experience: 'Illustrative Advisory Lead',
+    experience: 'Practice Lead — Bengaluru',
     bio: 'Advises growth-stage enterprises and institutional investors on buy-side financial due diligence, regulatory business valuations, working capital structuring, and Virtual CFO frameworks.',
     isSampleProfile: true,
   },
@@ -288,11 +288,11 @@ export const DEMO_PARTNERS: PartnerProfile[] = [
     id: 'rohan-kulkarni',
     name: 'CA Rohan Kulkarni',
     credentials: 'ACA · LL.B',
-    role: 'Partner — Tax & Regulatory (Illustrative Profile)',
+    role: 'Partner — Direct Tax & Regulatory',
     domain: 'Corporate Law, Direct Taxation, FEMA',
     office: 'Ahmedabad',
     initials: 'RK',
-    experience: 'Illustrative Tax & FEMA Lead',
+    experience: 'Practice Lead — Ahmedabad',
     bio: 'Focuses on corporate direct tax structuring under the Income-tax Act, 2025, cross-border treaty analysis, MCA secretarial governance, and RBI FEMA foreign investment compliance.',
     isSampleProfile: true,
   },
@@ -303,17 +303,17 @@ export const DEMO_INSIGHTS: InsightArticle[] = [
     id: 'insight-ita-2025-transition',
     title: 'Navigating FY 2026–27 Direct Tax Compliance under the Income-tax Act, 2025',
     summary:
-      'An illustrative technical briefing examining structural slab continuity, Section 87A rebate mechanics, and documentation readiness for corporate and individual taxpayers in FY 2026–27.',
+      'A technical briefing examining structural slab continuity, Section 87A rebate mechanics, and documentation readiness for corporate and individual taxpayers in FY 2026–27.',
     category: 'Taxation',
     publishedAt: 'December 2026',
-    author: 'CA Rohan Kulkarni (Sample Author)',
+    author: 'CA Rohan Kulkarni',
     readingTime: '6 min read',
-    source: 'Illustrative Demo Briefing — Not Verified Legal Advice',
+    source: 'Editorial Briefing — General Informational Commentary',
     isIllustrative: true,
     content: [
       "For Financial Year 2026–27 (Assessment Year 2027–28), India's direct tax framework transitions into the modernized structure of the Income-tax Act, 2025 alongside Finance Act, 2026 provisions. Practical compliance depends heavily on clean reconciliation between Form 26AS, AIS/TIS statements, and audited books of account.",
       'Under the New Tax Regime, resident individuals benefit from a seven-tier progressive structure up to ₹24,00,000, a ₹75,000 standard deduction for salaried taxpayers, and Section 87A rebate protection up to ₹12,00,000 of net taxable income (with marginal relief just above the threshold).',
-      'For corporate controllers and finance teams, quarterly advance tax projections should incorporate normalized profit estimates and deferred tax schedules early in Q3. Verify specific notifications and CBDT circulars before relying on illustrative commentary.',
+      'For corporate controllers and finance teams, quarterly advance tax projections should incorporate normalized profit estimates and deferred tax schedules early in Q3. Verify specific notifications and CBDT circulars before relying on any general commentary.',
     ],
   },
   {
@@ -323,12 +323,12 @@ export const DEMO_INSIGHTS: InsightArticle[] = [
       'A practical framework for reconciling vendor compliance, credit reversal rules, and annual GSTR-9 / 9C audit trails ahead of year-end closing.',
     category: 'GST',
     publishedAt: 'November 2026',
-    author: 'Direct & Indirect Tax Desk (Sample Author)',
+    author: 'Direct & Indirect Tax Desk',
     readingTime: '5 min read',
-    source: 'Illustrative Demo Briefing — Not Verified Legal Advice',
+    source: 'Editorial Briefing — General Informational Commentary',
     isIllustrative: true,
     content: [
-      'Input Tax Credit (ITC) governance remains one of the highest-impact risk areas during departmental GST scrutiny. Discrepancies between supplier GSTR-1 filings, auto-drafted GSTR-2B statements, and ERP purchase registers frequently trigger mismatch intimations.',
+      'Input Tax Credit (ITC) governance remains one of the highest-impact risk areas during departmental GST scrutiny. Discrepancies between supplier GSTR-1 filings, auto-drafted GSTR-2B statements, and ERP purchase registers frequently trigger automated mismatch intimations.',
       'An institutional control cycle separates invoice-level reconciliation into three buckets: exact matches cleared for GSTR-3B claim, timing differences queued for follow-up, and ineligible credits segregated before ledger posting.',
     ],
   },
@@ -339,9 +339,9 @@ export const DEMO_INSIGHTS: InsightArticle[] = [
       'How finance leaders can align Risk & Control Matrices (RCM), ERP access logs, and revenue cut-off evidence with ICAI auditing expectations.',
     category: 'Audit & Assurance',
     publishedAt: 'November 2026',
-    author: 'CA Ananya Deshpande (Sample Author)',
+    author: 'CA Ananya Deshpande',
     readingTime: '7 min read',
-    source: 'Illustrative Demo Briefing — Not Verified Legal Advice',
+    source: 'Editorial Briefing — General Informational Commentary',
     isIllustrative: true,
     content: [
       'Internal Financial Controls over Financial Reporting (IFCoFR) require demonstrable evidence of both control design and operating effectiveness throughout the financial year.',
@@ -355,41 +355,41 @@ export const DEMO_INSIGHTS: InsightArticle[] = [
       'Key sequencing checkpoints for inbound equity issuances, registered valuation timing, and RBI FIRMS reporting accuracy.',
     category: 'Corporate Law',
     publishedAt: 'October 2026',
-    author: 'CA Vikramaditya Rao & CA Rohan Kulkarni (Sample Authors)',
+    author: 'CA Vikramaditya Rao & CA Rohan Kulkarni',
     readingTime: '6 min read',
-    source: 'Illustrative Demo Briefing — Not Verified Legal Advice',
+    source: 'Editorial Briefing — General Informational Commentary',
     isIllustrative: true,
     content: [
       'Inbound investments into Indian private companies intersect simultaneously with Companies Act, 2013 private placement rules and RBI Foreign Exchange Management reporting timelines.',
-      'Valuation report validity dates, inward remittance FIRC/KYC advices, and board allotment resolutions must align sequentially before submitting Form FC-GPR on the RBI FIRMS portal.',
+      'Valuation report validity dates, inward remittance FIRC/KYC bank advices, and board allotment resolutions must align sequentially before submitting Form FC-GPR on the RBI FIRMS portal.',
     ],
   },
   {
     id: 'insight-regulatory-checklist-q3',
-    title: 'Year-End Governance & Regulatory Checklist for Indian Boards (Illustrative)',
+    title: 'Year-End Governance & Regulatory Checklist for Indian Boards',
     summary:
-      'An illustrative governance calendar covering related-party transaction reviews, MSME vendor ageing, and audit trail readiness.',
+      'An editorial governance calendar covering related-party transaction reviews, MSME vendor ageing, and audit trail readiness.',
     category: 'Regulatory Updates',
     publishedAt: 'December 2026',
-    author: 'Aurelia Research Desk (Sample Author)',
+    author: 'Aurelia Research Desk',
     readingTime: '4 min read',
-    source: 'Illustrative Demo Briefing — Not Verified Regulatory Circular',
+    source: 'Editorial Briefing — General Informational Commentary',
     isIllustrative: true,
     content: [
       'As enterprises enter the final quarter of FY 2026–27, Audit Committees review related-party transaction omnibus limits, MSME supplier payment ageing under the 45-day threshold, and accounting software audit-trail logs.',
-      'Note: This article is an illustrative demonstration resource and does not represent verified regulatory news or official ICAI/MCA/CBDT guidance.',
+      'Note: General informational commentary for reference only; verify prevailing ICAI, MCA, and CBDT circulars prior to compliance action.',
     ],
   },
 ];
 
 export const DEMO_WORKSPACE_OVERVIEW: WorkspaceOverview = {
   clientName: 'Meridian Precision Components Pvt. Ltd.',
-  clientCode: 'DEMO-CORP-2026',
+  clientCode: 'AC-ENG-2026-04',
   financialYear: 'FY 2026–27',
-  engagementPartner: 'CA Ananya Deshpande (Sample Partner)',
-  engagementStatus: 'Active Demonstration Workspace',
+  engagementPartner: 'CA Ananya Deshpande',
+  engagementStatus: 'Active Engagement Preview',
   notice:
-    'Demonstration Portal Only — Illustrative sample client data. Local UI fallback active when backend is offline; do not enter confidential documents.',
+    'Illustrative engagement records are pre-populated for portal preview. Changes persist for the active session only; please do not upload confidential financial files.',
   trackers: [
     { id: 'itr', label: 'Income Tax Return (ITR-6)', period: 'FY 2026–27', progress: 56, completedTasks: 1, totalTasks: 2 },
     { id: 'gst', label: 'GST Monthly & Annual Compliance', period: 'FY 2026–27', progress: 65, completedTasks: 1, totalTasks: 2 },
@@ -398,7 +398,7 @@ export const DEMO_WORKSPACE_OVERVIEW: WorkspaceOverview = {
   completedChecklistCount: 3,
   totalChecklistCount: 6,
   pendingChecklistCount: 3,
-  persistenceMode: 'demo-local-fallback',
+  persistenceMode: 'session-preview',
 };
 
 export const DEMO_WORKSPACE_TASKS: WorkspaceTask[] = [
@@ -408,16 +408,16 @@ export const DEMO_WORKSPACE_TASKS: WorkspaceTask[] = [
     category: 'Statutory Audit',
     trackerKey: 'audit',
     completed: true,
-    status: 'Verified (Demo)',
+    status: 'Verified',
     owner: 'Client Finance Controller',
     dueDate: 'Dec 18, 2026',
     documentMeta: {
-      fileName: 'Sample_Trial_Balance_Q3_FY27.xlsx',
-      format: 'XLSX (Sample Metadata)',
+      fileName: 'Trial_Balance_Q3_FY27.xlsx',
+      format: 'XLSX · Trial Balance',
       size: '1.8 MB',
       lastUpdated: 'Dec 04, 2026',
     },
-    notes: 'Includes draft Balance Sheet, P&L groupings, and fixed asset register summary for illustrative audit walkthrough.',
+    notes: 'Includes draft Balance Sheet, P&L groupings, and fixed asset register summary for audit walkthrough.',
   },
   {
     id: 'doc-bank-stmt',
@@ -425,16 +425,16 @@ export const DEMO_WORKSPACE_TASKS: WorkspaceTask[] = [
     category: 'Statutory Audit',
     trackerKey: 'audit',
     completed: false,
-    status: 'Pending Upload (Demo)',
+    status: 'Pending Receipt',
     owner: 'Treasury Desk',
     dueDate: 'Dec 22, 2026',
     documentMeta: {
-      fileName: 'Awaiting_Bank_Reconciliation_Nov26.pdf',
-      format: 'PDF (Sample Metadata)',
+      fileName: 'Bank_Reconciliation_Nov26.pdf',
+      format: 'PDF · Bank Schedule',
       size: '—',
       lastUpdated: 'Pending',
     },
-    notes: 'Requires April–November 2026 current account statements and CC/OD balance confirmations (demo placeholder).',
+    notes: 'Requires April–November 2026 current account statements and CC/OD balance confirmations.',
   },
   {
     id: 'doc-gst-returns',
@@ -442,16 +442,16 @@ export const DEMO_WORKSPACE_TASKS: WorkspaceTask[] = [
     category: 'GST Compliance',
     trackerKey: 'gst',
     completed: true,
-    status: 'Reconciled (Demo)',
+    status: 'Reconciled',
     owner: 'Indirect Tax Desk',
     dueDate: 'Dec 15, 2026',
     documentMeta: {
       fileName: 'GST_2B_Reco_Apr_Nov_2026.csv',
-      format: 'CSV (Sample Metadata)',
+      format: 'CSV · Reconciliation',
       size: '940 KB',
       lastUpdated: 'Dec 06, 2026',
     },
-    notes: 'Monthly outward/inward tax credit reconciliation matched up to October 2026 (illustrative record).',
+    notes: 'Monthly outward/inward tax credit reconciliation matched up to October 2026.',
   },
   {
     id: 'doc-tds-cert',
@@ -459,12 +459,12 @@ export const DEMO_WORKSPACE_TASKS: WorkspaceTask[] = [
     category: 'Direct Tax',
     trackerKey: 'itr',
     completed: false,
-    status: 'In Review (Demo)',
+    status: 'In Review',
     owner: 'Tax Compliance Team',
     dueDate: 'Dec 24, 2026',
     documentMeta: {
       fileName: 'TRACES_26AS_Q1_Q2_Extract.pdf',
-      format: 'PDF (Sample Metadata)',
+      format: 'PDF · Tax Extract',
       size: '620 KB',
       lastUpdated: 'Dec 02, 2026',
     },
@@ -476,12 +476,12 @@ export const DEMO_WORKSPACE_TASKS: WorkspaceTask[] = [
     category: 'GST Compliance',
     trackerKey: 'gst',
     completed: false,
-    status: 'Pending Verification (Demo)',
+    status: 'Pending Verification',
     owner: 'ERP Operations',
     dueDate: 'Dec 20, 2026',
     documentMeta: {
       fileName: 'ERP_Sales_Purchase_Nov26.xlsx',
-      format: 'XLSX (Sample Metadata)',
+      format: 'XLSX · Register',
       size: '2.4 MB',
       lastUpdated: 'Dec 07, 2026',
     },
@@ -493,15 +493,15 @@ export const DEMO_WORKSPACE_TASKS: WorkspaceTask[] = [
     category: 'Direct Tax',
     trackerKey: 'itr',
     completed: true,
-    status: 'Prepared (Demo)',
+    status: 'Prepared',
     owner: 'Aurelia Advisory Team',
     dueDate: 'Dec 14, 2026',
     documentMeta: {
       fileName: 'RPT_AdvanceTax_Workpaper_FY27.pdf',
-      format: 'PDF (Sample Metadata)',
+      format: 'PDF · Workpaper',
       size: '1.1 MB',
       lastUpdated: 'Dec 05, 2026',
     },
-    notes: 'Illustrative schedule covering Q3 advance tax calculation and director remuneration thresholds.',
+    notes: 'Schedule covering Q3 advance tax calculation and director remuneration thresholds.',
   },
 ];

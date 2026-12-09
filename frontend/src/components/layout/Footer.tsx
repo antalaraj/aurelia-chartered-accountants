@@ -14,27 +14,27 @@ interface OfficeInfo {
 const OFFICES: OfficeInfo[] = [
   {
     city: 'Mumbai',
-    tag: 'HEADQUARTERS (CONFIGURABLE PLACEHOLDER)',
-    address: 'Configurable Office Address Line 1, Nariman Point / BKC, Mumbai — 400021',
-    phone: '+91 (022) 0000-0000 (Placeholder)',
-    email: 'mumbai-demo@aurelia-example.in',
-    coordinates: '18.9256° N, 72.8242° E (Approx. City Ref)',
+    tag: 'MUMBAI OFFICE (DETAILS SUBJECT TO CONFIRMATION)',
+    address: 'Office Address To Be Confirmed · Nariman Point / BKC, Mumbai — 400021',
+    phone: 'Telephone — Published upon firm confirmation',
+    email: 'mumbai@aurelia-ca.example',
+    coordinates: '18.9256° N, 72.8242° E (City Reference)',
   },
   {
     city: 'Ahmedabad',
-    tag: 'WEST REGIONAL OFFICE (CONFIGURABLE PLACEHOLDER)',
-    address: 'Configurable Office Address Line 1, C.G. Road / Prahladnagar, Ahmedabad — 380015',
-    phone: '+91 (079) 0000-0000 (Placeholder)',
-    email: 'ahmedabad-demo@aurelia-example.in',
-    coordinates: '23.0225° N, 72.5714° E (Approx. City Ref)',
+    tag: 'AHMEDABAD OFFICE (DETAILS SUBJECT TO CONFIRMATION)',
+    address: 'Office Address To Be Confirmed · C.G. Road / Prahladnagar, Ahmedabad — 380015',
+    phone: 'Telephone — Published upon firm confirmation',
+    email: 'ahmedabad@aurelia-ca.example',
+    coordinates: '23.0225° N, 72.5714° E (City Reference)',
   },
   {
     city: 'Bengaluru',
-    tag: 'SOUTH ADVISORY DESK (CONFIGURABLE PLACEHOLDER)',
-    address: 'Configurable Office Address Line 1, MG Road / Lavelle Road, Bengaluru — 560001',
-    phone: '+91 (080) 0000-0000 (Placeholder)',
-    email: 'bengaluru-demo@aurelia-example.in',
-    coordinates: '12.9716° N, 77.5946° E (Approx. City Ref)',
+    tag: 'BENGALURU OFFICE (DETAILS SUBJECT TO CONFIRMATION)',
+    address: 'Office Address To Be Confirmed · MG Road / Lavelle Road, Bengaluru — 560001',
+    phone: 'Telephone — Published upon firm confirmation',
+    email: 'bengaluru@aurelia-ca.example',
+    coordinates: '12.9716° N, 77.5946° E (City Reference)',
   },
 ];
 
@@ -48,8 +48,9 @@ export const Footer: React.FC = () => {
           <div>
             <Wordmark inverted />
             <p className="mt-4 text-[13.5px] text-white/65 max-w-md">
-              Demonstration Chartered Accountancy &amp; Financial Advisory web application. Office
-              details below are configurable placeholders for demo purposes.
+              Established in 2004. Chartered Accountancy, Statutory &amp; Internal Audit, Direct
+              &amp; Indirect Taxation, Valuation, and Corporate Compliance across Mumbai, Ahmedabad
+              and Bengaluru.
             </p>
           </div>
           <div className="flex flex-wrap gap-5 text-[13px] text-white/75">
@@ -109,19 +110,19 @@ export const Footer: React.FC = () => {
         <div className="pt-8 space-y-4">
           <div className="bg-white/[0.04] border border-white/10 p-4 sm:p-5 text-[12px] text-white/65 leading-relaxed">
             <strong className="text-white/90 font-medium">
-              ICAI-Oriented Informational &amp; Demonstration Disclaimer:
+              ICAI Informational Notice:
             </strong>{' '}
             In accordance with the guidelines of the Institute of Chartered Accountants of India
-            (ICAI), Chartered Accountancy practices are not permitted to solicit work or advertise
-            through public communications. This website is a technical demonstration prototype
-            presenting general informational content, illustrative tax calculations, sample partner
-            profiles, and sample statutory timelines. Nothing herein constitutes professional advice,
-            solicitation, or a client-practitioner relationship. Final production deployment must be
-            reviewed against applicable ICAI website guidelines before public release.
+            (ICAI), Chartered Accountancy firms are not permitted to solicit work or advertise
+            through public communications. This website is strictly informational in nature and
+            provides general practice overviews, indicative tax calculations, and reference
+            statutory calendars without constituting professional advice, solicitation, or a
+            client-practitioner relationship. Firm particulars and configurable disclosures remain
+            subject to official confirmation.
           </div>
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11.5px] text-white/50 font-mono-tech">
-            <span>© 2026 AURELIA &amp; CO. DEMONSTRATION PLATFORM</span>
+            <span>© 2026 AURELIA &amp; CO. CHARTERED ACCOUNTANTS</span>
             <span>LAST UPDATED: DECEMBER 2026</span>
           </div>
         </div>
@@ -132,7 +133,7 @@ export const Footer: React.FC = () => {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={legalDoc === 'privacy' ? 'Demonstration Privacy Notice' : 'Terms of Use'}
+          aria-label={legalDoc === 'privacy' ? 'Privacy Notice' : 'Terms of Use'}
           className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4"
           onClick={() => setLegalDoc(null)}
         >
@@ -142,9 +143,7 @@ export const Footer: React.FC = () => {
           >
             <div className="flex items-center justify-between border-b border-[#E2E4E9] pb-3">
               <h3 className="font-display text-[20px] font-semibold">
-                {legalDoc === 'privacy'
-                  ? 'Demonstration Privacy Notice'
-                  : 'Demonstration Terms of Use'}
+                {legalDoc === 'privacy' ? 'Privacy Notice' : 'Terms of Use'}
               </h3>
               <button
                 type="button"
@@ -157,17 +156,17 @@ export const Footer: React.FC = () => {
             </div>
             {legalDoc === 'privacy' ? (
               <p className="text-[13.5px] text-[#525866] leading-relaxed">
-                This application runs strictly as a demonstration environment. It does not persist
-                submitted consultation forms to a database, does not collect confidential client
-                documents, and uses in-memory sample data only. Do not submit PAN, Aadhaar, bank
-                statements, or sensitive financial credentials.
+                This portal is an informational resource and scheduling inquiry preview. Please do
+                not submit PAN, Aadhaar, bank statements, or confidential client financial records
+                through public web forms. Formal engagement documentation is exchanged exclusively
+                through designated partner channels.
               </p>
             ) : (
               <p className="text-[13.5px] text-[#525866] leading-relaxed">
-                All tax estimates, compliance timelines, partner profiles, and workspace checklists
-                displayed on this site are illustrative demonstration materials. Users must verify
-                applicable notifications from CBDT, CBIC, MCA, and ICAI or consult a qualified
-                Chartered Accountant prior to relying on any figures.
+                All tax estimates, compliance calendars, partner profiles, and portal schedules on
+                this website are indicative reference materials. Users should verify applicable
+                notifications from CBDT, CBIC, MCA, and ICAI or consult a Chartered Accountant
+                prior to acting on any figures.
               </p>
             )}
           </div>

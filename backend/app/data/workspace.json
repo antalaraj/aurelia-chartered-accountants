@@ -1,11 +1,11 @@
 {
   "overview": {
     "clientName": "Meridian Precision Components Pvt. Ltd.",
-    "clientCode": "DEMO-CORP-2026",
+    "clientCode": "AC-ENG-2026-04",
     "financialYear": "FY 2026–27",
-    "engagementPartner": "CA Ananya Deshpande (Sample Partner)",
-    "engagementStatus": "Active Demonstration Workspace",
-    "notice": "Demonstration Portal Only — Illustrative sample client data. State resets on server restart; do not upload or enter real confidential financial information.",
+    "engagementPartner": "CA Ananya Deshpande",
+    "engagementStatus": "Active Engagement Preview",
+    "notice": "Illustrative engagement records are pre-populated for portal preview. Changes persist for the active session only; please do not upload confidential financial files.",
     "trackers": [
       {
         "id": "itr",
@@ -34,16 +34,16 @@
       "category": "Statutory Audit",
       "trackerKey": "audit",
       "completed": true,
-      "status": "Verified (Demo)",
+      "status": "Verified",
       "owner": "Client Finance Controller",
       "dueDate": "Dec 18, 2026",
       "documentMeta": {
-        "fileName": "Sample_Trial_Balance_Q3_FY27.xlsx",
-        "format": "XLSX (Sample Metadata)",
+        "fileName": "Trial_Balance_Q3_FY27.xlsx",
+        "format": "XLSX · Trial Balance",
         "size": "1.8 MB",
         "lastUpdated": "Dec 04, 2026"
       },
-      "notes": "Includes draft Balance Sheet, P&L groupings, and fixed asset register summary for illustrative audit walkthrough."
+      "notes": "Includes draft Balance Sheet, P&L groupings, and fixed asset register summary for audit walkthrough."
     },
     {
       "id": "doc-bank-stmt",
@@ -51,16 +51,16 @@
       "category": "Statutory Audit",
       "trackerKey": "audit",
       "completed": false,
-      "status": "Pending Upload (Demo)",
+      "status": "Pending Receipt",
       "owner": "Treasury Desk",
       "dueDate": "Dec 22, 2026",
       "documentMeta": {
-        "fileName": "Awaiting_Bank_Reconciliation_Nov26.pdf",
-        "format": "PDF (Sample Metadata)",
+        "fileName": "Bank_Reconciliation_Nov26.pdf",
+        "format": "PDF · Bank Schedule",
         "size": "—",
         "lastUpdated": "Pending"
       },
-      "notes": "Requires April–November 2026 current account statements and CC/OD balance confirmations (demo placeholder)."
+      "notes": "Requires April–November 2026 current account statements and CC/OD balance confirmations."
     },
     {
       "id": "doc-gst-returns",
@@ -68,16 +68,16 @@
       "category": "GST Compliance",
       "trackerKey": "gst",
       "completed": true,
-      "status": "Reconciled (Demo)",
+      "status": "Reconciled",
       "owner": "Indirect Tax Desk",
       "dueDate": "Dec 15, 2026",
       "documentMeta": {
         "fileName": "GST_2B_Reco_Apr_Nov_2026.csv",
-        "format": "CSV (Sample Metadata)",
+        "format": "CSV · Reconciliation",
         "size": "940 KB",
         "lastUpdated": "Dec 06, 2026"
       },
-      "notes": "Monthly outward/inward tax credit reconciliation matched up to October 2026 (illustrative record)."
+      "notes": "Monthly outward/inward tax credit reconciliation matched up to October 2026."
     },
     {
       "id": "doc-tds-cert",
@@ -85,12 +85,12 @@
       "category": "Direct Tax",
       "trackerKey": "itr",
       "completed": false,
-      "status": "In Review (Demo)",
+      "status": "In Review",
       "owner": "Tax Compliance Team",
       "dueDate": "Dec 24, 2026",
       "documentMeta": {
         "fileName": "TRACES_26AS_Q1_Q2_Extract.pdf",
-        "format": "PDF (Sample Metadata)",
+        "format": "PDF · Tax Extract",
         "size": "620 KB",
         "lastUpdated": "Dec 02, 2026"
       },
@@ -102,12 +102,12 @@
       "category": "GST Compliance",
       "trackerKey": "gst",
       "completed": false,
-      "status": "Pending Verification (Demo)",
+      "status": "Pending Verification",
       "owner": "ERP Operations",
       "dueDate": "Dec 20, 2026",
       "documentMeta": {
         "fileName": "ERP_Sales_Purchase_Nov26.xlsx",
-        "format": "XLSX (Sample Metadata)",
+        "format": "XLSX · Register",
         "size": "2.4 MB",
         "lastUpdated": "Dec 07, 2026"
       },
@@ -119,16 +119,16 @@
       "category": "Direct Tax",
       "trackerKey": "itr",
       "completed": true,
-      "status": "Prepared (Demo)",
+      "status": "Prepared",
       "owner": "Aurelia Advisory Team",
       "dueDate": "Dec 14, 2026",
       "documentMeta": {
         "fileName": "RPT_AdvanceTax_Workpaper_FY27.pdf",
-        "format": "PDF (Sample Metadata)",
+        "format": "PDF · Workpaper",
         "size": "1.1 MB",
         "lastUpdated": "Dec 05, 2026"
       },
-      "notes": "Illustrative schedule covering Q3 advance tax calculation and director remuneration thresholds."
+      "notes": "Schedule covering Q3 advance tax calculation and director remuneration thresholds."
     }
   ]
 }

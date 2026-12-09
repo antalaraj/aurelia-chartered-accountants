@@ -167,7 +167,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
               {results.compliance.length > 0 && (
                 <div className="p-4">
                   <p className="font-mono-tech text-[#525866] mb-2.5 flex items-center gap-1.5">
-                    <CalendarClock className="w-3.5 h-3.5 text-[#9E7E43]" /> Compliance Calendar (Illustrative)
+                    <CalendarClock className="w-3.5 h-3.5 text-[#9E7E43]" /> Compliance Calendar
                   </p>
                   <div className="space-y-1">
                     {results.compliance.map((item) => (
@@ -230,7 +230,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
             </div>
 
             <div className="px-4 py-2.5 bg-[#F7F7F5] border-t border-[#E2E4E9] flex items-center justify-between text-[11px] text-[#525866]">
-              <span>Demonstration index across practice modules</span>
+              <span>Practice directory across services, compliance &amp; insights</span>
               <span className="font-mono-tech">ESC to close</span>
             </div>
           </motion.div>

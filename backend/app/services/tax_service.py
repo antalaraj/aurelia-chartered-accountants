@@ -216,8 +216,8 @@ def estimate_tax(req: TaxEstimateRequest) -> TaxEstimateResponse:
         lower_liability_label=lower_label,
         tax_difference=round(diff, 2),
         disclaimer=(
-            "Indicative demonstration estimate only. Special-rate incomes (capital gains, lottery, VDA), "
-            "employer NPS contributions, and entity-specific exemptions are excluded. Consult a qualified "
-            "Chartered Accountant for formal tax computation."
+            "Indicative calculation for general informational purposes only. Special-rate incomes "
+            "(capital gains, VDA), employer NPS contributions, and entity-specific exemptions are "
+            "excluded. Consult a Chartered Accountant for formal tax computation."
         ),
     )
